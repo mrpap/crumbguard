@@ -2,10 +2,10 @@
 /**
  * Activation, schema and upgrades.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -15,15 +15,15 @@ defined( 'ABSPATH' ) || exit;
 class Installer {
 
 	const DB_VERSION = 1;
-	const DB_OPTION  = 'correct_cookie_consent_db_version';
-	const CRON_HOOK  = 'correct_cookie_consent_daily';
+	const DB_OPTION  = 'crumbguard_db_version';
+	const CRON_HOOK  = 'crumbguard_daily';
 
 	/**
 	 * Items table name.
 	 */
 	public static function items_table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'correct_cookie_consent_items';
+		return $wpdb->prefix . 'crumbguard_items';
 	}
 
 	/**
@@ -31,7 +31,7 @@ class Installer {
 	 */
 	public static function log_table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'correct_cookie_consent_consent_log';
+		return $wpdb->prefix . 'crumbguard_consent_log';
 	}
 
 	/**

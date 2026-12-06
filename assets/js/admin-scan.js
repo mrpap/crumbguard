@@ -1,5 +1,5 @@
 /**
- * Correct Cookie Consent admin scan runner.
+ * Crumbguard admin scan runner.
  *
  * Loads every listed page twice in a hidden same-origin iframe (scan mode 'none', then 'accepted'),
  * collects the scan agent's reports and sends them to the scan REST endpoints, strictly one at a time.
@@ -8,8 +8,8 @@
 (function (w, d) {
 	'use strict';
 
-	var CONSENT = 'ccc_consent';
-	var KEEP = /^(wordpress|wp-|ccc_consent)/;
+	var CONSENT = 'crumbguard_consent';
+	var KEEP = /^(wordpress|wp-|crumbguard_consent)/;
 	var MAX_AGE = 365 * 86400;
 	var TIMEOUT_MS = 15000;
 	var RELOAD_MS = 2000;
@@ -52,7 +52,7 @@
 			s = s.substring(0, at);
 		}
 		var sep = s.indexOf('?') === -1 ? '?' : (/[?&]$/.test(s) ? '' : '&');
-		return s + sep + 'ccc_scan=' + encodeURIComponent(token) + '&ccc_scan_mode=' + encodeURIComponent(mode) + hash;
+		return s + sep + 'crumbguard_scan=' + encodeURIComponent(token) + '&crumbguard_scan_mode=' + encodeURIComponent(mode) + hash;
 	}
 
 	function hostOf(url) {
@@ -143,7 +143,7 @@
 		return null;
 	}
 
-	/* Put ccc_consent back exactly as it was, written like consent-core's writeCookie; delete it if there was none. */
+	/* Put crumbguard_consent back exactly as it was, written like consent-core's writeCookie; delete it if there was none. */
 	function restoreConsent(raw) {
 		try {
 			if (raw === null) {
@@ -213,7 +213,7 @@
 					return;
 				}
 				var data = e.data;
-				if (!data || typeof data !== 'object' || data.type !== 'ccc-scan-result') {
+				if (!data || typeof data !== 'object' || data.type !== 'crumbguard-scan-result') {
 					return;
 				}
 				finish(data.mode === mode ? data : null);
@@ -327,22 +327,22 @@
 
 	function buildUi(container) {
 		var root = d.createElement('div');
-		root.className = 'ccc-scan';
+		root.className = 'crumbguard-scan';
 		var bar = d.createElement('progress');
-		bar.className = 'ccc-scan-progress';
+		bar.className = 'crumbguard-scan-progress';
 		bar.max = 1;
 		bar.value = 0;
 		var status = d.createElement('p');
-		status.className = 'ccc-scan-status';
+		status.className = 'crumbguard-scan-status';
 		status.setAttribute('role', 'status');
 		status.setAttribute('aria-live', 'polite');
 		var log = d.createElement('ul');
-		log.className = 'ccc-scan-log';
+		log.className = 'crumbguard-scan-log';
 		var result = d.createElement('p');
-		result.className = 'ccc-scan-result';
+		result.className = 'crumbguard-scan-result';
 		result.hidden = true;
 		var note = d.createElement('p');
-		note.className = 'ccc-scan-note description';
+		note.className = 'crumbguard-scan-note description';
 		note.hidden = true;
 		root.appendChild(note);
 		root.appendChild(bar);
@@ -377,7 +377,7 @@
 				bar.hidden = true;
 				status.textContent = '';
 				result.textContent = text;
-				result.className = 'ccc-scan-result ' + (isError ? 'ccc-scan-error' : 'ccc-scan-success');
+				result.className = 'crumbguard-scan-result ' + (isError ? 'crumbguard-scan-error' : 'crumbguard-scan-success');
 				result.setAttribute('role', isError ? 'alert' : 'status');
 				result.hidden = false;
 			}
@@ -387,7 +387,7 @@
 	/* ---------- Run ---------- */
 
 	function config(opts) {
-		var loc = w.CorrectCookieConsentScanL10n && typeof w.CorrectCookieConsentScanL10n === 'object' ? w.CorrectCookieConsentScanL10n : {};
+		var loc = w.CrumbguardScanL10n && typeof w.CrumbguardScanL10n === 'object' ? w.CrumbguardScanL10n : {};
 		return {
 			rest: String(opts.rest || loc.rest || ''),
 			nonce: String(opts.nonce || loc.nonce || ''),
@@ -543,7 +543,7 @@
 		});
 	}
 
-	w.CorrectCookieConsentScan = {
+	w.CrumbguardScan = {
 		withScanParams: withScanParams,
 		thirdPartyHosts: thirdPartyHosts,
 		run: run

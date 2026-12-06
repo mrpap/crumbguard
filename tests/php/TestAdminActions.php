@@ -2,21 +2,21 @@
 /**
  * Admin action tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
 // phpcs:disable WordPress.Security.NonceVerification.Missing -- Tests drive handlers with synthetic requests.
 
-use CorrectCookieConsent\Admin\Log_Page;
-use CorrectCookieConsent\Admin\Menu;
-use CorrectCookieConsent\Admin\Overview_Page;
-use CorrectCookieConsent\Admin\Settings_Pages;
-use CorrectCookieConsent\Blocking_Rules;
-use CorrectCookieConsent\Consent_Log;
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Item_Repository;
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Admin\Log_Page;
+use Crumbguard\Admin\Menu;
+use Crumbguard\Admin\Overview_Page;
+use Crumbguard\Admin\Settings_Pages;
+use Crumbguard\Blocking_Rules;
+use Crumbguard\Consent_Log;
+use Crumbguard\Installer;
+use Crumbguard\Item_Repository;
+use Crumbguard\Library;
+use Crumbguard\Settings;
 
 /**
  * Verifies the admin handlers and settings sanitising.
@@ -83,7 +83,7 @@ class TestAdminActions extends WP_UnitTestCase {
 		$_POST    = array( // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			'id'       => $id,
 			'category' => 'statistics',
-			'_wpnonce' => wp_create_nonce( 'correct_cookie_consent_save_item' ),
+			'_wpnonce' => wp_create_nonce( 'crumbguard_save_item' ),
 		);
 		$_REQUEST = $_POST;
 		try {
@@ -208,7 +208,7 @@ class TestAdminActions extends WP_UnitTestCase {
 	 */
 	public function test_item_writes_fire_rules_changed_and_refresh_cache() {
 		$id     = $this->seed_cookie();
-		$before = did_action( 'correct_cookie_consent_rules_changed' );
+		$before = did_action( 'crumbguard_rules_changed' );
 		$this->assertSame( array(), $this->repo->frontend_data()['cookie_names'] );
 		$this->assertIsArray( get_option( Item_Repository::FRONTEND_CACHE ) );
 
@@ -219,7 +219,7 @@ class TestAdminActions extends WP_UnitTestCase {
 				'category' => 'statistics',
 			)
 		);
-		$this->assertGreaterThan( $before, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertGreaterThan( $before, did_action( 'crumbguard_rules_changed' ) );
 		$this->assertFalse( get_option( Item_Repository::FRONTEND_CACHE ) );
 		$this->assertSame( array( 'statistics' => array( '_ga' ) ), $this->repo->frontend_data()['cookie_names'] );
 		$this->assertSame( 1, $this->repo->frontend_data()['counts']['statistics'] );
@@ -233,11 +233,11 @@ class TestAdminActions extends WP_UnitTestCase {
 				'source'   => 'manual',
 			)
 		);
-		$after = did_action( 'correct_cookie_consent_rules_changed' );
+		$after = did_action( 'crumbguard_rules_changed' );
 		$this->assertSame( array( 'manual_one' ), $this->repo->frontend_data()['cookie_names']['marketing'] );
 
 		$page->delete_item( $this->repo->find( 'cookie', 'manual_one' )['id'] );
-		$this->assertGreaterThan( $after, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertGreaterThan( $after, did_action( 'crumbguard_rules_changed' ) );
 		$this->assertArrayNotHasKey( 'marketing', $this->repo->frontend_data()['cookie_names'] );
 	}
 
@@ -245,12 +245,12 @@ class TestAdminActions extends WP_UnitTestCase {
 	 * Saving visitor-facing settings announces a rules change; internal scan state does not.
 	 */
 	public function test_settings_save_fires_rules_changed() {
-		$before = did_action( 'correct_cookie_consent_rules_changed' );
+		$before = did_action( 'crumbguard_rules_changed' );
 		Settings::set( 'last_scan', array( 'time' => 'x' ) );
 		Settings::set( 'rescan_recommended', true );
-		$this->assertSame( $before, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertSame( $before, did_action( 'crumbguard_rules_changed' ) );
 		Settings::set( 'accent_color', '#7048ef' );
-		$this->assertSame( $before + 1, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertSame( $before + 1, did_action( 'crumbguard_rules_changed' ) );
 		Settings::set(
 			'manual_rules',
 			array(
@@ -260,7 +260,7 @@ class TestAdminActions extends WP_UnitTestCase {
 				),
 			)
 		);
-		$this->assertSame( $before + 2, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertSame( $before + 2, did_action( 'crumbguard_rules_changed' ) );
 	}
 
 	/**
@@ -451,13 +451,13 @@ class TestAdminActions extends WP_UnitTestCase {
 		$this->assertNull( $page->export_record_csv( 999999 ) );
 
 		$url = Log_Page::record_url( $ids[2] );
-		$this->assertStringContainsString( 'action=correct_cookie_consent_export_record', $url );
+		$this->assertStringContainsString( 'action=crumbguard_export_record', $url );
 		$this->assertStringContainsString( '_wpnonce=', $url );
 
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'editor' ) ) );
 		$_REQUEST = array(
 			'id'       => $ids[2],
-			'_wpnonce' => wp_create_nonce( 'correct_cookie_consent_export_record' ),
+			'_wpnonce' => wp_create_nonce( 'crumbguard_export_record' ),
 		);
 		$this->expectException( WPDieException::class );
 		$page->handle_export_record();
@@ -469,9 +469,9 @@ class TestAdminActions extends WP_UnitTestCase {
 	public function test_log_page_truncated_message() {
 		$this->as_admin();
 		$_GET = array(
-			'ccc_truncated' => '1',
-			'from'          => '2026-01-01',
-			'to'            => '2026-01-31',
+			'crumbguard_truncated' => '1',
+			'from'                 => '2026-01-01',
+			'to'                   => '2026-01-31',
 		);
 		ob_start();
 		( new Log_Page() )->render();
@@ -495,14 +495,14 @@ class TestAdminActions extends WP_UnitTestCase {
 		do_action( 'admin_menu' );
 		$found = null;
 		foreach ( $menu as $entry ) {
-			if ( 'correct-cookie-consent' === $entry[2] ) {
+			if ( 'crumbguard' === $entry[2] ) {
 				$found = $entry;
 			}
 		}
 		$this->assertNotNull( $found );
 		$this->assertSame( 'manage_options', $found[1] );
-		$slugs = wp_list_pluck( $submenu['correct-cookie-consent'], 2 );
-		$this->assertSame( array( 'correct-cookie-consent', 'correct-cookie-consent-banner', 'correct-cookie-consent-company', 'correct-cookie-consent-log' ), $slugs );
+		$slugs = wp_list_pluck( $submenu['crumbguard'], 2 );
+		$this->assertSame( array( 'crumbguard', 'crumbguard-banner', 'crumbguard-company', 'crumbguard-log' ), $slugs );
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		$this->assertFalse( current_user_can( $found[1] ) );
 	}
@@ -532,9 +532,9 @@ class TestAdminActions extends WP_UnitTestCase {
 	 */
 	public function test_overview_has_no_manual_add_form() {
 		$out = $this->overview();
-		$this->assertStringNotContainsString( 'correct_cookie_consent_add_item', $out );
+		$this->assertStringNotContainsString( 'crumbguard_add_item', $out );
 		$this->assertStringNotContainsString( 'Add cookie manually', $out );
-		$this->assertFalse( has_action( 'admin_post_correct_cookie_consent_add_item' ) );
+		$this->assertFalse( has_action( 'admin_post_crumbguard_add_item' ) );
 	}
 
 	/**
@@ -550,7 +550,7 @@ class TestAdminActions extends WP_UnitTestCase {
 			)
 		);
 		$out = $this->overview();
-		$this->assertStringContainsString( 'ccc-decision', $out );
+		$this->assertStringContainsString( 'crumbguard-decision', $out );
 		$this->assertStringContainsString( 'widget.example.net', $out );
 		$this->assertStringContainsString( '/kontakt/', $out );
 		$this->assertStringContainsString( 'blocked until', $out );
@@ -589,9 +589,9 @@ class TestAdminActions extends WP_UnitTestCase {
 		);
 		$out = $this->overview();
 		$this->assertStringContainsString( 'All clear', $out );
-		$this->assertStringNotContainsString( 'ccc-decision', $out );
-		$this->assertStringContainsString( 'data-ccc-leaks="0"', $out );
-		$this->assertStringNotContainsString( 'ccc-tile', $out );
+		$this->assertStringNotContainsString( 'crumbguard-decision', $out );
+		$this->assertStringContainsString( 'data-crumbguard-leaks="0"', $out );
+		$this->assertStringNotContainsString( 'crumbguard-tile', $out );
 		$this->assertStringNotContainsString( 'Language source', $out );
 	}
 
@@ -637,7 +637,7 @@ class TestAdminActions extends WP_UnitTestCase {
 		$out = $this->overview_with_leak( '_fbp' );
 		$this->assertStringNotContainsString( 'All clear', $out );
 		$this->assertStringContainsString( '<strong>1 set before consent</strong>', $out );
-		$this->assertStringContainsString( 'ccc-leak-card', $out );
+		$this->assertStringContainsString( 'crumbguard-leak-card', $out );
 	}
 
 	/**
@@ -661,7 +661,7 @@ class TestAdminActions extends WP_UnitTestCase {
 			)
 		);
 		$out = $this->overview_with_leak( 'sess' );
-		$this->assertStringNotContainsString( 'ccc-leak-card', $out );
+		$this->assertStringNotContainsString( 'crumbguard-leak-card', $out );
 		$this->assertStringContainsString( 'All clear', $out );
 	}
 
@@ -673,8 +673,8 @@ class TestAdminActions extends WP_UnitTestCase {
 		Settings::set( 'last_scan', array() );
 		ob_start();
 		( new Overview_Page() )->render();
-		$this->assertStringContainsString( 'ccc-not-live', (string) ob_get_clean() );
+		$this->assertStringContainsString( 'crumbguard-not-live', (string) ob_get_clean() );
 
-		$this->assertStringNotContainsString( 'ccc-not-live', $this->overview() );
+		$this->assertStringNotContainsString( 'crumbguard-not-live', $this->overview() );
 	}
 }

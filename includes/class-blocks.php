@@ -2,10 +2,10 @@
 /**
  * Gutenberg blocks.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,20 +26,20 @@ class Blocks {
 	 */
 	public function register_blocks(): void {
 		wp_register_script(
-			'correct-cookie-consent-blocks',
-			CORRECT_COOKIE_CONSENT_URL . 'blocks/editor.js',
+			'crumbguard-blocks',
+			CRUMBGUARD_URL . 'blocks/editor.js',
 			array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ),
-			CORRECT_COOKIE_CONSENT_VERSION,
+			CRUMBGUARD_VERSION,
 			true
 		);
-		wp_set_script_translations( 'correct-cookie-consent-blocks', 'correct-cookie-consent', CORRECT_COOKIE_CONSENT_PATH . 'languages' );
+		wp_set_script_translations( 'crumbguard-blocks', 'crumbguard', CRUMBGUARD_PATH . 'languages' );
 
 		register_block_type(
-			CORRECT_COOKIE_CONSENT_PATH . 'blocks/full-page',
+			CRUMBGUARD_PATH . 'blocks/full-page',
 			array( 'render_callback' => array( $this, 'render_full_page' ) )
 		);
 		register_block_type(
-			CORRECT_COOKIE_CONSENT_PATH . 'blocks/cookies-table',
+			CRUMBGUARD_PATH . 'blocks/cookies-table',
 			array( 'render_callback' => array( $this, 'render_table' ) )
 		);
 	}

@@ -2,10 +2,10 @@
 /**
  * Settings tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Settings;
+use Crumbguard\Settings;
 
 /**
  * Verifies the settings store.
@@ -16,7 +16,7 @@ class TestSettings extends WP_UnitTestCase {
 	 * Defaults apply when nothing is stored.
 	 */
 	public function test_defaults() {
-		delete_option( 'correct_cookie_consent_settings' );
+		delete_option( 'crumbguard_settings' );
 		$this->assertSame( '#2F4BC7', Settings::get( 'accent_color' ) );
 		$this->assertSame( array( 'necessary' ), Settings::get( 'categories_in_use' ) );
 		$this->assertSame( get_bloginfo( 'name' ), Settings::get( 'company_name' ) );
@@ -30,7 +30,7 @@ class TestSettings extends WP_UnitTestCase {
 		Settings::set( 'button_position', 'top-right' );
 		$this->assertSame( 'top-right', Settings::get( 'button_position' ) );
 		$this->assertSame( 'top-right', Settings::all()['button_position'] );
-		$this->assertSame( 'top-right', get_option( 'correct_cookie_consent_settings' )['button_position'] );
+		$this->assertSame( 'top-right', get_option( 'crumbguard_settings' )['button_position'] );
 	}
 
 	/**

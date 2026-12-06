@@ -2,9 +2,9 @@
   "version": 1,
   "services": [
     {
-      "id": "correct-cookie-consent",
-      "label": "Correct Cookie Consent",
-      "provider": "Correct Cookie Consent",
+      "id": "crumbguard",
+      "label": "Crumbguard",
+      "provider": "Crumbguard",
       "category": "necessary",
       "scripts": [],
       "inline": [],
@@ -12,7 +12,7 @@
       "domains": [],
       "cookies": [
         {
-          "name": "ccc_consent",
+          "name": "crumbguard_consent",
           "match": "exact",
           "type": "cookie",
           "third_party": false,

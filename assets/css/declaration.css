@@ -1,121 +1,121 @@
 /* Cookie declaration. Inherits the theme's fonts and colours. */
-.ccc-decl {
-	--ccc-decl-border: rgba(128, 128, 128, 0.3);
+.crumbguard-decl {
+	--crumbguard-decl-border: rgba(128, 128, 128, 0.3);
 	max-width: 100%;
 	font: inherit;
 	color: inherit;
 }
 
 @supports (color: color-mix(in srgb, red 50%, blue)) {
-	.ccc-decl {
-		--ccc-decl-border: color-mix(in srgb, currentColor 18%, transparent);
+	.crumbguard-decl {
+		--crumbguard-decl-border: color-mix(in srgb, currentColor 18%, transparent);
 	}
 }
 
-.ccc-decl .ccc-section,
-.ccc-decl .ccc-declaration {
-	margin: 0 0 var(--ccc-gap, 2em);
+.crumbguard-decl .crumbguard-section,
+.crumbguard-decl .crumbguard-declaration {
+	margin: 0 0 var(--crumbguard-gap, 2em);
 }
 
-.ccc-decl .ccc-group-title {
+.crumbguard-decl .crumbguard-group-title {
 	margin: 1.6em 0 0.25em;
 }
 
-.ccc-decl .ccc-type {
+.crumbguard-decl .crumbguard-type {
 	margin-left: 0.4em;
 	font-size: 0.8em;
 	opacity: 0.7;
 	white-space: nowrap;
 }
 
-.ccc-decl .ccc-group-count {
+.crumbguard-decl .crumbguard-group-count {
 	margin-left: 0.4em;
 	font-size: 0.8em;
 	font-weight: 400;
 	opacity: 0.7;
 }
 
-.ccc-decl .ccc-group-desc,
-.ccc-decl .ccc-updated {
+.crumbguard-decl .crumbguard-group-desc,
+.crumbguard-decl .crumbguard-updated {
 	margin: 0 0 0.8em;
 	opacity: 0.8;
 }
 
-.ccc-decl .ccc-table {
+.crumbguard-decl .crumbguard-table {
 	width: 100%;
 	margin: 0 0 1em;
 	border-collapse: collapse;
-	border: 1px solid var(--ccc-decl-border);
+	border: 1px solid var(--crumbguard-decl-border);
 	font-size: 0.95em;
 	table-layout: auto;
 }
 
-.ccc-decl .ccc-table th,
-.ccc-decl .ccc-table td {
+.crumbguard-decl .crumbguard-table th,
+.crumbguard-decl .crumbguard-table td {
 	padding: 10px 12px;
 	border: 0;
-	border-bottom: 1px solid var(--ccc-decl-border);
+	border-bottom: 1px solid var(--crumbguard-decl-border);
 	text-align: left;
 	vertical-align: top;
 }
 
-.ccc-decl .ccc-table th {
+.crumbguard-decl .crumbguard-table th {
 	font-weight: 600;
 	white-space: nowrap;
 }
 
-.ccc-decl .ccc-table tbody tr:last-child td {
+.crumbguard-decl .crumbguard-table tbody tr:last-child td {
 	border-bottom: 0;
 }
 
-.ccc-decl .ccc-table code {
+.crumbguard-decl .crumbguard-table code {
 	padding: 0;
 	background: none;
 	font-size: 0.92em;
 	overflow-wrap: anywhere;
 }
 
-.ccc-decl .ccc-consent-box {
+.crumbguard-decl .crumbguard-consent-box {
 	padding: 16px 18px;
-	border: 1px solid var(--ccc-decl-border);
+	border: 1px solid var(--crumbguard-decl-border);
 	border-radius: 10px;
 }
 
-.ccc-decl .ccc-consent-box .ccc-section-title {
+.crumbguard-decl .crumbguard-consent-box .crumbguard-section-title {
 	margin-top: 0;
 }
 
-.ccc-decl .ccc-consent-actions {
+.crumbguard-decl .crumbguard-consent-actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 }
 
 /* Buttons take the theme's button style (Elementor kit, theme.json via .wp-element-button, or the theme's button rule). */
-.ccc-decl .ccc-btn {
+.crumbguard-decl .crumbguard-btn {
 	cursor: pointer;
 }
 
-.ccc-decl .ccc-btn:focus-visible,
-.ccc-decl .ccc-settings-link a:focus-visible {
+.crumbguard-decl .crumbguard-btn:focus-visible,
+.crumbguard-decl .crumbguard-settings-link a:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
-	.ccc-decl .ccc-table,
-	.ccc-decl .ccc-table tbody,
-	.ccc-decl .ccc-table tr,
-	.ccc-decl .ccc-table td {
+	.crumbguard-decl .crumbguard-table,
+	.crumbguard-decl .crumbguard-table tbody,
+	.crumbguard-decl .crumbguard-table tr,
+	.crumbguard-decl .crumbguard-table td {
 		display: block;
 		width: 100%;
 	}
 
-	.ccc-decl .ccc-table {
+	.crumbguard-decl .crumbguard-table {
 		border: 0;
 	}
 
-	.ccc-decl .ccc-table thead {
+	.crumbguard-decl .crumbguard-table thead {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -123,23 +123,23 @@
 		clip-path: inset(50%);
 	}
 
-	.ccc-decl .ccc-table tr {
+	.crumbguard-decl .crumbguard-table tr {
 		margin: 0 0 12px;
-		border: 1px solid var(--ccc-decl-border);
+		border: 1px solid var(--crumbguard-decl-border);
 		border-radius: 8px;
 	}
 
-	.ccc-decl .ccc-table td,
-	.ccc-decl .ccc-table tbody tr:last-child td {
-		border-bottom: 1px solid var(--ccc-decl-border);
+	.crumbguard-decl .crumbguard-table td,
+	.crumbguard-decl .crumbguard-table tbody tr:last-child td {
+		border-bottom: 1px solid var(--crumbguard-decl-border);
 	}
 
-	.ccc-decl .ccc-table td:last-child,
-	.ccc-decl .ccc-table tbody tr:last-child td:last-child {
+	.crumbguard-decl .crumbguard-table td:last-child,
+	.crumbguard-decl .crumbguard-table tbody tr:last-child td:last-child {
 		border-bottom: 0;
 	}
 
-	.ccc-decl .ccc-table td::before {
+	.crumbguard-decl .crumbguard-table td::before {
 		content: attr(data-label);
 		display: block;
 		margin-bottom: 2px;
@@ -148,7 +148,7 @@
 		opacity: 0.7;
 	}
 
-	.ccc-decl .ccc-btn {
+	.crumbguard-decl .crumbguard-btn {
 		flex: 1 1 100%;
 	}
 }

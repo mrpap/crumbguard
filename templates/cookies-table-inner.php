@@ -2,47 +2,47 @@
 /**
  * Declaration heading and tables.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  *
- * @var array $ccc_data Prepared by Declaration::table_html().
+ * @var array $crumbguard_data Prepared by Declaration::table_html().
  */
 
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included from Declaration, so these are locals.
 
-$ccc_texts = $ccc_data['texts'];
+$crumbguard_texts = $crumbguard_data['texts'];
 ?>
-<div class="ccc-declaration">
-	<h2 class="ccc-decl-title"><?php echo esc_html( $ccc_texts['title'] ); ?></h2>
-	<?php if ( '' !== $ccc_data['updated'] ) : ?>
-		<p class="ccc-updated"><?php echo esc_html( $ccc_data['updated'] ); ?></p>
+<div class="crumbguard-declaration">
+	<h2 class="crumbguard-decl-title"><?php echo esc_html( $crumbguard_texts['title'] ); ?></h2>
+	<?php if ( '' !== $crumbguard_data['updated'] ) : ?>
+		<p class="crumbguard-updated"><?php echo esc_html( $crumbguard_data['updated'] ); ?></p>
 	<?php endif; ?>
-	<?php foreach ( $ccc_data['groups'] as $ccc_group ) : ?>
-		<h3 class="ccc-group-title"><?php echo esc_html( $ccc_group['label'] ); ?> <span class="ccc-group-count"><?php echo esc_html( \CorrectCookieConsent\Texts::category_count( $ccc_group['count'] ) ); ?></span></h3>
-		<p class="ccc-group-desc"><?php echo esc_html( $ccc_group['description'] ); ?></p>
-		<table class="ccc-table">
+	<?php foreach ( $crumbguard_data['groups'] as $crumbguard_group ) : ?>
+		<h3 class="crumbguard-group-title"><?php echo esc_html( $crumbguard_group['label'] ); ?> <span class="crumbguard-group-count"><?php echo esc_html( \Crumbguard\Texts::category_count( $crumbguard_group['count'] ) ); ?></span></h3>
+		<p class="crumbguard-group-desc"><?php echo esc_html( $crumbguard_group['description'] ); ?></p>
+		<table class="crumbguard-table">
 			<thead>
 				<tr>
-					<th scope="col"><?php echo esc_html( $ccc_texts['name'] ); ?></th>
-					<th scope="col"><?php echo esc_html( $ccc_texts['provider'] ); ?></th>
-					<th scope="col"><?php echo esc_html( $ccc_texts['purpose'] ); ?></th>
-					<th scope="col"><?php echo esc_html( $ccc_texts['duration'] ); ?></th>
+					<th scope="col"><?php echo esc_html( $crumbguard_texts['name'] ); ?></th>
+					<th scope="col"><?php echo esc_html( $crumbguard_texts['provider'] ); ?></th>
+					<th scope="col"><?php echo esc_html( $crumbguard_texts['purpose'] ); ?></th>
+					<th scope="col"><?php echo esc_html( $crumbguard_texts['duration'] ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
-				<?php foreach ( $ccc_group['rows'] as $ccc_row ) : ?>
+				<?php foreach ( $crumbguard_group['rows'] as $crumbguard_row ) : ?>
 				<tr>
-					<td data-label="<?php echo esc_attr( $ccc_texts['name'] ); ?>"><code><?php echo esc_html( $ccc_row['name'] ); ?></code><?php $ccc_type = \CorrectCookieConsent\Texts::type_label( isset( $ccc_row['type'] ) ? $ccc_row['type'] : 'cookie' ); ?><?php echo '' !== $ccc_type ? ' <span class="ccc-type">' . esc_html( $ccc_type ) . '</span>' : ''; ?></td>
-					<td data-label="<?php echo esc_attr( $ccc_texts['provider'] ); ?>"><?php echo esc_html( $ccc_row['provider'] ); ?></td>
-					<td data-label="<?php echo esc_attr( $ccc_texts['purpose'] ); ?>"><?php echo esc_html( $ccc_row['purpose'] ); ?></td>
-					<td data-label="<?php echo esc_attr( $ccc_texts['duration'] ); ?>"><?php echo esc_html( $ccc_row['duration'] ); ?></td>
+					<td data-label="<?php echo esc_attr( $crumbguard_texts['name'] ); ?>"><code><?php echo esc_html( $crumbguard_row['name'] ); ?></code><?php $crumbguard_type = \Crumbguard\Texts::type_label( isset( $crumbguard_row['type'] ) ? $crumbguard_row['type'] : 'cookie' ); ?><?php echo '' !== $crumbguard_type ? ' <span class="crumbguard-type">' . esc_html( $crumbguard_type ) . '</span>' : ''; ?></td>
+					<td data-label="<?php echo esc_attr( $crumbguard_texts['provider'] ); ?>"><?php echo esc_html( $crumbguard_row['provider'] ); ?></td>
+					<td data-label="<?php echo esc_attr( $crumbguard_texts['purpose'] ); ?>"><?php echo esc_html( $crumbguard_row['purpose'] ); ?></td>
+					<td data-label="<?php echo esc_attr( $crumbguard_texts['duration'] ); ?>"><?php echo esc_html( $crumbguard_row['duration'] ); ?></td>
 				</tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
 	<?php endforeach; ?>
-	<?php if ( '' !== $ccc_data['settings_link'] ) : ?>
-		<p class="ccc-settings-link"><a href="#cookie-settings" class="ccc-open-settings"><?php echo esc_html( $ccc_data['settings_link'] ); ?></a></p>
+	<?php if ( '' !== $crumbguard_data['settings_link'] ) : ?>
+		<p class="crumbguard-settings-link"><a href="#cookie-settings" class="crumbguard-open-settings"><?php echo esc_html( $crumbguard_data['settings_link'] ); ?></a></p>
 	<?php endif; ?>
 </div>

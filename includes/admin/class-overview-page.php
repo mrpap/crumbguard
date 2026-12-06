@@ -2,15 +2,15 @@
 /**
  * Overview page: scan results and the review flow.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Admin;
+namespace Crumbguard\Admin;
 
-use CorrectCookieConsent\Item_Repository;
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Settings;
-use CorrectCookieConsent\Texts;
+use Crumbguard\Item_Repository;
+use Crumbguard\Library;
+use Crumbguard\Settings;
+use Crumbguard\Texts;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,15 +39,15 @@ class Overview_Page {
 	 * Hook the handlers.
 	 */
 	public function register(): void {
-		add_action( 'admin_post_correct_cookie_consent_save_item', array( $this, 'handle_save_item' ) );
-		add_action( 'admin_post_correct_cookie_consent_delete_item', array( $this, 'handle_delete_item' ) );
+		add_action( 'admin_post_crumbguard_save_item', array( $this, 'handle_save_item' ) );
+		add_action( 'admin_post_crumbguard_delete_item', array( $this, 'handle_delete_item' ) );
 	}
 
 	/**
 	 * Bad request.
 	 */
 	private function bad_request(): void {
-		wp_die( esc_html__( 'Invalid request.', 'correct-cookie-consent' ), '', array( 'response' => 400 ) );
+		wp_die( esc_html__( 'Invalid request.', 'crumbguard' ), '', array( 'response' => 400 ) );
 	}
 
 	/**
@@ -77,7 +77,7 @@ class Overview_Page {
 	 * Save-item handler.
 	 */
 	public function handle_save_item(): void {
-		Menu::authorize( 'correct_cookie_consent_save_item' );
+		Menu::authorize( 'crumbguard_save_item' );
 		if ( ! $this->save_item( $this->posted() ) ) {
 			$this->bad_request();
 		}
@@ -88,7 +88,7 @@ class Overview_Page {
 	 * Delete-item handler.
 	 */
 	public function handle_delete_item(): void {
-		Menu::authorize( 'correct_cookie_consent_delete_item' );
+		Menu::authorize( 'crumbguard_delete_item' );
 		$data = $this->posted();
 		if ( ! $this->delete_item( $data['id'] ) ) {
 			$this->bad_request();
@@ -167,7 +167,7 @@ class Overview_Page {
 		}
 		Settings::set( 'categories_in_use', $in_use );
 		/** Fires when blocking rules, categories or banner settings change. */
-		do_action( 'correct_cookie_consent_rules_changed' );
+		do_action( 'crumbguard_rules_changed' );
 	}
 
 	/**
@@ -208,12 +208,12 @@ class Overview_Page {
 		}
 		$paths = array_values( array_unique( $paths ) );
 		if ( array() === $paths ) {
-			return __( 'the site', 'correct-cookie-consent' );
+			return __( 'the site', 'crumbguard' );
 		}
 		$shown = implode( ', ', array_slice( $paths, 0, 2 ) );
 		$more  = count( $paths ) - 2;
 		/* translators: 1: page paths, 2: number of further pages. */
-		return $more > 0 ? sprintf( _n( '%1$s and %2$d more page', '%1$s and %2$d more pages', $more, 'correct-cookie-consent' ), $shown, $more ) : $shown;
+		return $more > 0 ? sprintf( _n( '%1$s and %2$d more page', '%1$s and %2$d more pages', $more, 'crumbguard' ), $shown, $more ) : $shown;
 	}
 
 	/**
@@ -227,16 +227,16 @@ class Overview_Page {
 		$where = self::where( $row );
 		if ( 'domain' === $row['type'] ) {
 			/* translators: 1: host name, 2: page paths. */
-			return sprintf( __( 'We do not recognise %1$s. It is loaded on %2$s. If it is part of how the site works (a form, a map, a booking or a payment), choose Necessary. If it measures visits, choose Statistics. If it shows ads or tracks visitors for marketing, choose Marketing. Any choice other than Necessary keeps it blocked until the visitor accepts that category. Not sure? Ask whoever added it to the site.', 'correct-cookie-consent' ), $row['name'], $where );
+			return sprintf( __( 'We do not recognise %1$s. It is loaded on %2$s. If it is part of how the site works (a form, a map, a booking or a payment), choose Necessary. If it measures visits, choose Statistics. If it shows ads or tracks visitors for marketing, choose Marketing. Any choice other than Necessary keeps it blocked until the visitor accepts that category. Not sure? Ask whoever added it to the site.', 'crumbguard' ), $row['name'], $where );
 		}
 		$who = ! empty( $row['third_party'] )
 			/* translators: %s: page paths. */
-			? sprintf( __( 'Set by an outside service on %s', 'correct-cookie-consent' ), $where )
+			? sprintf( __( 'Set by an outside service on %s', 'crumbguard' ), $where )
 			/* translators: %s: page paths. */
-			: sprintf( __( 'Set by the site itself on %s', 'correct-cookie-consent' ), $where );
-		$when = $leak ? __( 'before the visitor has made a choice', 'correct-cookie-consent' ) : __( 'after the visitor has made a choice', 'correct-cookie-consent' );
+			: sprintf( __( 'Set by the site itself on %s', 'crumbguard' ), $where );
+		$when = $leak ? __( 'before the visitor has made a choice', 'crumbguard' ) : __( 'after the visitor has made a choice', 'crumbguard' );
 		/* translators: 1: who sets it and where, 2: when it is set. */
-		return sprintf( __( '%1$s, %2$s. If the site needs it to work (logging in, a shopping cart, a form), choose Necessary. If it remembers the visitor\'s choices, choose Preferences. If it measures visits, choose Statistics. If it is used for ads, choose Marketing. The plugin does not block it: the category only decides where it is listed on the cookie page. Not sure? Ask whoever built the feature on that page.', 'correct-cookie-consent' ), $who, $when );
+		return sprintf( __( '%1$s, %2$s. If the site needs it to work (logging in, a shopping cart, a form), choose Necessary. If it remembers the visitor\'s choices, choose Preferences. If it measures visits, choose Statistics. If it is used for ads, choose Marketing. The plugin does not block it: the category only decides where it is listed on the cookie page. Not sure? Ask whoever built the feature on that page.', 'crumbguard' ), $who, $when );
 	}
 
 	/**
@@ -249,7 +249,7 @@ class Overview_Page {
 	public static function leak_text( array $row, string $page ): string {
 		$path = wp_parse_url( $page, PHP_URL_PATH );
 		/* translators: 1: cookie name, 2: page path, 3: category name, 4: category key. */
-		return sprintf( __( '%1$s is set before the visitor has made a choice, on %2$s. It belongs to %3$s, so it must wait for consent. The script that sets it is usually added outside the plugin\'s reach: hard-coded in the theme, in a page builder\'s custom code or in Google Tag Manager. Add data-ccc-category="%4$s" to that script tag, or move it where the plugin can block it, then scan again.', 'correct-cookie-consent' ), $row['name'], is_string( $path ) && '' !== $path ? $path : '/', Texts::category_label( (string) $row['category'] ), (string) $row['category'] );
+		return sprintf( __( '%1$s is set before the visitor has made a choice, on %2$s. It belongs to %3$s, so it must wait for consent. The script that sets it is usually added outside the plugin\'s reach: hard-coded in the theme, in a page builder\'s custom code or in Google Tag Manager. Add data-crumbguard-category="%4$s" to that script tag, or move it where the plugin can block it, then scan again.', 'crumbguard' ), $row['name'], is_string( $path ) && '' !== $path ? $path : '/', Texts::category_label( (string) $row['category'] ), (string) $row['category'] );
 	}
 
 	/**

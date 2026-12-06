@@ -2,11 +2,11 @@
 /**
  * Consent REST endpoint tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Consent_Log;
-use CorrectCookieConsent\Installer;
+use Crumbguard\Consent_Log;
+use Crumbguard\Installer;
 
 /**
  * Verifies the public consent logging route.
@@ -26,7 +26,7 @@ class TestRestConsent extends WP_UnitTestCase {
 		$wpdb->query( 'DELETE FROM ' . Installer::log_table() );
 		global $wp_rest_server;
 		$wp_rest_server = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-		( new \CorrectCookieConsent\Rest_Consent() )->register();
+		( new \Crumbguard\Rest_Consent() )->register();
 		rest_get_server();
 	}
 
@@ -37,7 +37,7 @@ class TestRestConsent extends WP_UnitTestCase {
 	 * @return WP_REST_Response
 	 */
 	private function post( $payload ) {
-		$request = new WP_REST_Request( 'POST', '/correct-cookie-consent/v1/consent' );
+		$request = new WP_REST_Request( 'POST', '/crumbguard/v1/consent' );
 		$request->set_header( 'Content-Type', 'application/json' );
 		$request->set_body( is_string( $payload ) ? $payload : wp_json_encode( $payload ) );
 		return rest_get_server()->dispatch( $request );

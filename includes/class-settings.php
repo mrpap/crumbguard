@@ -2,10 +2,10 @@
 /**
  * Settings store.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 use InvalidArgumentException;
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings {
 
-	const OPTION = 'correct_cookie_consent_settings';
+	const OPTION = 'crumbguard_settings';
 
 	/**
 	 * Default values, computed at call time.

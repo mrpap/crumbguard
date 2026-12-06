@@ -25,26 +25,26 @@ const CONSENT_DEFAULT = "window.dataLayer=window.dataLayer||[];function gtag(){d
 	"gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied'});";
 
 function category(key) {
-	return '<div class="ccc-cat"><label for="ccc-cat-' + key + '">' + key + '</label>' +
-		'<input type="checkbox" id="ccc-cat-' + key + '" class="ccc-switch-input" data-ccc-category="' + key + '"' +
+	return '<div class="crumbguard-cat"><label for="crumbguard-cat-' + key + '">' + key + '</label>' +
+		'<input type="checkbox" id="crumbguard-cat-' + key + '" class="crumbguard-switch-input" data-crumbguard-category="' + key + '"' +
 		(key === 'necessary' ? ' checked disabled' : '') + '></div>';
 }
 
 /* Mirrors the markup of templates/banner.php. */
-const BANNER = '<div id="ccc-root" class="ccc-root">' +
-	'<div id="ccc-banner" class="ccc-banner" role="region" hidden><div class="ccc-card">' +
-	'<button type="button" data-ccc-action="accept-all">Accept all</button>' +
-	'<button type="button" data-ccc-action="reject-all">Reject all</button>' +
-	'<button type="button" data-ccc-action="customize">Customise</button>' +
+const BANNER = '<div id="crumbguard-root" class="crumbguard-root">' +
+	'<div id="crumbguard-banner" class="crumbguard-banner" role="region" hidden><div class="crumbguard-card">' +
+	'<button type="button" data-crumbguard-action="accept-all">Accept all</button>' +
+	'<button type="button" data-crumbguard-action="reject-all">Reject all</button>' +
+	'<button type="button" data-crumbguard-action="customize">Customise</button>' +
 	'</div></div>' +
-	'<div id="ccc-modal" class="ccc-modal" role="dialog" aria-modal="true" hidden><div class="ccc-dialog">' +
-	'<button type="button" class="ccc-close" data-ccc-action="close">x</button>' +
+	'<div id="crumbguard-modal" class="crumbguard-modal" role="dialog" aria-modal="true" hidden><div class="crumbguard-dialog">' +
+	'<button type="button" class="crumbguard-close" data-crumbguard-action="close">x</button>' +
 	category('necessary') + category('preferences') + category('statistics') + category('marketing') +
-	'<button type="button" data-ccc-action="save">Save choices</button>' +
-	'<button type="button" data-ccc-action="reject-all">Reject all</button>' +
-	'<button type="button" data-ccc-action="accept-all">Accept all</button>' +
+	'<button type="button" data-crumbguard-action="save">Save choices</button>' +
+	'<button type="button" data-crumbguard-action="reject-all">Reject all</button>' +
+	'<button type="button" data-crumbguard-action="accept-all">Accept all</button>' +
 	'</div></div>' +
-	'<button type="button" id="ccc-settings-button" class="ccc-settings-button" hidden>s</button>' +
+	'<button type="button" id="crumbguard-settings-button" class="crumbguard-settings-button" hidden>s</button>' +
 	'</div>';
 
 function config(overrides) {
@@ -58,7 +58,7 @@ function config(overrides) {
 	});
 	return Object.assign({
 		version: VERSION,
-		rest: 'https://example.test/wp-json/correct-cookie-consent/v1/consent',
+		rest: 'https://example.test/wp-json/crumbguard/v1/consent',
 		policyUrl: '',
 		lang: 'en',
 		categories: [
@@ -87,7 +87,7 @@ function config(overrides) {
 }
 
 function consentCookie(categories, version, t, id) {
-	return 'ccc_consent=' + encodeURIComponent(JSON.stringify({
+	return 'crumbguard_consent=' + encodeURIComponent(JSON.stringify({
 		id: id || ID,
 		v: typeof version === 'number' ? version : VERSION,
 		t: typeof t === 'number' ? t : Math.floor(Date.now() / 1000),
@@ -116,7 +116,7 @@ function page(opts) {
 	vc.on('error', function (e) {
 		errors.push(e);
 	});
-	const banner = opts.noButton ? BANNER.replace(/<button type="button" id="ccc-settings-button"[^>]*>s<\/button>/, '') : BANNER;
+	const banner = opts.noButton ? BANNER.replace(/<button type="button" id="crumbguard-settings-button"[^>]*>s<\/button>/, '') : BANNER;
 	const dom = new JSDOM('<!doctype html><html><head></head><body>' + (opts.body || '') + banner + '</body></html>', {
 		url: 'https://www.example.test/page/',
 		runScripts: 'dangerously',
@@ -137,12 +137,12 @@ function page(opts) {
 		opts.before(w);
 	}
 	w.eval(CORE);
-	w.eval('window.CorrectCookieConsentRules = ' + JSON.stringify(opts.rules || RULES) + ';');
-	w.eval('window.CorrectCookieConsentVersion = ' + (opts.config && typeof opts.config.version === 'number' ? opts.config.version : VERSION) + ';');
+	w.eval('window.CrumbguardRules = ' + JSON.stringify(opts.rules || RULES) + ';');
+	w.eval('window.CrumbguardVersion = ' + (opts.config && typeof opts.config.version === 'number' ? opts.config.version : VERSION) + ';');
 	w.eval(CONSENT_DEFAULT);
 	w.eval(GUARD);
 	if (!opts.noConsent) {
-		w.eval('window.CorrectCookieConsentConfig = ' + JSON.stringify(config(opts.config)) + ';');
+		w.eval('window.CrumbguardConfig = ' + JSON.stringify(config(opts.config)) + ';');
 		w.eval(CONSENT);
 	}
 	if (!opts.noReady) {
@@ -162,7 +162,7 @@ function key(w, el, k, shift) {
 }
 
 function readConsent(w) {
-	const m = /(?:^|;\s*)ccc_consent=([^;]*)/.exec(w.document.cookie);
+	const m = /(?:^|;\s*)crumbguard_consent=([^;]*)/.exec(w.document.cookie);
 	return m ? JSON.parse(decodeURIComponent(m[1])) : null;
 }
 

@@ -2,15 +2,15 @@
 /**
  * Admin-only REST endpoints for the scanner.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /correct-cookie-consent/v1/scan/{start,page,server,finish}.
+ * POST /crumbguard/v1/scan/{start,page,server,finish}.
  *
  * Authentication is WordPress's cookie + wp_rest nonce; the permission callback checks manage_options.
  */
@@ -54,7 +54,7 @@ class Rest_Scan {
 		);
 		foreach ( $routes as $path => $method ) {
 			register_rest_route(
-				'correct-cookie-consent/v1',
+				'crumbguard/v1',
 				'/scan/' . $path,
 				array(
 					'methods'             => 'POST',
@@ -142,7 +142,7 @@ class Rest_Scan {
 	public function finish() {
 		$summary = $this->scanner->finish( get_current_user_id() );
 		if ( null === $summary ) {
-			return new \WP_Error( 'correct_cookie_consent_no_scan', 'No scan in progress.', array( 'status' => 409 ) );
+			return new \WP_Error( 'crumbguard_no_scan', 'No scan in progress.', array( 'status' => 409 ) );
 		}
 		return new \WP_REST_Response( $summary );
 	}
@@ -160,7 +160,7 @@ class Rest_Scan {
 		}
 		$session = $this->scanner->session( get_current_user_id() );
 		if ( null === $session ) {
-			return new \WP_Error( 'correct_cookie_consent_no_scan', 'No scan in progress.', array( 'status' => 409 ) );
+			return new \WP_Error( 'crumbguard_no_scan', 'No scan in progress.', array( 'status' => 409 ) );
 		}
 		if ( ! in_array( $url, $session['urls'], true ) ) {
 			return $this->bad( 'URL is not part of this scan.' );
@@ -235,6 +235,6 @@ class Rest_Scan {
 	 * @return \WP_Error
 	 */
 	private function bad( string $message ): \WP_Error {
-		return new \WP_Error( 'correct_cookie_consent_bad_request', $message, array( 'status' => 400 ) );
+		return new \WP_Error( 'crumbguard_bad_request', $message, array( 'status' => 400 ) );
 	}
 }

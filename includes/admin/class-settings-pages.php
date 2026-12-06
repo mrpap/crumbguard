@@ -2,14 +2,14 @@
 /**
  * Banner and company settings pages.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Admin;
+namespace Crumbguard\Admin;
 
-use CorrectCookieConsent\Banner;
-use CorrectCookieConsent\Policy_Page;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Banner;
+use Crumbguard\Policy_Page;
+use Crumbguard\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings_Pages {
 
-	const GROUP_BANNER  = 'correct_cookie_consent_banner';
-	const GROUP_COMPANY = 'correct_cookie_consent_company';
+	const GROUP_BANNER  = 'crumbguard_banner';
+	const GROUP_COMPANY = 'crumbguard_company';
 
 	const MAX_PATTERN = 200;
 

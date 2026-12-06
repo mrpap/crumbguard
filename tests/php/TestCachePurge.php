@@ -2,12 +2,12 @@
 /**
  * Cache purge tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Cache_Purge;
-use CorrectCookieConsent\Item_Repository;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Cache_Purge;
+use Crumbguard\Item_Repository;
+use Crumbguard\Settings;
 
 /**
  * Verifies that rule changes purge page caches once and drop derived data.
@@ -52,7 +52,7 @@ class TestCachePurge extends WP_UnitTestCase {
 		$spy   = static function () use ( &$fired ) {
 			++$fired;
 		};
-		add_action( 'correct_cookie_consent_rules_changed', $spy );
+		add_action( 'crumbguard_rules_changed', $spy );
 		$purge               = new Cache_Purge();
 		$before              = Settings::all();
 		$before['last_scan'] = array();
@@ -74,6 +74,6 @@ class TestCachePurge extends WP_UnitTestCase {
 		);
 		$purge->settings_updated( $after, $later );
 		$this->assertSame( 1, $fired, 'a later scan with nothing new' );
-		remove_action( 'correct_cookie_consent_rules_changed', $spy );
+		remove_action( 'crumbguard_rules_changed', $spy );
 	}
 }

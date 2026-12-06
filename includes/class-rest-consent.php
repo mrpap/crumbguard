@@ -2,21 +2,21 @@
 /**
  * Public REST route that logs consent choices.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /correct-cookie-consent/v1/consent, plus the retention cron.
+ * POST /crumbguard/v1/consent, plus the retention cron.
  *
  * Public and nonce-free on purpose: pages are cached, so visitors have no nonce.
  */
 class Rest_Consent {
 
-	const ROUTE     = '/correct-cookie-consent/v1/consent';
+	const ROUTE     = '/crumbguard/v1/consent';
 	const MAX_BYTES = 2048;
 	const UUID_V4   = '/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/';
 	const ACTIONS   = array( 'accept_all', 'reject_all', 'custom', 'withdraw' );
@@ -35,7 +35,7 @@ class Rest_Consent {
 	 */
 	public function register_routes(): void {
 		register_rest_route(
-			'correct-cookie-consent/v1',
+			'crumbguard/v1',
 			'/consent',
 			array(
 				'methods'             => 'POST',
@@ -87,7 +87,7 @@ class Rest_Consent {
 			return $result;
 		}
 		if ( strlen( (string) $request->get_body() ) > self::MAX_BYTES ) {
-			return new \WP_Error( 'correct_cookie_consent_too_large', 'Request body too large.', array( 'status' => 413 ) );
+			return new \WP_Error( 'crumbguard_too_large', 'Request body too large.', array( 'status' => 413 ) );
 		}
 		return $result;
 	}
@@ -172,7 +172,7 @@ class Rest_Consent {
 			)
 		);
 		if ( ! $id ) {
-			return new \WP_Error( 'correct_cookie_consent_log_failed', 'Could not store consent.', array( 'status' => 500 ) );
+			return new \WP_Error( 'crumbguard_log_failed', 'Could not store consent.', array( 'status' => 500 ) );
 		}
 		return new \WP_REST_Response( array( 'ok' => true ), 201 );
 	}

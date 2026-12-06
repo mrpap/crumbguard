@@ -2,13 +2,13 @@
 /**
  * Consent log page.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Admin;
+namespace Crumbguard\Admin;
 
 use DateTime;
-use CorrectCookieConsent\Consent_Log;
+use Crumbguard\Consent_Log;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -41,8 +41,8 @@ class Log_Page {
 	 * Hook the export handlers.
 	 */
 	public function register(): void {
-		add_action( 'admin_post_correct_cookie_consent_export_log', array( $this, 'handle_export' ) );
-		add_action( 'admin_post_correct_cookie_consent_export_record', array( $this, 'handle_export_record' ) );
+		add_action( 'admin_post_crumbguard_export_log', array( $this, 'handle_export' ) );
+		add_action( 'admin_post_crumbguard_export_record', array( $this, 'handle_export_record' ) );
 	}
 
 	/**
@@ -118,7 +118,7 @@ class Log_Page {
 	 * unless the request asks for the first rows up to the limit.
 	 */
 	public function handle_export(): void {
-		Menu::authorize( 'correct_cookie_consent_export_log' );
+		Menu::authorize( 'crumbguard_export_log' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in Menu::authorize().
 		$from     = isset( $_POST['from'] ) ? sanitize_text_field( wp_unslash( $_POST['from'] ) ) : '';
 		$to       = isset( $_POST['to'] ) ? sanitize_text_field( wp_unslash( $_POST['to'] ) ) : '';
@@ -129,9 +129,9 @@ class Log_Page {
 			Menu::redirect(
 				Menu::LOG,
 				array(
-					'ccc_truncated' => 1,
-					'from'          => $from,
-					'to'            => $to,
+					'crumbguard_truncated' => 1,
+					'from'                 => $from,
+					'to'                   => $to,
 				)
 			);
 		}
@@ -154,12 +154,12 @@ class Log_Page {
 	 * Stream the CSV download of one entry.
 	 */
 	public function handle_export_record(): void {
-		Menu::authorize( 'correct_cookie_consent_export_record' );
+		Menu::authorize( 'crumbguard_export_record' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified in Menu::authorize().
 		$id  = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0;
 		$csv = $this->export_record_csv( $id );
 		if ( null === $csv ) {
-			wp_die( esc_html__( 'Invalid request.', 'correct-cookie-consent' ), '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'Invalid request.', 'crumbguard' ), '', array( 'response' => 404 ) );
 		}
 		self::send_csv( $csv, 'consent-log-entry-' . $id . '.csv' );
 	}
@@ -188,12 +188,12 @@ class Log_Page {
 		return wp_nonce_url(
 			add_query_arg(
 				array(
-					'action' => 'correct_cookie_consent_export_record',
+					'action' => 'crumbguard_export_record',
 					'id'     => $id,
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'correct_cookie_consent_export_record'
+			'crumbguard_export_record'
 		);
 	}
 
@@ -207,7 +207,7 @@ class Log_Page {
 		$log    = new Consent_Log();
 		$rows   = '' !== $search ? $log->find_by_prefix( $search, self::SEARCH_LIMIT ) : $log->latest( self::LATEST_LIMIT );
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only flags set by a redirect.
-		$truncated         = isset( $_GET['ccc_truncated'] );
+		$truncated         = isset( $_GET['crumbguard_truncated'] );
 		list( $from, $to ) = self::normalise_range(
 			isset( $_GET['from'] ) ? sanitize_text_field( wp_unslash( $_GET['from'] ) ) : '',
 			isset( $_GET['to'] ) ? sanitize_text_field( wp_unslash( $_GET['to'] ) ) : ''

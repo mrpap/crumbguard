@@ -1,8 +1,8 @@
-# Correct Cookie Consent
+# Crumbguard – Correct Cookie Consent
 
 Self-hosted cookie consent for WordPress.
 
-Correct Cookie Consent scans your site locally, builds a real cookie declaration in Swedish and English, shows a consent banner, and blocks scripts and embeds until the visitor has agreed. Nothing visitor-facing depends on an external service.
+Crumbguard scans your site locally, builds a real cookie declaration in Swedish and English, shows a consent banner, and blocks scripts and embeds until the visitor has agreed. Nothing visitor-facing depends on an external service.
 
 ## Features
 
@@ -19,12 +19,12 @@ Correct Cookie Consent scans your site locally, builds a real cookie declaration
 
 ## Requirements
 
-- WordPress 6.5 or later
+- WordPress 6.9 or later
 - PHP 7.4 or later
 
 ## Installation
 
-1. Download `correct-cookie-consent.zip` from the [latest release](https://github.com/mrpap/correct-cookie-consent/releases/latest).
+1. Download `crumbguard.zip` from the [latest release](https://github.com/mrpap/crumbguard/releases/latest).
 2. In WordPress, go to Plugins → Add New → Upload Plugin and upload the zip, then activate it.
 3. Go to Cookies → Rescan website.
 4. Add the Full page block or widget to your cookie policy page.
@@ -41,15 +41,15 @@ bash bin/install-wp-tests.sh   # test WordPress and database
 composer test                  # PHPUnit
 composer lint                  # WordPress Coding Standards
 npm test                       # JavaScript unit tests
-bash bin/build-zip.sh          # GitHub build: build/correct-cookie-consent.zip
-bash bin/build-zip.sh wporg    # WordPress.org build: build/correct-cookie-consent-wporg.zip
+bash bin/build-zip.sh          # GitHub build: build/crumbguard.zip
+bash bin/build-zip.sh wporg    # WordPress.org build: build/crumbguard-wporg.zip
 ```
 
-Development happens on `dev`; `main` holds releases, and every merge from `dev` into `main` is a release. Before merging, raise the version (plugin header, `CORRECT_COOKIE_CONSENT_VERSION`, readme `Stable tag` and changelog); `bash bin/check-version.sh origin/main` checks it, and the same check runs on every pull request into `main`.
+Development happens on `dev`; `main` holds releases, and every merge from `dev` into `main` is a release. Before merging, raise the version (plugin header, `CRUMBGUARD_VERSION`, readme `Stable tag` and changelog); `bash bin/check-version.sh origin/main` checks it, and the same check runs on every pull request into `main`.
 
 On a merge into `main`, GitHub Actions runs the tests and publishes one version in two builds:
 
-- a GitHub release `vX.Y.Z` with `correct-cookie-consent.zip`, which includes an update checker (and an `Update URI` header), so sites installed from GitHub keep updating from GitHub releases;
+- a GitHub release `vX.Y.Z` with `crumbguard.zip`, which includes an update checker (and an `Update URI` header), so sites installed from GitHub keep updating from GitHub releases;
 - the WordPress.org plugin directory, built without the update checker, so sites installed from WordPress.org update from there. This step runs once the repository secrets `SVN_USERNAME` and `SVN_PASSWORD` are set.
 
 ## Credits

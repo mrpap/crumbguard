@@ -2,14 +2,14 @@
 /**
  * Blocking rules tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
 // phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript -- HTML fixtures, not enqueued assets.
 
-use CorrectCookieConsent\Blocking_Rules;
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Blocking_Rules;
+use Crumbguard\Library;
+use Crumbguard\Settings;
 
 /**
  * Verifies rule building and matching.

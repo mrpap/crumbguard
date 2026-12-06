@@ -2,12 +2,12 @@
 /**
  * Elementor widget: full cookie policy page.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Elementor;
+namespace Crumbguard\Elementor;
 
-use CorrectCookieConsent\Declaration;
+use Crumbguard\Declaration;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,14 +32,14 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 	 * Widget name.
 	 */
 	public function get_name() {
-		return 'ccc-full-page';
+		return 'crumbguard-full-page';
 	}
 
 	/**
 	 * Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'Cookie policy (full page)', 'correct-cookie-consent' );
+		return esc_html__( 'Cookie policy (full page)', 'crumbguard' );
 	}
 
 	/**
@@ -53,7 +53,7 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 	 * Panel categories.
 	 */
 	public function get_categories() {
-		return array( 'correct-cookie-consent' );
+		return array( 'crumbguard' );
 	}
 
 	/**
@@ -70,17 +70,17 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => esc_html__( 'Sections', 'correct-cookie-consent' ),
+				'label' => esc_html__( 'Sections', 'crumbguard' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
 			)
 		);
 		$labels = array(
-			'show_what'    => esc_html__( 'What are cookies', 'correct-cookie-consent' ),
-			'show_how'     => esc_html__( 'How we use cookies', 'correct-cookie-consent' ),
-			'show_manage'  => esc_html__( 'Managing cookies', 'correct-cookie-consent' ),
-			'show_legal'   => esc_html__( 'Legal basis', 'correct-cookie-consent' ),
-			'show_rights'  => esc_html__( 'Your rights', 'correct-cookie-consent' ),
-			'show_consent' => esc_html__( 'Your consent', 'correct-cookie-consent' ),
+			'show_what'    => esc_html__( 'What are cookies', 'crumbguard' ),
+			'show_how'     => esc_html__( 'How we use cookies', 'crumbguard' ),
+			'show_manage'  => esc_html__( 'Managing cookies', 'crumbguard' ),
+			'show_legal'   => esc_html__( 'Legal basis', 'crumbguard' ),
+			'show_rights'  => esc_html__( 'Your rights', 'crumbguard' ),
+			'show_consent' => esc_html__( 'Your consent', 'crumbguard' ),
 		);
 		foreach ( $labels as $id => $label ) {
 			$this->add_control(
@@ -88,8 +88,8 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 				array(
 					'label'        => $label,
 					'type'         => \Elementor\Controls_Manager::SWITCHER,
-					'label_on'     => esc_html__( 'Show', 'correct-cookie-consent' ),
-					'label_off'    => esc_html__( 'Hide', 'correct-cookie-consent' ),
+					'label_on'     => esc_html__( 'Show', 'crumbguard' ),
+					'label_off'    => esc_html__( 'Hide', 'crumbguard' ),
 					'return_value' => 'yes',
 					'default'      => 'yes',
 				)
@@ -100,25 +100,25 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_style',
 			array(
-				'label' => esc_html__( 'Style', 'correct-cookie-consent' ),
+				'label' => esc_html__( 'Style', 'crumbguard' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 			)
 		);
-		$headings = '{{WRAPPER}} .ccc-decl h2, {{WRAPPER}} .ccc-group-title';
-		$body     = '{{WRAPPER}} .ccc-decl p, {{WRAPPER}} .ccc-table td';
+		$headings = '{{WRAPPER}} .crumbguard-decl h2, {{WRAPPER}} .crumbguard-group-title';
+		$body     = '{{WRAPPER}} .crumbguard-decl p, {{WRAPPER}} .crumbguard-table td';
 
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'Heading typography', 'correct-cookie-consent' ),
+				'label'    => esc_html__( 'Heading typography', 'crumbguard' ),
 				'selector' => $headings,
 			)
 		);
 		$this->add_control(
 			'heading_color',
 			array(
-				'label'     => esc_html__( 'Heading colour', 'correct-cookie-consent' ),
+				'label'     => esc_html__( 'Heading colour', 'crumbguard' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array( $headings => 'color: {{VALUE}};' ),
 			)
@@ -127,14 +127,14 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'body_typography',
-				'label'    => esc_html__( 'Body typography', 'correct-cookie-consent' ),
+				'label'    => esc_html__( 'Body typography', 'crumbguard' ),
 				'selector' => $body,
 			)
 		);
 		$this->add_control(
 			'text_color',
 			array(
-				'label'     => esc_html__( 'Text colour', 'correct-cookie-consent' ),
+				'label'     => esc_html__( 'Text colour', 'crumbguard' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array( $body => 'color: {{VALUE}};' ),
 			)
@@ -143,7 +143,7 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'section_gap',
 			array(
-				'label'      => esc_html__( 'Section gap', 'correct-cookie-consent' ),
+				'label'      => esc_html__( 'Section gap', 'crumbguard' ),
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em', 'rem' ),
 				'range'      => array(
@@ -156,7 +156,7 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 						'max' => 8,
 					),
 				),
-				'selectors'  => array( '{{WRAPPER}} .ccc-decl' => '--ccc-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .crumbguard-decl' => '--crumbguard-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 		$this->end_controls_section();

@@ -2,10 +2,10 @@
 /**
  * Declared cookie, storage and domain items.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,13 +27,13 @@ class Item_Repository {
 	/**
 	 * Non-autoloaded option holding the data front-end page views need.
 	 */
-	const FRONTEND_CACHE = 'correct_cookie_consent_frontend_cache';
+	const FRONTEND_CACHE = 'crumbguard_frontend_cache';
 
 	/**
 	 * Autoloaded counter bumped on every flush. A cache entry stamped with an older value is stale,
 	 * so a page view that read the items before a change cannot keep its result cached after it.
 	 */
-	const FRONTEND_CACHE_GEN = 'correct_cookie_consent_frontend_gen';
+	const FRONTEND_CACHE_GEN = 'crumbguard_frontend_gen';
 
 	/**
 	 * Columns that change on every scan but never reach visitors.

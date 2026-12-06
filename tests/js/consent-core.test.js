@@ -111,11 +111,11 @@ test('cookie read/write via document object', function () {
 	const doc = { cookie: '' };
 	const c = core.create(['statistics'], 1, NOW, ID);
 	core.writeCookie(c, doc, true);
-	assert.match(doc.cookie, /^ccc_consent=.+; path=\/; max-age=31536000; SameSite=Lax; Secure$/);
+	assert.match(doc.cookie, /^crumbguard_consent=.+; path=\/; max-age=31536000; SameSite=Lax; Secure$/);
 	core.writeCookie(c, doc, false);
 	assert.ok(!/Secure/.test(doc.cookie));
-	const jar = { cookie: 'a=b; ccc_consent=' + core.serialize(c) + '; z=1' };
+	const jar = { cookie: 'a=b; crumbguard_consent=' + core.serialize(c) + '; z=1' };
 	assert.deepEqual(core.readCookie(jar), c);
-	assert.equal(core.readCookie({ cookie: 'ccc_consent=%%%' }), null);
+	assert.equal(core.readCookie({ cookie: 'crumbguard_consent=%%%' }), null);
 	assert.equal(core.readCookie({}), null);
 });

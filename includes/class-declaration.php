@@ -2,10 +2,10 @@
 /**
  * Cookie declaration renderer.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -122,7 +122,7 @@ class Declaration {
 			)
 		);
 
-		$ccc_data = array(
+		$crumbguard_data = array(
 			'show'        => $show,
 			'sections'    => $sections,
 			'bodies'      => array(),
@@ -132,10 +132,10 @@ class Declaration {
 			'style'       => Banner::accent_vars(),
 		);
 		foreach ( $sections as $key => $section ) {
-			$ccc_data['bodies'][ $key ] = self::body_html( $key, $section['body'] );
+			$crumbguard_data['bodies'][ $key ] = self::body_html( $key, $section['body'] );
 		}
 
-		return self::capture( 'full-page.php', $ccc_data );
+		return self::capture( 'full-page.php', $crumbguard_data );
 	}
 
 	/**
@@ -189,13 +189,13 @@ class Declaration {
 	 * @return string Escaped HTML.
 	 */
 	private static function table_html( array $groups, bool $settings_link ): string {
-		$ccc_data = array(
+		$crumbguard_data = array(
 			'groups'        => $groups,
 			'texts'         => Texts::declaration(),
 			'updated'       => self::last_updated(),
 			'settings_link' => $settings_link && Settings::is_live() ? Texts::consent_box()['table_link'] : '',
 		);
-		return self::capture( 'cookies-table-inner.php', $ccc_data, false );
+		return self::capture( 'cookies-table-inner.php', $crumbguard_data, false );
 	}
 
 	/**
@@ -216,16 +216,16 @@ class Declaration {
 	 * Render a template with data, enqueueing the stylesheet.
 	 *
 	 * @param string $file    Template file under templates/.
-	 * @param array  $ccc_data Data.
+	 * @param array  $crumbguard_data Data.
 	 * @param bool   $enqueue Whether to enqueue the stylesheet.
 	 * @return string
 	 */
-	private static function capture( string $file, array $ccc_data, bool $enqueue = true ): string {
+	private static function capture( string $file, array $crumbguard_data, bool $enqueue = true ): string {
 		if ( $enqueue ) {
-			wp_enqueue_style( 'ccc-declaration', CORRECT_COOKIE_CONSENT_URL . 'assets/css/declaration.css', array(), CORRECT_COOKIE_CONSENT_VERSION );
+			wp_enqueue_style( 'crumbguard-declaration', CRUMBGUARD_URL . 'assets/css/declaration.css', array(), CRUMBGUARD_VERSION );
 		}
 		ob_start();
-		include CORRECT_COOKIE_CONSENT_PATH . 'templates/' . $file;
+		include CRUMBGUARD_PATH . 'templates/' . $file;
 		return (string) ob_get_clean();
 	}
 }

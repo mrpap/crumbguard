@@ -2,10 +2,10 @@
 /**
  * Scanner backend: page list, per-user scan session, finishing.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,13 +21,13 @@ class Scanner {
 
 	const SESSION_TTL = 1800;
 
-	const SESSION_PREFIX = 'correct_cookie_consent_scan_';
+	const SESSION_PREFIX = 'crumbguard_scan_';
 
 	/**
 	 * Autoloaded counter stored in every session. Bumping it ends all sessions at once, including
 	 * those kept in a persistent object cache, where the options-table sweep cannot see them.
 	 */
-	const SESSION_EPOCH = 'correct_cookie_consent_scan_epoch';
+	const SESSION_EPOCH = 'crumbguard_scan_epoch';
 	const MAX_REDIRECTS = 3;
 
 	/**
@@ -46,14 +46,14 @@ class Scanner {
 	/**
 	 * Register (not enqueue) the admin scan runner with its localized data, for administrators.
 	 *
-	 * The Overview page enqueues the 'ccc-admin-scan' handle; the data is in window.CorrectCookieConsentScanL10n.
+	 * The Overview page enqueues the 'crumbguard-admin-scan' handle; the data is in window.CrumbguardScanL10n.
 	 */
 	public static function register_admin_script(): void {
-		if ( ! current_user_can( 'manage_options' ) || wp_script_is( 'ccc-admin-scan', 'registered' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || wp_script_is( 'crumbguard-admin-scan', 'registered' ) ) {
 			return;
 		}
-		wp_register_script( 'ccc-admin-scan', CORRECT_COOKIE_CONSENT_URL . 'assets/js/admin-scan.js', array(), CORRECT_COOKIE_CONSENT_VERSION, true );
-		wp_localize_script( 'ccc-admin-scan', 'CorrectCookieConsentScanL10n', self::admin_script_data() );
+		wp_register_script( 'crumbguard-admin-scan', CRUMBGUARD_URL . 'assets/js/admin-scan.js', array(), CRUMBGUARD_VERSION, true );
+		wp_localize_script( 'crumbguard-admin-scan', 'CrumbguardScanL10n', self::admin_script_data() );
 	}
 
 	/**
@@ -63,25 +63,25 @@ class Scanner {
 	 */
 	public static function admin_script_data(): array {
 		return array(
-			'rest'    => rest_url( 'correct-cookie-consent/v1/' ),
+			'rest'    => rest_url( 'crumbguard/v1/' ),
 			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'strings' => array(
 				/* translators: 1: page number, 2: number of pages, 3: phase, e.g. "checking without consent". */
-				'progress'      => __( 'Scanning page %1$d of %2$d (%3$s)', 'correct-cookie-consent' ),
-				'phaseNone'     => __( 'checking without consent', 'correct-cookie-consent' ),
-				'phaseAccepted' => __( 'checking with consent', 'correct-cookie-consent' ),
-				'phaseServer'   => __( 'checking cookies set by the server', 'correct-cookie-consent' ),
-				'finishing'     => __( 'Saving the results…', 'correct-cookie-consent' ),
-				'keepOpen'      => __( 'Keep this page open while the scan runs. If you leave, the scan pauses; start it again within 30 minutes and it continues where it stopped.', 'correct-cookie-consent' ),
+				'progress'      => __( 'Scanning page %1$d of %2$d (%3$s)', 'crumbguard' ),
+				'phaseNone'     => __( 'checking without consent', 'crumbguard' ),
+				'phaseAccepted' => __( 'checking with consent', 'crumbguard' ),
+				'phaseServer'   => __( 'checking cookies set by the server', 'crumbguard' ),
+				'finishing'     => __( 'Saving the results…', 'crumbguard' ),
+				'keepOpen'      => __( 'Keep this page open while the scan runs. If you leave, the scan pauses; start it again within 30 minutes and it continues where it stopped.', 'crumbguard' ),
 				/* translators: %s: page URL. */
-				'pageFailed'    => __( 'Could not load %s. It is recorded as failed.', 'correct-cookie-consent' ),
+				'pageFailed'    => __( 'Could not load %s. It is recorded as failed.', 'crumbguard' ),
 				/* translators: %s: page URL. */
-				'saveFailed'    => __( 'Could not save the result for %s.', 'correct-cookie-consent' ),
-				'startFailed'   => __( 'The scan could not be started.', 'correct-cookie-consent' ),
-				'finishFailed'  => __( 'The scan could not be finished.', 'correct-cookie-consent' ),
+				'saveFailed'    => __( 'Could not save the result for %s.', 'crumbguard' ),
+				'startFailed'   => __( 'The scan could not be started.', 'crumbguard' ),
+				'finishFailed'  => __( 'The scan could not be finished.', 'crumbguard' ),
 				/* translators: 1: pages scanned, 2: pages that failed, 3: cookies declared, 4: cookies that need review. */
-				'summary'       => __( 'Scan complete. Pages scanned: %1$d (failed: %2$d). Cookies declared: %3$d. Needs review: %4$d.', 'correct-cookie-consent' ),
-				'allFailed'     => __( 'No page could be scanned, so the cookie list was not changed. Check that the site loads for logged-in administrators and try again.', 'correct-cookie-consent' ),
+				'summary'       => __( 'Scan complete. Pages scanned: %1$d (failed: %2$d). Cookies declared: %3$d. Needs review: %4$d.', 'crumbguard' ),
+				'allFailed'     => __( 'No page could be scanned, so the cookie list was not changed. Check that the site loads for logged-in administrators and try again.', 'crumbguard' ),
 			),
 		);
 	}
@@ -92,7 +92,7 @@ class Scanner {
 	 * @param string $plugin Plugin basename.
 	 */
 	public function on_plugin_change( $plugin = '' ): void {
-		if ( plugin_basename( CORRECT_COOKIE_CONSENT_FILE ) === $plugin ) {
+		if ( plugin_basename( CRUMBGUARD_FILE ) === $plugin ) {
 			return;
 		}
 		$this->recommend_rescan();
@@ -208,7 +208,7 @@ class Scanner {
 		 *
 		 * @param string[] $types Post type names.
 		 */
-		$types = apply_filters( 'correct_cookie_consent_scan_post_types', $types );
+		$types = apply_filters( 'crumbguard_scan_post_types', $types );
 		return is_array( $types ) ? array_values( array_filter( array_map( 'strval', $types ), 'post_type_exists' ) ) : array();
 	}
 
@@ -522,7 +522,7 @@ class Scanner {
 				array(
 					'timeout'     => 10,
 					'redirection' => 0, // Followed by hand so every hop is checked against the site host.
-					'sslverify'   => apply_filters( 'correct_cookie_consent_scan_sslverify', 'local' !== wp_get_environment_type() ),
+					'sslverify'   => apply_filters( 'crumbguard_scan_sslverify', 'local' !== wp_get_environment_type() ),
 				)
 			);
 			if ( is_wp_error( $response ) ) {

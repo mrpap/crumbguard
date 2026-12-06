@@ -2,10 +2,10 @@
 /**
  * Cookie policy page resolution.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Policy_Page {
 
-	const TRANSIENT = 'correct_cookie_consent_policy_page';
+	const TRANSIENT = 'crumbguard_policy_page';
 
 	/**
 	 * Page id: the setting, else the detected page (cached 12 hours).
@@ -56,10 +56,10 @@ class Policy_Page {
 	public static function detect(): int {
 		global $wpdb;
 
-		$shortcode = '%' . $wpdb->esc_like( '[correct_cookie_consent_full_page' ) . '%';
-		$block     = '%' . $wpdb->esc_like( '<!-- wp:correct-cookie-consent/full-page' ) . '%';
-		$plain     = '%' . $wpdb->esc_like( '"widgetType":"ccc-full-page"' ) . '%';
-		$slashed   = '%' . $wpdb->esc_like( '\"widgetType\":\"ccc-full-page\"' ) . '%';
+		$shortcode = '%' . $wpdb->esc_like( '[crumbguard_full_page' ) . '%';
+		$block     = '%' . $wpdb->esc_like( '<!-- wp:crumbguard/full-page' ) . '%';
+		$plain     = '%' . $wpdb->esc_like( '"widgetType":"crumbguard-full-page"' ) . '%';
+		$slashed   = '%' . $wpdb->esc_like( '\"widgetType\":\"crumbguard-full-page\"' ) . '%';
 
 		// Direct query: one lookup across content and Elementor meta, result cached by id().
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

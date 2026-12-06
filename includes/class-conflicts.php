@@ -2,12 +2,12 @@
 /**
  * Detects other consent plugins and scanned CMPs.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
-use CorrectCookieConsent\Admin\Menu;
+use Crumbguard\Admin\Menu;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Conflicts {
 
-	const TRANSIENT = 'correct_cookie_consent_conflict_on_activation';
+	const TRANSIENT = 'crumbguard_conflict_on_activation';
 
 	/**
 	 * Plugin directory slug => label.
@@ -149,20 +149,20 @@ class Conflicts {
 				'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
 				sprintf(
 					/* translators: %s: consent tool name, for example Cookiebot. */
-					esc_html__( 'Correct Cookie Consent conflicts with %s.', 'correct-cookie-consent' ),
+					esc_html__( 'Crumbguard conflicts with %s.', 'crumbguard' ),
 					esc_html( $label )
 				),
 				esc_html(
 					array() !== $paths
 						? sprintf(
 							/* translators: 1: consent tool name, 2: list of page paths. */
-							__( '%1$s\'s script was found during the scan on: %2$s. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again.', 'correct-cookie-consent' ),
+							__( '%1$s\'s script was found during the scan on: %2$s. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again.', 'crumbguard' ),
 							$label,
 							implode( ', ', $paths )
 						)
 						: sprintf(
 							/* translators: %s: consent tool name. */
-							__( '%s\'s script was found during the scan. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again.', 'correct-cookie-consent' ),
+							__( '%s\'s script was found during the scan. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again.', 'crumbguard' ),
 							$label
 						)
 				)
@@ -178,12 +178,12 @@ class Conflicts {
 			'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
 			sprintf(
 				/* translators: %s: list of plugin names. */
-				esc_html__( 'Correct Cookie Consent conflicts with %s.', 'correct-cookie-consent' ),
+				esc_html__( 'Crumbguard conflicts with %s.', 'crumbguard' ),
 				$list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Labels are escaped above.
 			),
 			sprintf(
 				/* translators: %s: list of plugin names. */
-				esc_html__( 'Two cookie plugins will show two banners and block scripts unpredictably. Deactivate and delete %s, then run a new scan.', 'correct-cookie-consent' ),
+				esc_html__( 'Two cookie plugins will show two banners and block scripts unpredictably. Deactivate and delete %s, then run a new scan.', 'crumbguard' ),
 				$list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Labels are escaped above.
 			)
 		);

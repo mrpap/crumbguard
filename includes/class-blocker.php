@@ -2,15 +2,15 @@
 /**
  * Output buffer blocker.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Rewrites front-end HTML pages through an output buffer.
+ * Rewrites front-end HTML pages through the WordPress template output buffer.
  */
 class Blocker {
 
@@ -61,12 +61,29 @@ class Blocker {
 	}
 
 	/**
-	 * Start buffering on front-end pages.
+	 * On front-end pages, rewrite the page through the WordPress template output buffer (WP 6.9+).
+	 *
+	 * WordPress opens and closes that buffer itself; this plugin opens none. The buffer is forced on
+	 * for these pages, because without it scripts and embeds would run before consent.
 	 */
 	public function start(): void {
-		if ( Context::is_frontend_page() ) {
-			ob_start( array( $this, 'filter_output' ) );
+		if ( ! Context::is_frontend_page() ) {
+			return;
 		}
+		add_filter( 'wp_template_enhancement_output_buffer', array( $this, 'filter_page' ) );
+		add_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_true', PHP_INT_MAX );
+	}
+
+	/**
+	 * Template output buffer filter: the whole HTML page in one piece.
+	 *
+	 * @param string $html Page HTML.
+	 * @return string
+	 */
+	public function filter_page( $html ): string {
+		$this->seen_html = false;
+		$this->carry     = '';
+		return $this->filter_output( (string) $html, PHP_OUTPUT_HANDLER_FINAL );
 	}
 
 	/**

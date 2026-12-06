@@ -2,11 +2,11 @@
 /**
  * Policy page tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Policy_Page;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Policy_Page;
+use Crumbguard\Settings;
 
 /**
  * Verifies policy page detection.
@@ -19,7 +19,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 		delete_option( Settings::OPTION );
-		delete_transient( 'correct_cookie_consent_policy_page' );
+		delete_transient( 'crumbguard_policy_page' );
 	}
 
 	/**
@@ -30,7 +30,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => 'Intro [correct_cookie_consent_full_page] outro',
+				'post_content' => 'Intro [crumbguard_full_page] outro',
 			)
 		);
 		$this->assertSame( $id, Policy_Page::detect() );
@@ -44,7 +44,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '<!-- wp:correct-cookie-consent/full-page /-->',
+				'post_content' => '<!-- wp:crumbguard/full-page /-->',
 			)
 		);
 		$this->assertSame( $id, Policy_Page::detect() );
@@ -60,11 +60,11 @@ class TestPolicyPage extends WP_UnitTestCase {
 				'post_status' => 'publish',
 			)
 		);
-		update_post_meta( $id, '_elementor_data', '[{"widgetType":"ccc-full-page"}]' );
+		update_post_meta( $id, '_elementor_data', '[{"widgetType":"crumbguard-full-page"}]' );
 		$this->assertSame( $id, Policy_Page::detect() );
 
 		delete_post_meta( $id, '_elementor_data' );
-		add_post_meta( $id, '_elementor_data', '[{\"widgetType\":\"ccc-full-page\"}]' );
+		add_post_meta( $id, '_elementor_data', '[{\"widgetType\":\"crumbguard-full-page\"}]' );
 		$this->assertSame( $id, Policy_Page::detect() );
 	}
 
@@ -76,21 +76,21 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'draft',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$first  = self::factory()->post->create(
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$second = self::factory()->post->create(
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$this->assertSame( $first, Policy_Page::detect() );
@@ -105,7 +105,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$chosen = self::factory()->post->create(
@@ -123,17 +123,17 @@ class TestPolicyPage extends WP_UnitTestCase {
 	 */
 	public function test_id_caches_result() {
 		$this->assertSame( 0, Policy_Page::id() );
-		$this->assertSame( 0, get_transient( 'correct_cookie_consent_policy_page' ) );
+		$this->assertSame( 0, get_transient( 'crumbguard_policy_page' ) );
 		// A page saved through WordPress resets the cache (Shortcodes), so it is found at once.
 		$page = self::factory()->post->create(
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$this->assertSame( $page, Policy_Page::id() );
-		$this->assertSame( $page, get_transient( 'correct_cookie_consent_policy_page' ) );
+		$this->assertSame( $page, get_transient( 'crumbguard_policy_page' ) );
 	}
 
 	/**
@@ -151,7 +151,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$this->assertSame( get_permalink( $id ), Policy_Page::url() );
@@ -165,7 +165,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$this->assertSame( $first, Policy_Page::id() );
@@ -173,7 +173,7 @@ class TestPolicyPage extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		wp_trash_post( $first );

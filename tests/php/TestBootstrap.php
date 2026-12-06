@@ -2,10 +2,10 @@
 /**
  * Bootstrap smoke tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Plugin;
+use Crumbguard\Plugin;
 
 /**
  * Verifies the plugin loads and the autoloader is safe.
@@ -16,7 +16,7 @@ class TestBootstrap extends WP_UnitTestCase {
 	 * Version constant is defined.
 	 */
 	public function test_version_constant_is_defined() {
-		$this->assertTrue( defined( 'CORRECT_COOKIE_CONSENT_VERSION' ) );
+		$this->assertTrue( defined( 'CRUMBGUARD_VERSION' ) );
 	}
 
 	/**
@@ -30,6 +30,6 @@ class TestBootstrap extends WP_UnitTestCase {
 	 * Missing classes return false quietly.
 	 */
 	public function test_autoloader_ignores_missing_class() {
-		$this->assertFalse( class_exists( 'CorrectCookieConsent\Does_Not_Exist' ) );
+		$this->assertFalse( class_exists( 'Crumbguard\Does_Not_Exist' ) );
 	}
 }

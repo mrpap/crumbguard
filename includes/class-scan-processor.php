@@ -2,10 +2,10 @@
 /**
  * Turns raw scanner output into item changes.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -161,7 +161,7 @@ class Scan_Processor {
 			}
 		}
 
-		$this->add_candidate( $candidates, 'cookie', 'ccc_consent', $this->own_cookie_fields(), '', true );
+		$this->add_candidate( $candidates, 'cookie', 'crumbguard_consent', $this->own_cookie_fields(), '', true );
 
 		$by_key = array();
 		foreach ( $existing as $row ) {
@@ -368,12 +368,12 @@ class Scan_Processor {
 	 * @return array
 	 */
 	private function own_cookie_fields(): array {
-		$hit                = $this->library->match_cookie( 'ccc_consent', 'cookie' );
+		$hit                = $this->library->match_cookie( 'crumbguard_consent', 'cookie' );
 		$fields             = $hit
 			? $this->library_fields( $hit['service'], $hit['cookie'] )
 			: array(
-				'service_id'       => 'correct-cookie-consent',
-				'provider'         => 'Correct Cookie Consent',
+				'service_id'       => 'crumbguard',
+				'provider'         => 'Crumbguard',
 				'purpose_override' => null,
 				'duration'         => Duration::encode(
 					array(

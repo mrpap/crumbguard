@@ -2,10 +2,10 @@
 /**
  * Language detection tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Language;
+use Crumbguard\Language;
 
 /**
  * Verifies visitor language detection.

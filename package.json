@@ -1,5 +1,5 @@
 {
-	"name": "correct-cookie-consent",
+	"name": "crumbguard",
 	"private": true,
 	"scripts": {
 		"test": "node --test tests/js/*.test.js",

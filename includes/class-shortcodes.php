@@ -2,15 +2,15 @@
 /**
  * Declaration shortcodes.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * [correct_cookie_consent_full_page] and [correct_cookie_consent_table].
+ * [crumbguard_full_page] and [crumbguard_table].
  */
 class Shortcodes {
 
@@ -18,8 +18,8 @@ class Shortcodes {
 	 * Hook in.
 	 */
 	public function register(): void {
-		add_shortcode( 'correct_cookie_consent_full_page', array( $this, 'full_page' ) );
-		add_shortcode( 'correct_cookie_consent_table', array( $this, 'table' ) );
+		add_shortcode( 'crumbguard_full_page', array( $this, 'full_page' ) );
+		add_shortcode( 'crumbguard_table', array( $this, 'table' ) );
 		// A page that just received the full-page shortcode must be found right away.
 		add_action( 'save_post_page', array( __CLASS__, 'forget_policy_page' ) );
 		add_action( 'deleted_post', array( __CLASS__, 'forget_policy_page' ) );
@@ -40,7 +40,7 @@ class Shortcodes {
 	 * @return string
 	 */
 	public function full_page( $atts ): string {
-		$atts     = shortcode_atts( array( 'hide' => '' ), (array) $atts, 'correct_cookie_consent_full_page' );
+		$atts     = shortcode_atts( array( 'hide' => '' ), (array) $atts, 'crumbguard_full_page' );
 		$sections = array();
 		foreach ( explode( ',', (string) $atts['hide'] ) as $key ) {
 			$key = strtolower( trim( $key ) );
@@ -58,7 +58,7 @@ class Shortcodes {
 	 * @return string
 	 */
 	public function table( $atts ): string {
-		$atts = shortcode_atts( array( 'settings_link' => 'no' ), (array) $atts, 'correct_cookie_consent_table' );
+		$atts = shortcode_atts( array( 'settings_link' => 'no' ), (array) $atts, 'crumbguard_table' );
 		return Declaration::render_table(
 			array( 'settings_link' => in_array( strtolower( (string) $atts['settings_link'] ), array( 'yes', 'true', '1', 'on' ), true ) )
 		);

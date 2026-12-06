@@ -2,10 +2,10 @@
 /**
  * Plugin orchestrator.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,11 +46,18 @@ class Plugin {
 	}
 
 	/**
+	 * Load the translations bundled with the GitHub build. WordPress.org installs get theirs from translate.wordpress.org.
+	 */
+	public function load_translations(): void {
+		load_plugin_textdomain( 'crumbguard', false, dirname( plugin_basename( CRUMBGUARD_FILE ) ) . '/languages' );
+	}
+
+	/**
 	 * Boot on plugins_loaded and register every module.
 	 */
 	public function boot(): void {
 		Installer::maybe_upgrade();
-		load_plugin_textdomain( 'correct-cookie-consent', false, dirname( plugin_basename( CORRECT_COOKIE_CONSENT_FILE ) ) . '/languages' );
+		add_action( 'init', array( $this, 'load_translations' ) ); // Bundled translations; the WordPress.org build leaves this out.
 
 		$plugin = $this;
 		$this->register_module(

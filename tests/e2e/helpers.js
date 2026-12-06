@@ -5,7 +5,7 @@ const path = require('path');
 const { test: base, expect } = require('@playwright/test');
 
 const SITE_HOST = 'wptests.test';
-const STATE_DIR = process.env.CCC_E2E_STATE_DIR || path.join(os.tmpdir(), 'ccc-e2e-state');
+const STATE_DIR = process.env.CRUMBGUARD_E2E_STATE_DIR || path.join(os.tmpdir(), 'crumbguard-e2e-state');
 
 function fixture() {
 	return JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'fixture.json'), 'utf8'));
@@ -16,13 +16,13 @@ const GTAG_STUB =
 	'window.dataLayer=window.dataLayer||[];' +
 	'window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};' +
 	'document.cookie="_ga=GA1.1.123.456; path=/";' +
-	'window.__cccE2eGtagLoaded=true;';
+	'window.__crumbguardE2eGtagLoaded=true;';
 
 // Stand-in for the YouTube iframe API, enough for Elementor's video widget to build its player iframe.
 const YT_API_STUB =
 	'(function(){' +
 	'function Player(el,o){o=o||{};var t=typeof el==="string"?document.getElementById(el):el;' +
-	'var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+(o.videoId||"");f.className="ccc-e2e-yt-player";' +
+	'var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+(o.videoId||"");f.className="crumbguard-e2e-yt-player";' +
 	'if(t&&t.parentNode){t.parentNode.replaceChild(f,t);}' +
 	'var self=this;["mute","unMute","playVideo","pauseVideo","stopVideo","seekTo","destroy","setSize","loadVideoById","cueVideoById"].forEach(function(m){self[m]=function(){};});' +
 	'self.getIframe=function(){return f;};self.getPlayerState=function(){return -1;};' +
@@ -81,7 +81,7 @@ async function cookie(context, name) {
 }
 
 async function consentCats(context) {
-	const c = await cookie(context, 'ccc_consent');
+	const c = await cookie(context, 'crumbguard_consent');
 	if (!c) {
 		return null;
 	}

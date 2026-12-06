@@ -2,15 +2,15 @@
 /**
  * Elementor integration.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Elementor;
+namespace Crumbguard\Elementor;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adds the Correct Cookie Consent widget category and both widgets when Elementor is present.
+ * Adds the Crumbguard widget category and both widgets when Elementor is present.
  *
  * Nothing here references an Elementor class until Elementor has loaded, and the
  * widget files (which extend Elementor classes) are only autoloaded from callbacks
@@ -38,15 +38,15 @@ class Integration {
 	}
 
 	/**
-	 * Add the Correct Cookie Consent category.
+	 * Add the Crumbguard category.
 	 *
 	 * @param object $elements_manager Elementor elements manager.
 	 */
 	public function register_category( $elements_manager ): void {
 		$elements_manager->add_category(
-			'correct-cookie-consent',
+			'crumbguard',
 			array(
-				'title' => 'Correct Cookie Consent',
+				'title' => 'Crumbguard',
 				'icon'  => 'fa fa-plug',
 			)
 		);
@@ -68,21 +68,21 @@ class Integration {
 	 * @param \Elementor\Widget_Base $widget Widget being configured.
 	 */
 	public static function add_table_style_controls( $widget ): void {
-		$table = '{{WRAPPER}} .ccc-table';
-		$cells = '{{WRAPPER}} .ccc-table td, {{WRAPPER}} .ccc-table th';
+		$table = '{{WRAPPER}} .crumbguard-table';
+		$cells = '{{WRAPPER}} .crumbguard-table td, {{WRAPPER}} .crumbguard-table th';
 
 		$widget->add_control(
 			'table_header_background',
 			array(
-				'label'     => esc_html__( 'Table header background', 'correct-cookie-consent' ),
+				'label'     => esc_html__( 'Table header background', 'crumbguard' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .ccc-table th' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .crumbguard-table th' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$widget->add_control(
 			'border_color',
 			array(
-				'label'     => esc_html__( 'Border colour', 'correct-cookie-consent' ),
+				'label'     => esc_html__( 'Border colour', 'crumbguard' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					$table . ', ' . $cells => 'border-color: {{VALUE}};',
@@ -92,7 +92,7 @@ class Integration {
 		$widget->add_responsive_control(
 			'cell_padding',
 			array(
-				'label'      => esc_html__( 'Cell padding', 'correct-cookie-consent' ),
+				'label'      => esc_html__( 'Cell padding', 'crumbguard' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
 				'selectors'  => array( $cells => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),

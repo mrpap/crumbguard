@@ -1,7 +1,7 @@
 name: Release
 
 # A merge into main is a release. One version, two builds:
-#   - GitHub release vX.Y.Z with correct-cookie-consent.zip (keeps the GitHub update checker),
+#   - GitHub release vX.Y.Z with crumbguard.zip (keeps the GitHub update checker),
 #   - WordPress.org plugin directory (no update checker), once SVN credentials are set:
 #     repository secrets SVN_USERNAME (WordPress.org username) and SVN_PASSWORD (the SVN password
 #     from the WordPress.org profile, Account & Security). Without them this step is skipped.
@@ -53,15 +53,15 @@ jobs:
 
       - name: Check both releases
         run: |
-          bash bin/check-zip.sh build/correct-cookie-consent.zip github
-          bash bin/check-zip.sh build/correct-cookie-consent-wporg.zip wporg
+          bash bin/check-zip.sh build/crumbguard.zip github
+          bash bin/check-zip.sh build/crumbguard-wporg.zip wporg
 
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "v$VERSION" build/correct-cookie-consent.zip \
+          gh release create "v$VERSION" build/crumbguard.zip \
             --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
 
       - name: WordPress.org
@@ -70,9 +70,9 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: correct-cookie-consent
+          SLUG: crumbguard
           VERSION: ${{ steps.version.outputs.version }}
-          BUILD_DIR: build/wporg/correct-cookie-consent
+          BUILD_DIR: build/wporg/crumbguard
 
       - name: WordPress.org skipped
         if: env.WPORG_READY != 'true'

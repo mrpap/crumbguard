@@ -9,7 +9,7 @@
 	convertDeprecationsToExceptions="true"
 >
 	<testsuites>
-		<testsuite name="correct-cookie-consent">
+		<testsuite name="crumbguard">
 			<directory prefix="Test" suffix=".php">tests/php</directory>
 		</testsuite>
 	</testsuites>

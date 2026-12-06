@@ -4,12 +4,12 @@
 		module.exports = api;
 	}
 	if (root && typeof root === 'object') {
-		root.CorrectCookieConsentCore = api;
+		root.CrumbguardCore = api;
 	}
 }(typeof window !== 'undefined' ? window : this, function (root) {
 	'use strict';
 
-	var COOKIE_NAME = 'ccc_consent';
+	var COOKIE_NAME = 'crumbguard_consent';
 	var CATEGORIES = ['necessary', 'preferences', 'statistics', 'marketing'];
 	var MAX_LENGTH = 1024;
 	var MAX_AGE = 365 * 86400;

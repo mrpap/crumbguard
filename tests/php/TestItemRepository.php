@@ -2,11 +2,11 @@
 /**
  * Item repository tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Item_Repository;
+use Crumbguard\Installer;
+use Crumbguard\Item_Repository;
 
 /**
  * Verifies persistence and queries.

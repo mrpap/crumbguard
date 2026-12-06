@@ -2,10 +2,10 @@
 /**
  * Request context.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -96,7 +96,7 @@ class Context {
 					define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Cache plugins' contract.
 				}
 				nocache_headers(); // No-op once headers are sent, hence the early template_redirect call.
-				do_action( 'correct_cookie_consent_scan_mode_started', self::$scan_mode_cache );
+				do_action( 'crumbguard_scan_mode_started', self::$scan_mode_cache );
 			}
 		}
 		return self::$scan_mode_cache;
@@ -118,11 +118,11 @@ class Context {
 	 */
 	private static function resolve_scan_mode(): ?string {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- The session token is the credential.
-		if ( ! isset( $_GET['ccc_scan'], $_GET['ccc_scan_mode'] ) ) {
+		if ( ! isset( $_GET['crumbguard_scan'], $_GET['crumbguard_scan_mode'] ) ) {
 			return null;
 		}
-		$token = sanitize_text_field( wp_unslash( $_GET['ccc_scan'] ) );
-		$mode  = sanitize_text_field( wp_unslash( $_GET['ccc_scan_mode'] ) );
+		$token = sanitize_text_field( wp_unslash( $_GET['crumbguard_scan'] ) );
+		$mode  = sanitize_text_field( wp_unslash( $_GET['crumbguard_scan_mode'] ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( ! in_array( $mode, array( 'none', 'accepted' ), true ) || '' === $token ) {
 			return null;

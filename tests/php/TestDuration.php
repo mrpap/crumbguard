@@ -2,10 +2,10 @@
 /**
  * Duration tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Duration;
+use Crumbguard\Duration;
 
 /**
  * Verifies labels and the DB encoding.

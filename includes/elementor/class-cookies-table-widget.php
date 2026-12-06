@@ -2,12 +2,12 @@
 /**
  * Elementor widget: cookie table.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Elementor;
+namespace Crumbguard\Elementor;
 
-use CorrectCookieConsent\Declaration;
+use Crumbguard\Declaration;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,14 +20,14 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 	 * Widget name.
 	 */
 	public function get_name() {
-		return 'ccc-cookies-table';
+		return 'crumbguard-cookies-table';
 	}
 
 	/**
 	 * Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'Cookie table', 'correct-cookie-consent' );
+		return esc_html__( 'Cookie table', 'crumbguard' );
 	}
 
 	/**
@@ -41,7 +41,7 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 	 * Panel categories.
 	 */
 	public function get_categories() {
-		return array( 'correct-cookie-consent' );
+		return array( 'crumbguard' );
 	}
 
 	/**
@@ -58,17 +58,17 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_content',
 			array(
-				'label' => esc_html__( 'Table', 'correct-cookie-consent' ),
+				'label' => esc_html__( 'Table', 'crumbguard' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
 			)
 		);
 		$this->add_control(
 			'show_settings_link',
 			array(
-				'label'        => esc_html__( 'Show settings link', 'correct-cookie-consent' ),
+				'label'        => esc_html__( 'Show settings link', 'crumbguard' ),
 				'type'         => \Elementor\Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'correct-cookie-consent' ),
-				'label_off'    => esc_html__( 'Hide', 'correct-cookie-consent' ),
+				'label_on'     => esc_html__( 'Show', 'crumbguard' ),
+				'label_off'    => esc_html__( 'Hide', 'crumbguard' ),
 				'return_value' => 'yes',
 				'default'      => '',
 			)
@@ -78,7 +78,7 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_style',
 			array(
-				'label' => esc_html__( 'Style', 'correct-cookie-consent' ),
+				'label' => esc_html__( 'Style', 'crumbguard' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 			)
 		);
@@ -86,24 +86,24 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'heading_typography',
-				'label'    => esc_html__( 'Heading typography', 'correct-cookie-consent' ),
-				'selector' => '{{WRAPPER}} .ccc-decl h2, {{WRAPPER}} .ccc-group-title',
+				'label'    => esc_html__( 'Heading typography', 'crumbguard' ),
+				'selector' => '{{WRAPPER}} .crumbguard-decl h2, {{WRAPPER}} .crumbguard-group-title',
 			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'body_typography',
-				'label'    => esc_html__( 'Body typography', 'correct-cookie-consent' ),
-				'selector' => '{{WRAPPER}} .ccc-decl p, {{WRAPPER}} .ccc-table td',
+				'label'    => esc_html__( 'Body typography', 'crumbguard' ),
+				'selector' => '{{WRAPPER}} .crumbguard-decl p, {{WRAPPER}} .crumbguard-table td',
 			)
 		);
 		$this->add_control(
 			'text_color',
 			array(
-				'label'     => esc_html__( 'Text colour', 'correct-cookie-consent' ),
+				'label'     => esc_html__( 'Text colour', 'crumbguard' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .ccc-decl p, {{WRAPPER}} .ccc-table td' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .crumbguard-decl p, {{WRAPPER}} .crumbguard-table td' => 'color: {{VALUE}};' ),
 			)
 		);
 		Integration::add_table_style_controls( $this );

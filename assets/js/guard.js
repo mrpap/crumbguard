@@ -1,8 +1,8 @@
-/* Correct Cookie Consent guard: blocks dynamically inserted scripts and iframes until consent. */
+/* Crumbguard guard: blocks dynamically inserted scripts and iframes until consent. */
 (function (w, d) {
 	'use strict';
 
-	var Core = w.CorrectCookieConsentCore;
+	var Core = w.CrumbguardCore;
 	if (!Core || !d || typeof Core.matchRule !== 'function') {
 		return;
 	}
@@ -11,8 +11,8 @@
 	var origSetAttribute = null;
 	var origIframeSrc = null;
 
-	if (!w.CorrectCookieConsentQueue || typeof w.CorrectCookieConsentQueue.push !== 'function') {
-		w.CorrectCookieConsentQueue = [];
+	if (!w.CrumbguardQueue || typeof w.CrumbguardQueue.push !== 'function') {
+		w.CrumbguardQueue = [];
 	}
 
 	function now() {
@@ -20,17 +20,17 @@
 	}
 
 	function version() {
-		var cfg = w.CorrectCookieConsentConfig;
+		var cfg = w.CrumbguardConfig;
 		if (cfg && typeof cfg.version === 'number') {
 			return cfg.version;
 		}
-		return typeof w.CorrectCookieConsentVersion === 'number' ? w.CorrectCookieConsentVersion : 0;
+		return typeof w.CrumbguardVersion === 'number' ? w.CrumbguardVersion : 0;
 	}
 
 	/* Set by the head script (and the config) on scanner requests only: 'none' or 'accepted'. */
 	function scanMode() {
-		var cfg = w.CorrectCookieConsentConfig;
-		var m = w.CorrectCookieConsentScanMode || (cfg && typeof cfg === 'object' ? cfg.scanMode : '');
+		var cfg = w.CrumbguardConfig;
+		var m = w.CrumbguardScanMode || (cfg && typeof cfg === 'object' ? cfg.scanMode : '');
 		return m === 'none' || m === 'accepted' ? m : '';
 	}
 
@@ -77,7 +77,7 @@
 		if (url === '') {
 			return null;
 		}
-		var rule = Core.matchRule(w.CorrectCookieConsentRules, url);
+		var rule = Core.matchRule(w.CrumbguardRules, url);
 		if (!rule || typeof rule.c !== 'string' || rule.c === 'necessary') {
 			return null;
 		}
@@ -110,10 +110,10 @@
 			w.setTimeout(function () {
 				var ev;
 				try {
-					ev = new w.CustomEvent('ccc:blocked', { detail: { element: el } });
+					ev = new w.CustomEvent('crumbguard:blocked', { detail: { element: el } });
 				} catch (e) {
 					ev = d.createEvent('CustomEvent');
-					ev.initCustomEvent('ccc:blocked', false, false, { element: el });
+					ev.initCustomEvent('crumbguard:blocked', false, false, { element: el });
 				}
 				d.dispatchEvent(ev);
 			}, 0);
@@ -127,21 +127,21 @@
 		var tag = tagOf(el);
 		if (tag === 'SCRIPT') {
 			if (normType(el.getAttribute('type')) === 'module') {
-				rawSet(el, 'data-ccc-type', 'module');
+				rawSet(el, 'data-crumbguard-type', 'module');
 			}
 			rawSet(el, 'type', 'text/plain');
 		}
 		if (el.hasAttribute('src')) {
 			el.removeAttribute('src');
 		}
-		rawSet(el, 'data-ccc-src', String(value).replace(/^\s+|\s+$/g, ''));
-		rawSet(el, 'data-ccc-category', rule.c);
-		rawSet(el, 'data-ccc-label', typeof rule.l === 'string' ? rule.l : '');
+		rawSet(el, 'data-crumbguard-src', String(value).replace(/^\s+|\s+$/g, ''));
+		rawSet(el, 'data-crumbguard-category', rule.c);
+		rawSet(el, 'data-crumbguard-label', typeof rule.l === 'string' ? rule.l : '');
 		if (tag === 'SCRIPT') {
-			w.CorrectCookieConsentQueue.push(el);
+			w.CrumbguardQueue.push(el);
 		} else {
 			if (el.classList) {
-				el.classList.add('ccc-blocked-embed');
+				el.classList.add('crumbguard-blocked-embed');
 			}
 			announce(el);
 		}
@@ -151,7 +151,7 @@
 	function check(el) {
 		try {
 			var tag = tagOf(el);
-			if ((tag !== 'SCRIPT' && tag !== 'IFRAME') || el.hasAttribute('data-ccc-ignore')) {
+			if ((tag !== 'SCRIPT' && tag !== 'IFRAME') || el.hasAttribute('data-crumbguard-ignore')) {
 				return;
 			}
 			if (tag === 'SCRIPT' && !isJsType(el)) {
@@ -228,7 +228,7 @@
 				},
 				set: function (value) {
 					try {
-						if (!this.hasAttribute('data-ccc-ignore') && (!isScript || isJsType(this))) {
+						if (!this.hasAttribute('data-crumbguard-ignore') && (!isScript || isJsType(this))) {
 							var rule = blockingRule(String(value));
 							if (rule) {
 								neuter(this, String(value), rule);
@@ -258,7 +258,7 @@
 				try {
 					if (typeof name === 'string' && name.toLowerCase() === 'src') {
 						var tag = tagOf(this);
-						if ((tag === 'SCRIPT' || tag === 'IFRAME') && !this.hasAttribute('data-ccc-ignore') && (tag !== 'SCRIPT' || isJsType(this))) {
+						if ((tag === 'SCRIPT' || tag === 'IFRAME') && !this.hasAttribute('data-crumbguard-ignore') && (tag !== 'SCRIPT' || isJsType(this))) {
 							var rule = blockingRule(String(value));
 							if (rule) {
 								neuter(this, String(value), rule);
@@ -310,7 +310,7 @@
 
 	function stopIframe(el) {
 		try {
-			if (tagOf(el) !== 'IFRAME' || el.hasAttribute('data-ccc-ignore')) {
+			if (tagOf(el) !== 'IFRAME' || el.hasAttribute('data-crumbguard-ignore')) {
 				return;
 			}
 			var src = el.getAttribute('src');

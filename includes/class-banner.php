@@ -2,10 +2,10 @@
 /**
  * Consent banner and preferences modal.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -47,22 +47,22 @@ class Banner {
 	 * Attributes that keep the blocker and JS optimisers (Cloudflare Rocket Loader, LiteSpeed,
 	 * Autoptimize, WP Rocket and others) from deferring, combining or minifying our scripts.
 	 */
-	const OPTIMIZER_OPT_OUTS = 'data-ccc-ignore data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket';
+	const OPTIMIZER_OPT_OUTS = 'data-crumbguard-ignore data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket';
 
 	/**
 	 * Ids of our own script tags.
 	 */
-	const OWN_SCRIPT_IDS = array( 'ccc-consent-js', 'ccc-consent-js-before', 'ccc-scan-agent-js' );
+	const OWN_SCRIPT_IDS = array( 'crumbguard-consent-js', 'crumbguard-consent-js-before', 'crumbguard-scan-agent-js' );
 
 	/**
 	 * Handles of our own scripts.
 	 */
-	const OWN_HANDLES = array( 'ccc-consent', 'ccc-scan-agent' );
+	const OWN_HANDLES = array( 'crumbguard-consent', 'crumbguard-scan-agent' );
 
 	/**
 	 * Patterns WP Rocket must neither delay nor combine.
 	 */
-	const ROCKET_EXCLUSIONS = array( 'correct-cookie-consent/assets/js/', 'ccc-consent', 'CorrectCookieConsentConfig' );
+	const ROCKET_EXCLUSIONS = array( 'crumbguard/assets/js/', 'crumbguard-consent', 'CrumbguardConfig' );
 
 	/**
 	 * Hook in.
@@ -86,16 +86,16 @@ class Banner {
 		if ( ! Context::is_frontend_page() ) {
 			return;
 		}
-		wp_enqueue_style( 'ccc-consent', CORRECT_COOKIE_CONSENT_URL . 'assets/css/consent.css', array(), CORRECT_COOKIE_CONSENT_VERSION );
-		wp_add_inline_style( 'ccc-consent', '.ccc-blocked-embed,.ccc-blocked-widget{' . self::accent_vars() . '}' );
+		wp_enqueue_style( 'crumbguard-consent', CRUMBGUARD_URL . 'assets/css/consent.css', array(), CRUMBGUARD_VERSION );
+		wp_add_inline_style( 'crumbguard-consent', '.crumbguard-blocked-embed,.crumbguard-blocked-widget{' . self::accent_vars() . '}' );
 
-		wp_enqueue_script( 'ccc-consent', CORRECT_COOKIE_CONSENT_URL . 'assets/js/consent.js', array(), CORRECT_COOKIE_CONSENT_VERSION, true );
+		wp_enqueue_script( 'crumbguard-consent', CRUMBGUARD_URL . 'assets/js/consent.js', array(), CRUMBGUARD_VERSION, true );
 		$json = wp_json_encode( self::config(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
-		wp_add_inline_script( 'ccc-consent', 'window.CorrectCookieConsentConfig=' . ( is_string( $json ) ? $json : '{}' ) . ';', 'before' );
+		wp_add_inline_script( 'crumbguard-consent', 'window.CrumbguardConfig=' . ( is_string( $json ) ? $json : '{}' ) . ';', 'before' );
 
 		if ( null !== Context::scan_mode() ) {
 			// In the head, so it strips the scan token from the address bar before other scripts run.
-			wp_enqueue_script( 'ccc-scan-agent', CORRECT_COOKIE_CONSENT_URL . 'assets/js/scan-agent.js', array(), CORRECT_COOKIE_CONSENT_VERSION, false );
+			wp_enqueue_script( 'crumbguard-scan-agent', CRUMBGUARD_URL . 'assets/js/scan-agent.js', array(), CRUMBGUARD_VERSION, false );
 		}
 	}
 
@@ -107,12 +107,12 @@ class Banner {
 	 */
 	public function mark_own_script( $attributes ) {
 		if ( is_array( $attributes ) && isset( $attributes['id'] ) && in_array( $attributes['id'], self::OWN_SCRIPT_IDS, true ) ) {
-			$attributes['data-ccc-ignore']  = true;
-			$attributes['data-cfasync']     = 'false';
-			$attributes['data-no-optimize'] = '1';
-			$attributes['data-no-defer']    = '1';
-			$attributes['data-no-minify']   = '1';
-			$attributes['nowprocket']       = true;
+			$attributes['data-crumbguard-ignore'] = true;
+			$attributes['data-cfasync']           = 'false';
+			$attributes['data-no-optimize']       = '1';
+			$attributes['data-no-defer']          = '1';
+			$attributes['data-no-minify']         = '1';
+			$attributes['nowprocket']             = true;
 		}
 		return $attributes;
 	}
@@ -175,7 +175,7 @@ class Banner {
 		$policy_url  = Policy_Page::url();
 		$policy_html = esc_html( Texts::banner_text( $optional ) );
 		if ( '' !== $policy_url ) {
-			$policy_html .= ' ' . sprintf( '<a class="ccc-link" href="%s">%s</a>', esc_url( $policy_url ), esc_html( $texts['policy_link'] ) );
+			$policy_html .= ' ' . sprintf( '<a class="crumbguard-link" href="%s">%s</a>', esc_url( $policy_url ), esc_html( $texts['policy_link'] ) );
 		}
 
 		// Every category is listed; only those in use can be switched on.
@@ -195,7 +195,7 @@ class Banner {
 			);
 		}
 
-		$ccc_data = array(
+		$crumbguard_data = array(
 			'texts'       => $texts,
 			'style'       => self::accent_vars(),
 			'policy_html' => wp_kses(
@@ -216,7 +216,7 @@ class Banner {
 		);
 
 		ob_start();
-		include CORRECT_COOKIE_CONSENT_PATH . 'templates/banner.php';
+		include CRUMBGUARD_PATH . 'templates/banner.php';
 		return (string) ob_get_clean();
 	}
 
@@ -264,7 +264,7 @@ class Banner {
 
 		return array(
 			'version'      => (int) Settings::get( 'consent_version' ),
-			'rest'         => rest_url( 'correct-cookie-consent/v1/consent' ),
+			'rest'         => rest_url( 'crumbguard/v1/consent' ),
 			'policyUrl'    => Policy_Page::url(),
 			'lang'         => Language::current(),
 			'categories'   => self::categories(),
@@ -358,7 +358,7 @@ class Banner {
 	 */
 	public static function accent_vars(): string {
 		$accent = self::accent();
-		return '--ccc-accent:' . $accent . ';--ccc-accent-ink:' . self::ink( $accent ) . ';--ccc-accent-text:' . self::accent_text( $accent );
+		return '--crumbguard-accent:' . $accent . ';--crumbguard-accent-ink:' . self::ink( $accent ) . ';--crumbguard-accent-text:' . self::accent_text( $accent );
 	}
 
 	/**

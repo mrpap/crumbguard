@@ -1,36 +1,36 @@
-/* Correct Cookie Consent: banner, preferences, settings button and blocked-content placeholders. */
+/* Crumbguard: banner, preferences, settings button and blocked-content placeholders. */
 
 /* Reset inside the root so theme styles cannot leak in. */
-#ccc-root,
-#ccc-root *,
-#ccc-root *::before,
-#ccc-root *::after {
+#crumbguard-root,
+#crumbguard-root *,
+#crumbguard-root *::before,
+#crumbguard-root *::after {
 	box-sizing: border-box;
 }
 
-#ccc-root {
-	--ccc-text: #1c1f1a;
-	--ccc-body: #3e433b;
-	--ccc-muted: #5b6157;
-	--ccc-line: #e6e8e3;
-	--ccc-line-soft: #ecede9;
-	--ccc-outline: #c9ccc4;
-	--ccc-locked: #8d9388;
-	--ccc-z: 2147483000;
+#crumbguard-root {
+	--crumbguard-text: #1c1f1a;
+	--crumbguard-body: #3e433b;
+	--crumbguard-muted: #5b6157;
+	--crumbguard-line: #e6e8e3;
+	--crumbguard-line-soft: #ecede9;
+	--crumbguard-outline: #c9ccc4;
+	--crumbguard-locked: #8d9388;
+	--crumbguard-z: 2147483000;
 	font-family: inherit;
 	font-size: 16px;
 	line-height: 1.5;
-	color: var(--ccc-text);
+	color: var(--crumbguard-text);
 	text-align: left;
 }
 
-#ccc-root [hidden] {
+#crumbguard-root [hidden] {
 	display: none !important;
 }
 
-#ccc-root h2,
-#ccc-root p,
-#ccc-root label {
+#crumbguard-root h2,
+#crumbguard-root p,
+#crumbguard-root label {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -41,7 +41,7 @@
 	background: none;
 }
 
-#ccc-root button {
+#crumbguard-root button {
 	margin: 0;
 	font: inherit;
 	letter-spacing: normal;
@@ -53,22 +53,22 @@
 	appearance: none;
 }
 
-#ccc-root svg {
+#crumbguard-root svg {
 	display: inline-block;
 	flex-shrink: 0;
 	vertical-align: middle;
 }
 
-#ccc-root :focus {
+#crumbguard-root :focus {
 	outline: none;
 }
 
-#ccc-root :focus-visible {
-	outline: 2px solid var(--ccc-accent);
+#crumbguard-root :focus-visible {
+	outline: 2px solid var(--crumbguard-accent);
 	outline-offset: 2px;
 }
 
-#ccc-root .ccc-sr {
+#crumbguard-root .crumbguard-sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -81,30 +81,30 @@
 }
 
 /* Shared type and buttons. */
-#ccc-root .ccc-title {
+#crumbguard-root .crumbguard-title {
 	font-size: 19px;
 	font-weight: 600;
 	line-height: 1.3;
-	color: var(--ccc-text);
+	color: var(--crumbguard-text);
 }
 
-#ccc-root .ccc-link {
-	color: var(--ccc-accent-text, var(--ccc-accent));
+#crumbguard-root .crumbguard-link {
+	color: var(--crumbguard-accent-text, var(--crumbguard-accent));
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
-#ccc-root .ccc-link:hover {
+#crumbguard-root .crumbguard-link:hover {
 	text-decoration-thickness: 2px;
 }
 
-#ccc-root .ccc-btn {
+#crumbguard-root .crumbguard-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 46px;
 	padding: 0 16px;
-	border: 1.5px solid var(--ccc-accent);
+	border: 1.5px solid var(--crumbguard-accent);
 	border-radius: 8px;
 	font-size: 15px;
 	font-weight: 600;
@@ -114,33 +114,33 @@
 	white-space: nowrap;
 }
 
-#ccc-root .ccc-btn-primary {
-	background: var(--ccc-accent);
-	color: var(--ccc-accent-ink);
+#crumbguard-root .crumbguard-btn-primary {
+	background: var(--crumbguard-accent);
+	color: var(--crumbguard-accent-ink);
 }
 
-#ccc-root .ccc-btn-primary:hover {
+#crumbguard-root .crumbguard-btn-primary:hover {
 	filter: brightness(0.92);
 }
 
-#ccc-root .ccc-btn-outline {
+#crumbguard-root .crumbguard-btn-outline {
 	min-height: 44px;
-	border-color: var(--ccc-outline);
+	border-color: var(--crumbguard-outline);
 	background: #fff;
-	color: var(--ccc-text);
+	color: var(--crumbguard-text);
 	font-size: 14.5px;
 	font-weight: 500;
 }
 
-#ccc-root .ccc-btn-outline:hover {
-	border-color: var(--ccc-muted);
+#crumbguard-root .crumbguard-btn-outline:hover {
+	border-color: var(--crumbguard-muted);
 }
 
 /* Banner: a light dim that never blocks the page, with a card at the bottom centre. */
-#ccc-root .ccc-banner {
+#crumbguard-root .crumbguard-banner {
 	position: fixed;
 	inset: 0;
-	z-index: var(--ccc-z);
+	z-index: var(--crumbguard-z);
 	display: flex;
 	align-items: flex-end;
 	justify-content: center;
@@ -149,7 +149,7 @@
 	pointer-events: none;
 }
 
-#ccc-root .ccc-card {
+#crumbguard-root .crumbguard-card {
 	display: flex;
 	flex-direction: column;
 	gap: 18px;
@@ -162,16 +162,16 @@
 	background: #fff;
 	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
 	pointer-events: auto;
-	animation: ccc-rise 0.2s ease-out;
+	animation: crumbguard-rise 0.2s ease-out;
 }
 
-#ccc-root .ccc-banner-body {
+#crumbguard-root .crumbguard-banner-body {
 	display: flex;
 	align-items: flex-end;
 	gap: 32px;
 }
 
-#ccc-root .ccc-banner-text {
+#crumbguard-root .crumbguard-banner-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -179,13 +179,13 @@
 	min-width: 0;
 }
 
-#ccc-root .ccc-text {
+#crumbguard-root .crumbguard-text {
 	font-size: 14.5px;
 	line-height: 1.55;
-	color: var(--ccc-body);
+	color: var(--crumbguard-body);
 }
 
-#ccc-root .ccc-actions {
+#crumbguard-root .crumbguard-actions {
 	display: flex;
 	flex: 0 0 auto;
 	flex-direction: column;
@@ -193,20 +193,20 @@
 	min-width: 260px;
 }
 
-#ccc-root .ccc-actions-row {
+#crumbguard-root .crumbguard-actions-row {
 	display: flex;
 	gap: 10px;
 }
 
-#ccc-root .ccc-actions-row .ccc-btn {
+#crumbguard-root .crumbguard-actions-row .crumbguard-btn {
 	flex: 1 1 0;
 }
 
 /* Preferences modal. */
-#ccc-root .ccc-modal {
+#crumbguard-root .crumbguard-modal {
 	position: fixed;
 	inset: 0;
-	z-index: calc(var(--ccc-z) + 1);
+	z-index: calc(var(--crumbguard-z) + 1);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -214,7 +214,7 @@
 	background: rgba(20, 22, 18, 0.45);
 }
 
-#ccc-root .ccc-dialog {
+#crumbguard-root .crumbguard-dialog {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -224,10 +224,10 @@
 	border-radius: 14px;
 	background: #fff;
 	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
-	animation: ccc-rise 0.2s ease-out;
+	animation: crumbguard-rise 0.2s ease-out;
 }
 
-#ccc-root .ccc-modal-head {
+#crumbguard-root .crumbguard-modal-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -235,12 +235,12 @@
 	padding: 20px 16px 8px 28px;
 }
 
-#ccc-root .ccc-modal-head .ccc-title {
+#crumbguard-root .crumbguard-modal-head .crumbguard-title {
 	flex: 1;
 	font-size: 20px;
 }
 
-#ccc-root .ccc-close {
+#crumbguard-root .crumbguard-close {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -250,33 +250,33 @@
 	border: 0;
 	border-radius: 8px;
 	background: transparent;
-	color: var(--ccc-body);
+	color: var(--crumbguard-body);
 }
 
-#ccc-root .ccc-close:hover {
+#crumbguard-root .crumbguard-close:hover {
 	background: #f3f4f1;
 }
 
-#ccc-root .ccc-intro {
+#crumbguard-root .crumbguard-intro {
 	padding: 0 28px 16px;
 	font-size: 14px;
 	line-height: 1.55;
-	color: var(--ccc-body);
+	color: var(--crumbguard-body);
 }
 
-#ccc-root .ccc-cats {
-	border-top: 1px solid var(--ccc-line);
+#crumbguard-root .crumbguard-cats {
+	border-top: 1px solid var(--crumbguard-line);
 }
 
-#ccc-root .ccc-cat {
+#crumbguard-root .crumbguard-cat {
 	display: flex;
 	align-items: flex-start;
 	gap: 20px;
 	padding: 16px 28px;
-	border-bottom: 1px solid var(--ccc-line);
+	border-bottom: 1px solid var(--crumbguard-line);
 }
 
-#ccc-root .ccc-cat-text {
+#crumbguard-root .crumbguard-cat-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -284,24 +284,24 @@
 	min-width: 0;
 }
 
-#ccc-root .ccc-cat-head {
+#crumbguard-root .crumbguard-cat-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 0 8px;
 }
 
-#ccc-root .ccc-cat-name {
+#crumbguard-root .crumbguard-cat-name {
 	font-size: 15px;
 	font-weight: 600;
 	cursor: pointer;
 }
 
-#ccc-root .ccc-cat-locked .ccc-cat-name {
+#crumbguard-root .crumbguard-cat-locked .crumbguard-cat-name {
 	cursor: default;
 }
 
-#ccc-root .ccc-cat-pill {
+#crumbguard-root .crumbguard-cat-pill {
 	display: inline-flex;
 	align-items: center;
 	padding: 1px 8px;
@@ -310,47 +310,47 @@
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1.6;
-	color: var(--ccc-body);
+	color: var(--crumbguard-body);
 }
 
-#ccc-root .ccc-cat-pill-unused {
-	border: 1px solid var(--ccc-outline);
+#crumbguard-root .crumbguard-cat-pill-unused {
+	border: 1px solid var(--crumbguard-outline);
 	background: transparent;
-	color: var(--ccc-muted);
+	color: var(--crumbguard-muted);
 }
 
-#ccc-root .ccc-cat-unused .ccc-cat-name {
-	color: var(--ccc-muted);
+#crumbguard-root .crumbguard-cat-unused .crumbguard-cat-name {
+	color: var(--crumbguard-muted);
 	cursor: default;
 }
 
-#ccc-root .ccc-cat-note {
+#crumbguard-root .crumbguard-cat-note {
 	display: block;
 	margin-top: 2px;
 	font-size: 13px;
-	color: var(--ccc-muted);
+	color: var(--crumbguard-muted);
 }
 
-#ccc-root .ccc-cat-items {
+#crumbguard-root .crumbguard-cat-items {
 	margin-top: 4px;
 }
 
-#ccc-root .ccc-cat-summary {
+#crumbguard-root .crumbguard-cat-summary {
 	display: inline-flex;
 	align-items: center;
 	min-height: 32px;
 	font-size: 13.5px;
 	font-weight: 600;
-	color: var(--ccc-accent-text, var(--ccc-accent));
+	color: var(--crumbguard-accent-text, var(--crumbguard-accent));
 	list-style: none;
 	cursor: pointer;
 }
 
-#ccc-root .ccc-cat-summary::-webkit-details-marker {
+#crumbguard-root .crumbguard-cat-summary::-webkit-details-marker {
 	display: none;
 }
 
-#ccc-root .ccc-cat-summary::after {
+#crumbguard-root .crumbguard-cat-summary::after {
 	content: "";
 	width: 7px;
 	height: 7px;
@@ -360,55 +360,55 @@
 	transform: rotate(45deg);
 }
 
-#ccc-root .ccc-cat-items[open] > .ccc-cat-summary::after {
+#crumbguard-root .crumbguard-cat-items[open] > .crumbguard-cat-summary::after {
 	margin-top: 3px;
 	transform: rotate(-135deg);
 }
 
-#ccc-root .ccc-item-list {
+#crumbguard-root .crumbguard-item-list {
 	margin: 6px 0 0;
 	padding: 0;
-	border: 1px solid var(--ccc-line);
+	border: 1px solid var(--crumbguard-line);
 	border-radius: 8px;
 	list-style: none;
 	font-size: 13px;
 }
 
-#ccc-root .ccc-item {
+#crumbguard-root .crumbguard-item {
 	display: grid;
 	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
 	gap: 12px;
 	margin: 0;
 	padding: 8px 12px;
-	border-bottom: 1px solid var(--ccc-line-soft);
+	border-bottom: 1px solid var(--crumbguard-line-soft);
 }
 
-#ccc-root .ccc-item:last-child {
+#crumbguard-root .crumbguard-item:last-child {
 	border-bottom: 0;
 }
 
-#ccc-root .ccc-item-name {
+#crumbguard-root .crumbguard-item-name {
 	overflow-wrap: anywhere;
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	color: var(--ccc-text);
+	color: var(--crumbguard-text);
 }
 
-#ccc-root .ccc-item-provider {
-	color: var(--ccc-body);
+#crumbguard-root .crumbguard-item-provider {
+	color: var(--crumbguard-body);
 }
 
-#ccc-root .ccc-item-detail {
-	color: var(--ccc-muted);
+#crumbguard-root .crumbguard-item-detail {
+	color: var(--crumbguard-muted);
 }
 
-#ccc-root .ccc-cat-desc {
+#crumbguard-root .crumbguard-cat-desc {
 	font-size: 13.5px;
 	line-height: 1.5;
 	color: #4a4f47;
 }
 
 /* Toggle: a real checkbox laid over the track, so clicks, labels and keyboard all work. */
-#ccc-root .ccc-switch {
+#crumbguard-root .crumbguard-switch {
 	position: relative;
 	display: inline-flex;
 	flex-shrink: 0;
@@ -419,7 +419,7 @@
 	margin-top: -9px;
 }
 
-#ccc-root .ccc-switch-input {
+#crumbguard-root .crumbguard-switch-input {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
@@ -430,20 +430,20 @@
 	cursor: pointer;
 }
 
-#ccc-root .ccc-switch-input:disabled {
+#crumbguard-root .crumbguard-switch-input:disabled {
 	cursor: default;
 }
 
-#ccc-root .ccc-switch-track {
+#crumbguard-root .crumbguard-switch-track {
 	position: relative;
 	width: 46px;
 	height: 26px;
 	border-radius: 13px;
-	background: var(--ccc-outline);
+	background: var(--crumbguard-outline);
 	transition: background-color 0.15s ease;
 }
 
-#ccc-root .ccc-switch-track::after {
+#crumbguard-root .crumbguard-switch-track::after {
 	content: "";
 	position: absolute;
 	top: 3px;
@@ -456,43 +456,43 @@
 	transition: transform 0.15s ease;
 }
 
-#ccc-root .ccc-switch-input:checked + .ccc-switch-track {
-	background: var(--ccc-accent);
+#crumbguard-root .crumbguard-switch-input:checked + .crumbguard-switch-track {
+	background: var(--crumbguard-accent);
 }
 
-#ccc-root .ccc-switch-input:checked + .ccc-switch-track::after {
+#crumbguard-root .crumbguard-switch-input:checked + .crumbguard-switch-track::after {
 	transform: translateX(20px);
 }
 
-#ccc-root .ccc-switch-input:disabled + .ccc-switch-track {
-	background: var(--ccc-locked);
+#crumbguard-root .crumbguard-switch-input:disabled + .crumbguard-switch-track {
+	background: var(--crumbguard-locked);
 }
 
 /* A category the site does not use: an empty, dashed switch that cannot be turned on. */
-#ccc-root .ccc-cat-unused .ccc-switch-input:disabled + .ccc-switch-track {
-	border: 1.5px dashed var(--ccc-outline);
+#crumbguard-root .crumbguard-cat-unused .crumbguard-switch-input:disabled + .crumbguard-switch-track {
+	border: 1.5px dashed var(--crumbguard-outline);
 	background: #f1f2ef;
 }
 
-#ccc-root .ccc-cat-unused .ccc-switch-track::after {
+#crumbguard-root .crumbguard-cat-unused .crumbguard-switch-track::after {
 	top: 2px;
 	left: 2px;
-	border: 1.5px solid var(--ccc-outline);
+	border: 1.5px solid var(--crumbguard-outline);
 	box-shadow: none;
 }
 
-#ccc-root .ccc-switch-input:focus-visible + .ccc-switch-track {
-	outline: 2px solid var(--ccc-accent);
+#crumbguard-root .crumbguard-switch-input:focus-visible + .crumbguard-switch-track {
+	outline: 2px solid var(--crumbguard-accent);
 	outline-offset: 2px;
 }
 
-#ccc-root .ccc-modal-actions {
+#crumbguard-root .crumbguard-modal-actions {
 	display: flex;
 	gap: 10px;
 	padding: 20px 28px;
 }
 
-#ccc-root .ccc-modal-actions .ccc-btn {
+#crumbguard-root .crumbguard-modal-actions .crumbguard-btn {
 	flex: 1 1 0;
 	min-height: 46px;
 	font-size: 14.5px;
@@ -500,71 +500,71 @@
 }
 
 /* Floating settings button, shown after a choice. */
-#ccc-root .ccc-settings-button {
+#crumbguard-root .crumbguard-settings-button {
 	position: fixed;
 	bottom: 16px;
-	z-index: calc(var(--ccc-z) - 1);
+	z-index: calc(var(--crumbguard-z) - 1);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	width: 44px;
 	height: 44px;
 	padding: 0;
-	border: 1px solid var(--ccc-line);
+	border: 1px solid var(--crumbguard-line);
 	border-radius: 50%;
 	background: #fff;
-	color: var(--ccc-accent-text, var(--ccc-accent));
+	color: var(--crumbguard-accent-text, var(--crumbguard-accent));
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
-#ccc-root .ccc-settings-button.ccc-pos-bottom-left,
-#ccc-root .ccc-settings-button.ccc-pos-top-left {
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-bottom-left,
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-top-left {
 	left: 16px;
 }
 
-#ccc-root .ccc-settings-button.ccc-pos-bottom-right,
-#ccc-root .ccc-settings-button.ccc-pos-top-right {
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-bottom-right,
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-top-right {
 	right: 16px;
 }
 
-#ccc-root .ccc-settings-button.ccc-pos-top-left,
-#ccc-root .ccc-settings-button.ccc-pos-top-right {
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-top-left,
+#crumbguard-root .crumbguard-settings-button.crumbguard-pos-top-right {
 	top: 16px;
 	bottom: auto;
 }
 
 /* Banner layouts. Every layout keeps the dim; it never takes clicks, so it is not a cookie wall. */
-#ccc-root.ccc-layout-card-top .ccc-banner {
+#crumbguard-root.crumbguard-layout-card-top .crumbguard-banner {
 	align-items: flex-start;
 	padding: 32px 16px 0;
 }
 
-#ccc-root.ccc-layout-card-middle .ccc-banner {
+#crumbguard-root.crumbguard-layout-card-middle .crumbguard-banner {
 	align-items: center;
 	padding: 16px;
 }
 
-#ccc-root.ccc-layout-bar-top .ccc-banner,
-#ccc-root.ccc-layout-bar-bottom .ccc-banner {
+#crumbguard-root.crumbguard-layout-bar-top .crumbguard-banner,
+#crumbguard-root.crumbguard-layout-bar-bottom .crumbguard-banner {
 	padding: 0;
 }
 
-#ccc-root.ccc-layout-bar-top .ccc-banner {
+#crumbguard-root.crumbguard-layout-bar-top .crumbguard-banner {
 	align-items: flex-start;
 }
 
-#ccc-root.ccc-layout-bar-top .ccc-card,
-#ccc-root.ccc-layout-bar-bottom .ccc-card {
+#crumbguard-root.crumbguard-layout-bar-top .crumbguard-card,
+#crumbguard-root.crumbguard-layout-bar-bottom .crumbguard-card {
 	max-width: none;
 	padding: 20px max(24px, calc((100% - 1200px) / 2)) 10px;
 	border-radius: 0;
 }
 
-#ccc-root .ccc-settings-button:hover {
+#crumbguard-root .crumbguard-settings-button:hover {
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
-@keyframes ccc-rise {
+@keyframes crumbguard-rise {
 	from {
 		opacity: 0;
 		transform: translateY(12px);
@@ -577,97 +577,97 @@
 
 /* Small screens: full-width card, stacked layout, 44px targets. */
 @media (max-width: 640px) {
-	#ccc-root .ccc-banner {
+	#crumbguard-root .crumbguard-banner {
 		padding: 0;
 	}
 
-	#ccc-root .ccc-card {
+	#crumbguard-root .crumbguard-card {
 		max-height: 85vh;
 		padding: 20px 16px 8px;
 		border-radius: 14px 14px 0 0;
 	}
 
 	/* Phones: every layout spans the width; top layouts stick to the top, the others to the bottom. */
-	#ccc-root.ccc-layout-card-top .ccc-banner,
-	#ccc-root.ccc-layout-bar-top .ccc-banner {
+	#crumbguard-root.crumbguard-layout-card-top .crumbguard-banner,
+	#crumbguard-root.crumbguard-layout-bar-top .crumbguard-banner {
 		align-items: flex-start;
 		padding: 0;
 	}
 
-	#ccc-root.ccc-layout-card-middle .ccc-banner,
-	#ccc-root.ccc-layout-bar-bottom .ccc-banner {
+	#crumbguard-root.crumbguard-layout-card-middle .crumbguard-banner,
+	#crumbguard-root.crumbguard-layout-bar-bottom .crumbguard-banner {
 		align-items: flex-end;
 		padding: 0;
 	}
 
-	#ccc-root.ccc-layout-card-top .ccc-card,
-	#ccc-root.ccc-layout-bar-top .ccc-card {
+	#crumbguard-root.crumbguard-layout-card-top .crumbguard-card,
+	#crumbguard-root.crumbguard-layout-bar-top .crumbguard-card {
 		padding: 20px 16px 8px;
 		border-radius: 0 0 14px 14px;
 	}
 
-	#ccc-root.ccc-layout-bar-bottom .ccc-card {
+	#crumbguard-root.crumbguard-layout-bar-bottom .crumbguard-card {
 		padding: 20px 16px 8px;
 		border-radius: 14px 14px 0 0;
 	}
 
-	#ccc-root .ccc-banner-body {
+	#crumbguard-root .crumbguard-banner-body {
 		flex-direction: column;
 		align-items: stretch;
 		gap: 18px;
 	}
 
-	#ccc-root .ccc-actions {
+	#crumbguard-root .crumbguard-actions {
 		min-width: 0;
 	}
 
-	#ccc-root .ccc-modal {
+	#crumbguard-root .crumbguard-modal {
 		align-items: flex-end;
 		padding: 0;
 	}
 
-	#ccc-root .ccc-dialog {
+	#crumbguard-root .crumbguard-dialog {
 		max-height: 92vh;
 		border-radius: 14px 14px 0 0;
 	}
 
-	#ccc-root .ccc-modal-head {
+	#crumbguard-root .crumbguard-modal-head {
 		padding: 16px 8px 8px 16px;
 	}
 
-	#ccc-root .ccc-intro,
-	#ccc-root .ccc-cat,
-	#ccc-root .ccc-modal-actions {
+	#crumbguard-root .crumbguard-intro,
+	#crumbguard-root .crumbguard-cat,
+	#crumbguard-root .crumbguard-modal-actions {
 		padding-right: 16px;
 		padding-left: 16px;
 	}
 
-	#ccc-root .ccc-modal-actions {
+	#crumbguard-root .crumbguard-modal-actions {
 		flex-direction: column;
 	}
 
-	#ccc-root .ccc-item {
+	#crumbguard-root .crumbguard-item {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 2px 12px;
 	}
 
-	#ccc-root .ccc-item-name {
+	#crumbguard-root .crumbguard-item-name {
 		grid-column: 1 / -1;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	#ccc-root *,
-	#ccc-root *::before,
-	#ccc-root *::after {
+	#crumbguard-root *,
+	#crumbguard-root *::before,
+	#crumbguard-root *::after {
 		animation: none !important;
 		transition: none !important;
 	}
 }
 
-/* Blocked-content placeholders (content injected by consent.js, outside #ccc-root). */
-.ccc-blocked-embed,
-.ccc-blocked-widget {
+/* Blocked-content placeholders (content injected by consent.js, outside #crumbguard-root). */
+.crumbguard-blocked-embed,
+.crumbguard-blocked-widget {
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
@@ -682,33 +682,33 @@
 	text-align: center;
 }
 
-.ccc-blocked-embed *,
-.ccc-blocked-widget * {
+.crumbguard-blocked-embed *,
+.crumbguard-blocked-widget * {
 	box-sizing: border-box;
 }
 
-.ccc-blocked-embed {
+.crumbguard-blocked-embed {
 	min-height: 220px;
 	aspect-ratio: 16 / 9;
 	background: #2a2d28;
 	color: #f2f3f0;
 }
 
-.ccc-blocked-widget {
+.crumbguard-blocked-widget {
 	min-height: 140px;
 	border: 1px dashed #c9ccc4;
 	background: #f3f4f1;
 	color: #1c1f1a;
 }
 
-.ccc-blocked-embed .ccc-ph-icon,
-.ccc-blocked-widget .ccc-ph-icon {
+.crumbguard-blocked-embed .crumbguard-ph-icon,
+.crumbguard-blocked-widget .crumbguard-ph-icon {
 	width: 40px;
 	height: 40px;
 }
 
-.ccc-blocked-embed .ccc-ph-text,
-.ccc-blocked-widget .ccc-ph-text {
+.crumbguard-blocked-embed .crumbguard-ph-text,
+.crumbguard-blocked-widget .crumbguard-ph-text {
 	max-width: 440px;
 	margin: 0;
 	font-size: 15.5px;
@@ -716,8 +716,8 @@
 	color: inherit;
 }
 
-.ccc-blocked-embed .ccc-ph-actions,
-.ccc-blocked-widget .ccc-ph-actions {
+.crumbguard-blocked-embed .crumbguard-ph-actions,
+.crumbguard-blocked-widget .crumbguard-ph-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -725,8 +725,8 @@
 	gap: 10px;
 }
 
-.ccc-blocked-embed .ccc-ph-accept,
-.ccc-blocked-widget .ccc-ph-accept {
+.crumbguard-blocked-embed .crumbguard-ph-accept,
+.crumbguard-blocked-widget .crumbguard-ph-accept {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -735,16 +735,16 @@
 	padding: 0 20px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--ccc-accent, #2f4bc7);
-	color: var(--ccc-accent-ink, #fff);
+	background: var(--crumbguard-accent, #2f4bc7);
+	color: var(--crumbguard-accent-ink, #fff);
 	font: inherit;
 	font-size: 14.5px;
 	font-weight: 600;
 	cursor: pointer;
 }
 
-.ccc-blocked-embed .ccc-ph-open,
-.ccc-blocked-widget .ccc-ph-open {
+.crumbguard-blocked-embed .crumbguard-ph-open,
+.crumbguard-blocked-widget .crumbguard-ph-open {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
@@ -755,19 +755,19 @@
 	text-decoration: underline;
 }
 
-.ccc-blocked-embed :focus-visible,
-.ccc-blocked-widget :focus-visible {
-	outline: 2px solid var(--ccc-accent, #2f4bc7);
+.crumbguard-blocked-embed :focus-visible,
+.crumbguard-blocked-widget :focus-visible {
+	outline: 2px solid var(--crumbguard-accent, #2f4bc7);
 	outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
-	.ccc-blocked-embed,
-	.ccc-blocked-widget {
+	.crumbguard-blocked-embed,
+	.crumbguard-blocked-widget {
 		padding: 20px 16px;
 	}
 
-	.ccc-blocked-embed {
+	.crumbguard-blocked-embed {
 		aspect-ratio: auto;
 	}
 }

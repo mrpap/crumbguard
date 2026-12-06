@@ -2,11 +2,11 @@
 /**
  * Consent log storage tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Consent_Log;
-use CorrectCookieConsent\Installer;
+use Crumbguard\Consent_Log;
+use Crumbguard\Installer;
 
 /**
  * Verifies storage, retention, lookup and CSV export.
@@ -159,8 +159,8 @@ class TestConsentLog extends WP_UnitTestCase {
 	 * Cron hook purges via the module.
 	 */
 	public function test_cron_hook_registered() {
-		$module = new \CorrectCookieConsent\Rest_Consent();
+		$module = new \Crumbguard\Rest_Consent();
 		$module->register();
-		$this->assertNotFalse( has_action( 'correct_cookie_consent_daily', array( $module, 'purge' ) ) );
+		$this->assertNotFalse( has_action( 'crumbguard_daily', array( $module, 'purge' ) ) );
 	}
 }

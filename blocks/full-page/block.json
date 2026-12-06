@@ -1,12 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "correct-cookie-consent/full-page",
+	"name": "crumbguard/full-page",
 	"title": "Cookie policy (full page)",
 	"category": "widgets",
 	"icon": "shield",
 	"description": "The full cookie policy with the live cookie declaration.",
-	"textdomain": "correct-cookie-consent",
+	"textdomain": "crumbguard",
 	"attributes": {
 		"showWhat": { "type": "boolean", "default": true },
 		"showHow": { "type": "boolean", "default": true },
@@ -19,5 +19,5 @@
 		"spacing": { "margin": true, "padding": true },
 		"typography": { "fontSize": true }
 	},
-	"editorScript": "correct-cookie-consent-blocks"
+	"editorScript": "crumbguard-blocks"
 }

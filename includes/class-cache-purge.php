@@ -2,10 +2,10 @@
 /**
  * Full-page cache purging.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ class Cache_Purge {
 	 * Hook in.
 	 */
 	public function register(): void {
-		add_action( 'correct_cookie_consent_rules_changed', array( $this, 'rules_changed' ) );
+		add_action( 'crumbguard_rules_changed', array( $this, 'rules_changed' ) );
 		add_action( 'update_option_' . Settings::OPTION, array( $this, 'settings_updated' ), 10, 2 );
 		add_action( 'add_option_' . Settings::OPTION, array( $this, 'settings_added' ), 10, 2 );
 	}
@@ -59,7 +59,7 @@ class Cache_Purge {
 		$new = self::visible( $value );
 		if ( $old !== $new ) {
 			/** This action is documented in includes/admin/class-overview-page.php */
-			do_action( 'correct_cookie_consent_rules_changed' );
+			do_action( 'crumbguard_rules_changed' );
 		}
 	}
 

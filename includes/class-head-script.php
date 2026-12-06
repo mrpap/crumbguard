@@ -2,10 +2,10 @@
 /**
  * Inline head script.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -66,12 +66,12 @@ class Head_Script {
 		if ( '' !== $core ) {
 			$parts[] = $core;
 		}
-		$parts[]   = 'window.CorrectCookieConsentRules = ' . ( is_string( $json ) ? $json : '[]' ) . ';';
-		$parts[]   = 'window.CorrectCookieConsentVersion = ' . (int) Settings::get( 'consent_version' ) . ';';
+		$parts[]   = 'window.CrumbguardRules = ' . ( is_string( $json ) ? $json : '[]' ) . ';';
+		$parts[]   = 'window.CrumbguardVersion = ' . (int) Settings::get( 'consent_version' ) . ';';
 		$scan_mode = Context::scan_mode();
 		if ( null !== $scan_mode ) {
 			// Scan pages are never cached, so this per-request line is safe.
-			$parts[] = "window.CorrectCookieConsentScanMode='" . ( 'accepted' === $scan_mode ? 'accepted' : 'none' ) . "';";
+			$parts[] = "window.CrumbguardScanMode='" . ( 'accepted' === $scan_mode ? 'accepted' : 'none' ) . "';";
 		}
 		$parts[] = self::CONSENT_DEFAULT;
 		$guard   = self::asset( 'guard.js' );
@@ -88,7 +88,7 @@ class Head_Script {
 	 * @return string
 	 */
 	private static function asset( string $file ): string {
-		$path = CORRECT_COOKIE_CONSENT_PATH . 'assets/js/' . $file;
+		$path = CRUMBGUARD_PATH . 'assets/js/' . $file;
 		if ( ! is_readable( $path ) ) {
 			return '';
 		}

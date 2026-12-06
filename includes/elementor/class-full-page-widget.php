@@ -171,6 +171,6 @@ class Full_Page_Widget extends \Elementor\Widget_Base {
 		foreach ( self::SECTIONS as $control => $key ) {
 			$sections[ $key ] = isset( $settings[ $control ] ) && 'yes' === $settings[ $control ];
 		}
-		echo Declaration::render_full_page( array( 'sections' => $sections ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Declaration returns already-escaped HTML.
+		Declaration::print_full_page( array( 'sections' => $sections ) );
 	}
 }

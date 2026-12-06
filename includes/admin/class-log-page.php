@@ -89,6 +89,18 @@ class Log_Page {
 	}
 
 	/**
+	 * Log rows for a date range, at most the export limit.
+	 *
+	 * @param string $from From date.
+	 * @param string $to   To date.
+	 * @return array
+	 */
+	public function export_rows( string $from, string $to ): array {
+		list( $from, $to ) = self::normalise_range( $from, $to );
+		return ( new Consent_Log() )->range( $from, $to, $this->export_limit );
+	}
+
+	/**
 	 * CSV text for a date range, at most the export limit of rows.
 	 *
 	 * @param string $from From date.
@@ -96,9 +108,7 @@ class Log_Page {
 	 * @return string
 	 */
 	public function export_csv( string $from, string $to ): string {
-		list( $from, $to ) = self::normalise_range( $from, $to );
-		$log               = new Consent_Log();
-		return $log->to_csv( $log->range( $from, $to, $this->export_limit ) );
+		return ( new Consent_Log() )->to_csv( $this->export_rows( $from, $to ) );
 	}
 
 	/**
@@ -135,7 +145,18 @@ class Log_Page {
 				)
 			);
 		}
-		self::send_csv( $this->export_csv( $from, $to ), 'consent-log-' . $from . '-' . $to . '.csv' );
+		self::send_csv( $this->export_rows( $from, $to ), 'consent-log-' . $from . '-' . $to . '.csv' );
+	}
+
+	/**
+	 * The one-row export of a log entry.
+	 *
+	 * @param int $id Row id.
+	 * @return array|null Null when the entry does not exist.
+	 */
+	public function export_record_rows( int $id ): ?array {
+		$row = $id > 0 ? ( new Consent_Log() )->get( $id ) : null;
+		return $row ? array( $row ) : null;
 	}
 
 	/**
@@ -145,9 +166,8 @@ class Log_Page {
 	 * @return string|null Null when the entry does not exist.
 	 */
 	public function export_record_csv( int $id ): ?string {
-		$log = new Consent_Log();
-		$row = $id > 0 ? $log->get( $id ) : null;
-		return $row ? $log->to_csv( array( $row ) ) : null;
+		$rows = $this->export_record_rows( $id );
+		return null === $rows ? null : ( new Consent_Log() )->to_csv( $rows );
 	}
 
 	/**
@@ -156,25 +176,29 @@ class Log_Page {
 	public function handle_export_record(): void {
 		Menu::authorize( 'crumbguard_export_record' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified in Menu::authorize().
-		$id  = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0;
-		$csv = $this->export_record_csv( $id );
-		if ( null === $csv ) {
+		$id   = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0;
+		$rows = $this->export_record_rows( $id );
+		if ( null === $rows ) {
 			wp_die( esc_html__( 'Invalid request.', 'crumbguard' ), '', array( 'response' => 404 ) );
 		}
-		self::send_csv( $csv, 'consent-log-entry-' . $id . '.csv' );
+		self::send_csv( $rows, 'consent-log-entry-' . $id . '.csv' );
 	}
 
 	/**
 	 * Send a CSV download and stop.
 	 *
-	 * @param string $csv      CSV text.
+	 * @param array  $rows     Log rows.
 	 * @param string $filename File name (only safe characters).
 	 */
-	private static function send_csv( string $csv, string $filename ): void {
+	private static function send_csv( array $rows, string $filename ): void {
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $filename ) . '"' );
-		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV download, fields quoted by Consent_Log::to_csv().
+		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- The response body, not a file.
+		if ( false !== $out ) {
+			( new Consent_Log() )->write_csv( $out, $rows );
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- The response body, not a file.
+		}
 		exit;
 	}
 

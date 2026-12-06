@@ -18,13 +18,18 @@ defined( 'ABSPATH' ) || exit;
 
 $crumbguard_action   = admin_url( 'admin-post.php' );
 $crumbguard_form_cat = static function ( string $name, string $selected, string $form = '', bool $with_unclassified = true ): void {
-	$attr = '' !== $form ? ' form="' . esc_attr( $form ) . '"' : '';
-	echo '<select name="' . esc_attr( $name ) . '"' . $attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+	echo '<select name="' . esc_attr( $name ) . '"';
+	if ( '' !== $form ) {
+		echo ' form="' . esc_attr( $form ) . '"';
+	}
+	echo '>';
 	foreach ( Item_Repository::CATEGORIES as $crumbguard_cat ) {
 		if ( ! $with_unclassified && 'unclassified' === $crumbguard_cat ) {
 			continue;
 		}
-		echo '<option value="' . esc_attr( $crumbguard_cat ) . '"' . selected( $selected, $crumbguard_cat, false ) . '>' . esc_html( Texts::category_label( $crumbguard_cat ) ) . '</option>';
+		echo '<option value="' . esc_attr( $crumbguard_cat ) . '"';
+		selected( $selected, $crumbguard_cat );
+		echo '>' . esc_html( Texts::category_label( $crumbguard_cat ) ) . '</option>';
 	}
 	echo '</select>';
 };

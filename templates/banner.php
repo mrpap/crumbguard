@@ -19,7 +19,11 @@ $crumbguard_texts = $crumbguard_data['texts'];
 		<div class="crumbguard-banner-body">
 			<div class="crumbguard-banner-text">
 				<h2 class="crumbguard-title"><?php echo esc_html( $crumbguard_texts['title'] ); ?></h2>
-				<p class="crumbguard-text"><?php echo $crumbguard_data['policy_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped parts, then wp_kses. ?></p>
+				<p class="crumbguard-text"><?php echo esc_html( $crumbguard_data['policy_text'] ); ?>
+				<?php
+				if ( '' !== $crumbguard_data['policy_url'] ) :
+					?>
+					<a class="crumbguard-link" href="<?php echo esc_url( $crumbguard_data['policy_url'] ); ?>"><?php echo esc_html( $crumbguard_texts['policy_link'] ); ?></a><?php endif; ?></p>
 			</div>
 			<div class="crumbguard-actions">
 				<?php if ( $crumbguard_data['some_used'] ) : ?>
@@ -46,21 +50,23 @@ $crumbguard_texts = $crumbguard_data['texts'];
 		<div class="crumbguard-cats">
 			<?php foreach ( $crumbguard_data['rows'] as $crumbguard_row ) : ?>
 				<?php
-				$crumbguard_id    = 'crumbguard-cat-' . $crumbguard_row['key'];
-				$crumbguard_class = $crumbguard_row['locked'] ? ' crumbguard-cat-locked' : ( $crumbguard_row['used'] ? '' : ' crumbguard-cat-unused' );
-				$crumbguard_state = $crumbguard_row['locked'] ? ' checked disabled' : ( $crumbguard_row['used'] ? '' : ' disabled' );
-				$crumbguard_pill  = '';
-				if ( $crumbguard_row['locked'] ) {
-					$crumbguard_pill = ' <span class="crumbguard-cat-pill">' . esc_html( $crumbguard_texts['always_on'] ) . '</span>';
-				} elseif ( ! $crumbguard_row['used'] ) {
-					$crumbguard_pill = ' <span class="crumbguard-cat-pill crumbguard-cat-pill-unused">' . esc_html( $crumbguard_texts['not_used'] ) . '</span>';
-				}
-				$crumbguard_note = $crumbguard_row['used'] ? '' : ' <span class="crumbguard-cat-note">' . esc_html( $crumbguard_texts['not_used_note'] ) . '</span>';
+				$crumbguard_id         = 'crumbguard-cat-' . $crumbguard_row['key'];
+				$crumbguard_class      = $crumbguard_row['locked'] ? ' crumbguard-cat-locked' : ( $crumbguard_row['used'] ? '' : ' crumbguard-cat-unused' );
+				$crumbguard_pill       = $crumbguard_row['locked'] ? $crumbguard_texts['always_on'] : ( $crumbguard_row['used'] ? '' : $crumbguard_texts['not_used'] );
+				$crumbguard_pill_class = 'crumbguard-cat-pill' . ( $crumbguard_row['locked'] ? '' : ' crumbguard-cat-pill-unused' );
 				?>
 			<div class="crumbguard-cat<?php echo esc_attr( $crumbguard_class ); ?>">
 				<div class="crumbguard-cat-text">
-					<div class="crumbguard-cat-head"><label for="<?php echo esc_attr( $crumbguard_id ); ?>" class="crumbguard-cat-name"><?php echo esc_html( $crumbguard_row['label'] ); ?></label><?php echo $crumbguard_pill; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped text above. ?></div>
-					<p id="<?php echo esc_attr( $crumbguard_id . '-desc' ); ?>" class="crumbguard-cat-desc"><?php echo esc_html( $crumbguard_row['description'] ) . $crumbguard_note; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Note built from escaped text above. ?></p>
+					<div class="crumbguard-cat-head"><label for="<?php echo esc_attr( $crumbguard_id ); ?>" class="crumbguard-cat-name"><?php echo esc_html( $crumbguard_row['label'] ); ?></label>
+					<?php if ( '' !== $crumbguard_pill ) : ?>
+						<span class="<?php echo esc_attr( $crumbguard_pill_class ); ?>"><?php echo esc_html( $crumbguard_pill ); ?></span>
+					<?php endif; ?>
+					</div>
+					<p id="<?php echo esc_attr( $crumbguard_id . '-desc' ); ?>" class="crumbguard-cat-desc"><?php echo esc_html( $crumbguard_row['description'] ); ?>
+					<?php if ( ! $crumbguard_row['used'] ) : ?>
+						<span class="crumbguard-cat-note"><?php echo esc_html( $crumbguard_texts['not_used_note'] ); ?></span>
+					<?php endif; ?>
+					</p>
 					<?php if ( $crumbguard_row['items'] ) : ?>
 					<details class="crumbguard-cat-items">
 						<summary class="crumbguard-cat-summary"><?php echo esc_html( $crumbguard_row['summary'] ); ?></summary>
@@ -72,7 +78,7 @@ $crumbguard_texts = $crumbguard_data['texts'];
 					</details>
 					<?php endif; ?>
 				</div>
-				<span class="crumbguard-switch"><input type="checkbox" id="<?php echo esc_attr( $crumbguard_id ); ?>" class="crumbguard-switch-input" data-crumbguard-category="<?php echo esc_attr( $crumbguard_row['key'] ); ?>" aria-describedby="<?php echo esc_attr( $crumbguard_id . '-desc' ); ?>"<?php echo $crumbguard_state; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed attribute strings. ?>><span class="crumbguard-switch-track" aria-hidden="true"></span></span>
+				<span class="crumbguard-switch"><input type="checkbox" id="<?php echo esc_attr( $crumbguard_id ); ?>" class="crumbguard-switch-input" data-crumbguard-category="<?php echo esc_attr( $crumbguard_row['key'] ); ?>" aria-describedby="<?php echo esc_attr( $crumbguard_id . '-desc' ); ?>"<?php checked( $crumbguard_row['locked'] ); ?><?php disabled( $crumbguard_row['locked'] || ! $crumbguard_row['used'] ); ?>><span class="crumbguard-switch-track" aria-hidden="true"></span></span>
 			</div>
 			<?php endforeach; ?>
 		</div>

@@ -172,19 +172,19 @@ class Conflicts {
 			delete_transient( self::TRANSIENT );
 			return;
 		}
-		$list = wp_sprintf_l( '%l', array_map( 'esc_html', $plugins ) );
+		$list = wp_sprintf_l( '%l', $plugins );
 
 		printf(
 			'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
 			sprintf(
 				/* translators: %s: list of plugin names. */
 				esc_html__( 'Crumbguard conflicts with %s.', 'crumbguard' ),
-				$list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Labels are escaped above.
+				esc_html( $list )
 			),
 			sprintf(
 				/* translators: %s: list of plugin names. */
 				esc_html__( 'Two cookie plugins will show two banners and block scripts unpredictably. Deactivate and delete %s, then run a new scan.', 'crumbguard' ),
-				$list // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Labels are escaped above.
+				esc_html( $list )
 			)
 		);
 

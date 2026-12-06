@@ -4,7 +4,7 @@
  *
  * @package Crumbguard
  *
- * @var array $crumbguard_data Prepared by Declaration::table_html().
+ * @var array $crumbguard_data Prepared by Declaration::table_data().
  */
 
 defined( 'ABSPATH' ) || exit;

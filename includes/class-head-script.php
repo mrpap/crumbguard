@@ -14,6 +14,19 @@ defined( 'ABSPATH' ) || exit;
  */
 class Head_Script {
 
+	/**
+	 * Script tag attributes: keep caching, deferring and minifying plugins (and the blocker) away from it.
+	 */
+	const ATTRIBUTES = array(
+		'id'                     => 'crumbguard-head-js',
+		'data-crumbguard-ignore' => true,
+		'data-cfasync'           => 'false',
+		'data-no-optimize'       => '1',
+		'data-no-defer'          => '1',
+		'data-no-minify'         => '1',
+		'nowprocket'             => true,
+	);
+
 	const CONSENT_DEFAULT = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
 		. "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});\n"
 		. "gtag('set','ads_data_redaction',true);";
@@ -48,18 +61,27 @@ class Head_Script {
 		if ( ! Context::is_frontend_page() ) {
 			return;
 		}
-		echo $this->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Local JS files and JSON encoded with HEX flags.
+		wp_print_inline_script_tag( $this->script(), self::ATTRIBUTES );
 	}
 
 	/**
-	 * The script element. Same for every visitor; only scan-mode requests (never cached) differ.
+	 * The script element, as a string.
 	 *
 	 * @return string
 	 */
 	public function render(): string {
+		return wp_get_inline_script_tag( $this->script(), self::ATTRIBUTES );
+	}
+
+	/**
+	 * The script. Same for every visitor; only scan-mode requests (never cached) differ.
+	 *
+	 * @return string
+	 */
+	public function script(): string {
 		$rules = call_user_func( $this->rules_factory );
 		$js    = $rules instanceof Blocking_Rules ? $rules->for_js() : array();
-		$json  = wp_json_encode( $js, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		$json  = wp_json_encode( $js );
 
 		$parts = array();
 		$core  = self::asset( 'consent-core.js' );
@@ -78,7 +100,7 @@ class Head_Script {
 		if ( '' !== $guard ) {
 			$parts[] = $guard;
 		}
-		return '<script ' . Banner::OPTIMIZER_OPT_OUTS . '>' . "\n" . implode( "\n", $parts ) . "\n</script>\n";
+		return implode( "\n", $parts );
 	}
 
 	/**

@@ -19,18 +19,18 @@ $crumbguard_consent = $crumbguard_data['consent'];
 	<?php if ( $crumbguard_show[ $crumbguard_key ] ) : ?>
 	<section class="crumbguard-section crumbguard-section-<?php echo esc_attr( $crumbguard_key ); ?>">
 		<h2 class="crumbguard-section-title"><?php echo esc_html( $crumbguard_data['sections'][ $crumbguard_key ]['title'] ); ?></h2>
-		<p><?php echo $crumbguard_data['bodies'][ $crumbguard_key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped, then wp_kses. ?></p>
+		<p><?php Crumbguard\Declaration::print_body( $crumbguard_key, $crumbguard_data['sections'][ $crumbguard_key ]['body'] ); ?></p>
 	</section>
 	<?php endif; ?>
 <?php endforeach; ?>
 	<section class="crumbguard-section crumbguard-section-declaration">
-<?php echo $crumbguard_data['table_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by templates/cookies-table-inner.php, which escapes every value. ?>
+<?php Crumbguard\Declaration::print_table_inner( $crumbguard_data['table'] ); ?>
 	</section>
 <?php foreach ( array( 'manage', 'legal', 'rights' ) as $crumbguard_key ) : ?>
 	<?php if ( $crumbguard_show[ $crumbguard_key ] ) : ?>
 	<section class="crumbguard-section crumbguard-section-<?php echo esc_attr( $crumbguard_key ); ?>">
 		<h2 class="crumbguard-section-title"><?php echo esc_html( $crumbguard_data['sections'][ $crumbguard_key ]['title'] ); ?></h2>
-		<p><?php echo $crumbguard_data['bodies'][ $crumbguard_key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped, then wp_kses. ?></p>
+		<p><?php Crumbguard\Declaration::print_body( $crumbguard_key, $crumbguard_data['sections'][ $crumbguard_key ]['body'] ); ?></p>
 	</section>
 	<?php endif; ?>
 <?php endforeach; ?>

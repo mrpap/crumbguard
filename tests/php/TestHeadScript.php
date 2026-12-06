@@ -49,7 +49,16 @@ class TestHeadScript extends WP_UnitTestCase {
 	 */
 	public function test_head_script_contains_consent_default_and_ignore_attr() {
 		$out = $this->head()->render();
-		$this->assertStringStartsWith( '<script data-crumbguard-ignore data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>', $out );
+		$this->assertStringStartsWith( '<script', $out );
+		$p = new \WP_HTML_Tag_Processor( $out );
+		$this->assertTrue( $p->next_tag( 'script' ) );
+		$this->assertSame( 'crumbguard-head-js', $p->get_attribute( 'id' ) );
+		$this->assertNotNull( $p->get_attribute( 'data-crumbguard-ignore' ) );
+		$this->assertSame( 'false', $p->get_attribute( 'data-cfasync' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-optimize' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-defer' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-minify' ) );
+		$this->assertNotNull( $p->get_attribute( 'nowprocket' ) );
 		$this->assertStringEndsWith( "</script>\n", $out );
 		$this->assertSame( 1, substr_count( $out, '<script' ) );
 		$default = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
@@ -57,7 +66,7 @@ class TestHeadScript extends WP_UnitTestCase {
 			. "gtag('set','ads_data_redaction',true);";
 		$this->assertStringContainsString( $default, $out );
 		$this->assertStringContainsString( 'window.CrumbguardRules = [', $out );
-		$this->assertStringContainsString( '"p":"googletagmanager.com/gtag/js"', $out );
+		$this->assertStringContainsString( '"p":"googletagmanager.com\\/gtag\\/js"', $out );
 
 		$rules_pos   = strpos( $out, 'window.CrumbguardRules' );
 		$default_pos = strpos( $out, "gtag('consent','default'" );

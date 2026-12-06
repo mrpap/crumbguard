@@ -115,6 +115,6 @@ class Cookies_Table_Widget extends \Elementor\Widget_Base {
 	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		echo Declaration::render_table( array( 'settings_link' => isset( $settings['show_settings_link'] ) && 'yes' === $settings['show_settings_link'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Declaration returns already-escaped HTML.
+		Declaration::print_table( array( 'settings_link' => isset( $settings['show_settings_link'] ) && 'yes' === $settings['show_settings_link'] ) );
 	}
 }

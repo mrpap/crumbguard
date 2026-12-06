@@ -90,7 +90,7 @@ class Banner {
 		wp_add_inline_style( 'crumbguard-consent', '.crumbguard-blocked-embed,.crumbguard-blocked-widget{' . self::accent_vars() . '}' );
 
 		wp_enqueue_script( 'crumbguard-consent', CRUMBGUARD_URL . 'assets/js/consent.js', array(), CRUMBGUARD_VERSION, true );
-		$json = wp_json_encode( self::config(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		$json = wp_json_encode( self::config() );
 		wp_add_inline_script( 'crumbguard-consent', 'window.CrumbguardConfig=' . ( is_string( $json ) ? $json : '{}' ) . ';', 'before' );
 
 		if ( null !== Context::scan_mode() ) {
@@ -159,24 +159,27 @@ class Banner {
 		if ( ! Context::is_frontend_page() || null !== Context::scan_mode() ) {
 			return;
 		}
-		echo $this->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template escapes every value.
+		$this->print_markup();
 	}
 
 	/**
-	 * The banner, modal and settings button markup.
+	 * The banner, modal and settings button markup, as a string.
 	 *
 	 * @return string
 	 */
 	public function render(): string {
+		ob_start();
+		$this->print_markup();
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Print the banner, modal and settings button markup. The template escapes every value as it prints it.
+	 */
+	public function print_markup(): void {
 		$texts    = Texts::banner();
 		$in_use   = array_column( self::categories(), 'key' );
 		$optional = array_values( array_intersect( self::CONSENT_CATEGORIES, $in_use ) );
-
-		$policy_url  = Policy_Page::url();
-		$policy_html = esc_html( Texts::banner_text( $optional ) );
-		if ( '' !== $policy_url ) {
-			$policy_html .= ' ' . sprintf( '<a class="crumbguard-link" href="%s">%s</a>', esc_url( $policy_url ), esc_html( $texts['policy_link'] ) );
-		}
 
 		// Every category is listed; only those in use can be switched on.
 		$grouped = ( new Item_Repository() )->declared_grouped();
@@ -198,15 +201,8 @@ class Banner {
 		$crumbguard_data = array(
 			'texts'       => $texts,
 			'style'       => self::accent_vars(),
-			'policy_html' => wp_kses(
-				$policy_html,
-				array(
-					'a' => array(
-						'class' => true,
-						'href'  => true,
-					),
-				)
-			),
+			'policy_text' => Texts::banner_text( $optional ),
+			'policy_url'  => Policy_Page::url(),
 			'rows'        => $rows,
 			'some_used'   => (bool) $optional,
 			'modal_intro' => Texts::modal_intro( (bool) $optional ),
@@ -215,9 +211,7 @@ class Banner {
 			'show_button' => (bool) Settings::get( 'show_button' ),
 		);
 
-		ob_start();
 		include CRUMBGUARD_PATH . 'templates/banner.php';
-		return (string) ob_get_clean();
 	}
 
 	/**

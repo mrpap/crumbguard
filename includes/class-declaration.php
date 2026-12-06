@@ -94,12 +94,23 @@ class Declaration {
 	}
 
 	/**
-	 * Full cookie policy page.
+	 * Full cookie policy page, as a string.
 	 *
 	 * @param array $args sections: map of section key => bool (default all true).
 	 * @return string HTML.
 	 */
 	public static function render_full_page( array $args = array() ): string {
+		ob_start();
+		self::print_full_page( $args );
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Print the full cookie policy page. The templates escape every value as they print it.
+	 *
+	 * @param array $args sections: map of section key => bool (default all true).
+	 */
+	public static function print_full_page( array $args = array() ): void {
 		$show = array();
 		foreach ( self::SECTIONS as $key ) {
 			$show[ $key ] = ! isset( $args['sections'][ $key ] ) || (bool) $args['sections'][ $key ];
@@ -125,77 +136,81 @@ class Declaration {
 		$crumbguard_data = array(
 			'show'        => $show,
 			'sections'    => $sections,
-			'bodies'      => array(),
-			'table_html'  => self::table_html( $groups, false ),
+			'table'       => self::table_data( $groups, false ),
 			'consent'     => Texts::consent_box(),
 			'declaration' => Texts::declaration(),
 			'style'       => Banner::accent_vars(),
 		);
-		foreach ( $sections as $key => $section ) {
-			$crumbguard_data['bodies'][ $key ] = self::body_html( $key, $section['body'] );
-		}
 
-		return self::capture( 'full-page.php', $crumbguard_data );
+		self::print_template( 'full-page.php', $crumbguard_data );
 	}
 
 	/**
-	 * Declaration table only.
+	 * Declaration table only, as a string.
 	 *
 	 * @param array $args settings_link: bool.
 	 * @return string HTML.
 	 */
 	public static function render_table( array $args = array() ): string {
-		return self::capture(
+		ob_start();
+		self::print_table( $args );
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Print the declaration table only.
+	 *
+	 * @param array $args settings_link: bool.
+	 */
+	public static function print_table( array $args = array() ): void {
+		self::print_template(
 			'cookies-table.php',
 			array(
-				'table_html' => self::table_html( self::groups( Language::current() ), ! empty( $args['settings_link'] ) ),
-				'style'      => Banner::accent_vars(),
+				'table' => self::table_data( self::groups( Language::current() ), ! empty( $args['settings_link'] ) ),
+				'style' => Banner::accent_vars(),
 			)
 		);
 	}
 
 	/**
-	 * Escaped section body. The rights body gets a mailto link; nothing else is allowed through.
+	 * Print the declaration tables (templates/cookies-table-inner.php); called from the templates.
+	 *
+	 * @param array $crumbguard_data Prepared by table_data().
+	 */
+	public static function print_table_inner( array $crumbguard_data ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- $crumbguard_data is read by the template.
+		include CRUMBGUARD_PATH . 'templates/cookies-table-inner.php';
+	}
+
+	/**
+	 * Print a section body, escaped. In the rights section the contact address becomes a mailto link.
 	 *
 	 * @param string $key  Section key.
 	 * @param string $body Plain text body.
-	 * @return string
 	 */
-	private static function body_html( string $key, string $body ): string {
-		$html  = esc_html( $body );
+	public static function print_body( string $key, string $body ): void {
 		$email = trim( (string) Settings::get( 'contact_email' ) );
-		if ( 'rights' === $key && is_email( $email ) ) {
-			$link = sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $email, array( 'mailto' ) ), esc_html( $email ) );
-			$pos  = strpos( $html, esc_html( $email ) );
-			if ( false !== $pos ) {
-				$html = substr_replace( $html, $link, $pos, strlen( esc_html( $email ) ) );
-			}
+		$parts = ( 'rights' === $key && is_email( $email ) ) ? explode( $email, $body, 2 ) : array( $body );
+		echo esc_html( $parts[0] );
+		if ( 2 === count( $parts ) ) {
+			printf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $email, array( 'mailto' ) ), esc_html( $email ) );
+			echo esc_html( $parts[1] );
 		}
-		return wp_kses(
-			$html,
-			array(
-				'a'      => array( 'href' => true ),
-				'strong' => array(),
-				'code'   => array(),
-			)
-		);
 	}
 
 	/**
-	 * Declaration markup: heading, last updated and one table per group.
+	 * Data for the declaration markup: heading, last updated and one table per group.
 	 *
 	 * @param array $groups        Groups.
 	 * @param bool  $settings_link Whether to add the settings link.
-	 * @return string Escaped HTML.
+	 * @return array
 	 */
-	private static function table_html( array $groups, bool $settings_link ): string {
-		$crumbguard_data = array(
+	private static function table_data( array $groups, bool $settings_link ): array {
+		return array(
 			'groups'        => $groups,
 			'texts'         => Texts::declaration(),
 			'updated'       => self::last_updated(),
 			'settings_link' => $settings_link && Settings::is_live() ? Texts::consent_box()['table_link'] : '',
 		);
-		return self::capture( 'cookies-table-inner.php', $crumbguard_data, false );
 	}
 
 	/**
@@ -213,19 +228,13 @@ class Declaration {
 	}
 
 	/**
-	 * Render a template with data, enqueueing the stylesheet.
+	 * Print a template with data, enqueueing the stylesheet.
 	 *
-	 * @param string $file    Template file under templates/.
+	 * @param string $file            Template file under templates/.
 	 * @param array  $crumbguard_data Data.
-	 * @param bool   $enqueue Whether to enqueue the stylesheet.
-	 * @return string
 	 */
-	private static function capture( string $file, array $crumbguard_data, bool $enqueue = true ): string {
-		if ( $enqueue ) {
-			wp_enqueue_style( 'crumbguard-declaration', CRUMBGUARD_URL . 'assets/css/declaration.css', array(), CRUMBGUARD_VERSION );
-		}
-		ob_start();
+	private static function print_template( string $file, array $crumbguard_data ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- $crumbguard_data is read by the template.
+		wp_enqueue_style( 'crumbguard-declaration', CRUMBGUARD_URL . 'assets/css/declaration.css', array(), CRUMBGUARD_VERSION );
 		include CRUMBGUARD_PATH . 'templates/' . $file;
-		return (string) ob_get_clean();
 	}
 }

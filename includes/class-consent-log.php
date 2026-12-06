@@ -159,42 +159,59 @@ class Consent_Log {
 	}
 
 	/**
-	 * RFC 4180 CSV, CRLF line endings, formula-injection guarded.
+	 * Write rows as CSV (header first) to an open stream, formula-injection guarded.
+	 *
+	 * @param resource $handle Writable stream, such as php://output.
+	 * @param array    $rows   Rows as returned by the read methods.
+	 */
+	public function write_csv( $handle, array $rows ): void {
+		fputcsv( $handle, self::CSV_HEADER, ',', '"', '' );
+		foreach ( $rows as $row ) {
+			fputcsv(
+				$handle,
+				array(
+					$this->csv_cell( $row['consent_id'] ?? '' ),
+					$this->csv_cell( $row['created_at'] ?? '' ),
+					$this->csv_cell( $row['categories'] ?? '' ),
+					$this->csv_cell( $row['policy_version'] ?? '' ),
+					$this->csv_cell( $row['action'] ?? '' ),
+					$this->csv_cell( $row['language'] ?? '' ),
+				),
+				',',
+				'"',
+				''
+			);
+		}
+	}
+
+	/**
+	 * The same CSV as a string.
 	 *
 	 * @param array $rows Rows as returned by the read methods.
 	 * @return string
 	 */
 	public function to_csv( array $rows ): string {
-		$lines = array( implode( ',', self::CSV_HEADER ) );
-		foreach ( $rows as $row ) {
-			$lines[] = implode(
-				',',
-				array(
-					$this->csv_field( $row['consent_id'] ?? '' ),
-					$this->csv_field( $row['created_at'] ?? '' ),
-					$this->csv_field( $row['categories'] ?? '' ),
-					$this->csv_field( $row['policy_version'] ?? '' ),
-					$this->csv_field( $row['action'] ?? '' ),
-					$this->csv_field( $row['language'] ?? '' ),
-				)
-			);
+		$handle = fopen( 'php://temp', 'r+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- In-memory stream, not a file.
+		if ( false === $handle ) {
+			return '';
 		}
-		return implode( "\r\n", $lines ) . "\r\n";
+		$this->write_csv( $handle, $rows );
+		rewind( $handle );
+		$csv = stream_get_contents( $handle );
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- In-memory stream, not a file.
+		return is_string( $csv ) ? $csv : '';
 	}
 
 	/**
-	 * Escape one field.
+	 * One cell; a leading formula character is neutralised so spreadsheets show it as text.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
 	 */
-	private function csv_field( $value ): string {
+	private function csv_cell( $value ): string {
 		$value = (string) $value;
 		if ( '' !== $value && false !== strpos( "=+-@\t\r", $value[0] ) ) {
 			$value = "'" . $value;
-		}
-		if ( preg_match( '/[",\r\n]/', $value ) ) {
-			$value = '"' . str_replace( '"', '""', $value ) . '"';
 		}
 		return $value;
 	}

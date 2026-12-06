@@ -222,7 +222,7 @@ class TestBanner extends WP_UnitTestCase {
 	public function test_necessary_checkbox_disabled_checked() {
 		Settings::set( 'categories_in_use', array( 'necessary', 'marketing' ) );
 		$out = $this->footer();
-		$this->assertMatchesRegularExpression( '/<input type="checkbox" id="crumbguard-cat-necessary" class="crumbguard-switch-input" data-crumbguard-category="necessary"[^>]* checked disabled>/', $out );
+		$this->assertMatchesRegularExpression( '/<input type="checkbox" id="crumbguard-cat-necessary" class="crumbguard-switch-input" data-crumbguard-category="necessary"[^>]* checked=\'checked\' disabled=\'disabled\'>/', $out );
 		$this->assertMatchesRegularExpression( '/<input type="checkbox" id="crumbguard-cat-marketing" class="crumbguard-switch-input" data-crumbguard-category="marketing"[^>]*>/', $out );
 		preg_match( '/<input type="checkbox" id="crumbguard-cat-marketing"[^>]*>/', $out, $m );
 		$this->assertStringNotContainsString( 'checked', $m[0] );
@@ -385,7 +385,7 @@ class TestBanner extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'data-crumbguard-category="marketing"', $out );
 		$this->assertStringNotContainsString( '0 items', $out );
 		$this->assertStringNotContainsString( 'Show which (0)', $out );
-		$this->assertMatchesRegularExpression( '/<label for="crumbguard-cat-marketing" class="crumbguard-cat-name">[^<]*<\/label><\/div>/', $out );
+		$this->assertMatchesRegularExpression( '/<label for="crumbguard-cat-marketing" class="crumbguard-cat-name">[^<]*<\/label>\s*<\/div>/', $out );
 	}
 
 	/**

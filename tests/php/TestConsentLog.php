@@ -147,10 +147,10 @@ class TestConsentLog extends WP_UnitTestCase {
 				),
 			)
 		);
-		$lines = explode( "\r\n", $csv );
+		$lines = explode( "\n", $csv );
 		$this->assertSame( 'consent_id,created_at_utc,categories,policy_version,action,language', $lines[0] );
-		$this->assertSame( self::ID_A . ',2026-03-01 10:00:00,"necessary,statistics",2,custom,sv', $lines[1] );
-		$this->assertSame( "'=cmd,2026-03-01 10:00:00,necessary,1,\"say \"\"hi\"\"\",en", $lines[2] );
+		$this->assertSame( self::ID_A . ',"2026-03-01 10:00:00","necessary,statistics",2,custom,sv', $lines[1] );
+		$this->assertSame( "'=cmd,\"2026-03-01 10:00:00\",necessary,1,\"say \"\"hi\"\"\",en", $lines[2] );
 		$this->assertSame( '', $lines[3] );
 		$this->assertStringStartsNotWith( "\xEF\xBB\xBF", $csv );
 	}

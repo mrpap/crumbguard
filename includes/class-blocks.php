@@ -85,6 +85,6 @@ class Blocks {
 	 * @return string
 	 */
 	private function wrap( string $html ): string {
-		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
 	}
 }

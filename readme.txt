@@ -36,6 +36,15 @@ Crumbguard shows a warning on the Plugins screen and on its own pages until the 
 
 Under Cookies → Consent log. Search by the start of a consent ID, export a date range as CSV, or download a single entry with the CSV link on its row.
 
+== Screenshots ==
+
+1. The consent banner on a visitor's first visit. Accept all and Reject all are equally prominent.
+2. Cookie settings: choose per category and see exactly which cookies each one covers.
+3. Blocked embeds show a placeholder until the visitor consents. The floating button reopens the settings.
+4. The admin overview after a scan: every cookie and service found, sorted by category.
+5. Banner settings: accent colour, layout, the floating settings button and the cookie policy page.
+6. The generated cookie declaration on the site's cookie policy page.
+
 == Developers ==
 
 = Markup =

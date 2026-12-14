@@ -1,3 +1,5 @@
+<img src=".github/crumbguard.svg" alt="" width="96" height="96">
+
 # Crumbguard – Correct Cookie Consent
 
 Self-hosted cookie consent for WordPress.
@@ -16,6 +18,14 @@ Crumbguard scans your site locally, builds a real cookie declaration in Swedish 
 - **Consent log.** An anonymous record of each choice (no IP address or user agent), kept for 24 months and exportable as CSV.
 - **Cache friendly.** Output is the same for every visitor, and common page caches are purged when the rules change.
 - **Updates from GitHub releases.**
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Consent banner](.wordpress-org/screenshot-1.png) The banner on a first visit | ![Cookie settings](.wordpress-org/screenshot-2.png) Choose per category |
+| ![Blocked YouTube embed](.wordpress-org/screenshot-3.png) Embeds wait for consent | ![Admin overview](.wordpress-org/screenshot-4.png) Scan results in the admin |
+| ![Banner settings](.wordpress-org/screenshot-5.png) Banner settings | ![Cookie declaration](.wordpress-org/screenshot-6.png) The generated cookie declaration |
 
 ## Requirements
 

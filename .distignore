@@ -21,3 +21,4 @@ playwright-report
 tests/.wp-core
 .claude
 .DS_Store
+.wordpress-org

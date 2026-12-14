@@ -16,7 +16,7 @@ SLUG=crumbguard
 LIST="$(unzip -Z1 "$ZIP")"
 fail=0
 
-bad="$(grep -E '(^|/)(docs|tests|node_modules|\.github|planning|\.claude|\.git)(/|$)|\.md$|composer\.json|phpunit|CLAUDE|(^|/)\.DS_Store$|(^|/)phpcs\.xml|(^|/)package\.json$' <<<"$LIST" || true)"
+bad="$(grep -E '(^|/)(docs|tests|node_modules|\.github|\.wordpress-org|planning|\.claude|\.git)(/|$)|\.md$|composer\.json|phpunit|CLAUDE|(^|/)\.DS_Store$|(^|/)phpcs\.xml|(^|/)package\.json$' <<<"$LIST" || true)"
 if [ -n "$bad" ]; then
 	echo "Forbidden entries in zip:" >&2
 	printf '%s\n' "$bad" >&2

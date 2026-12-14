@@ -2,13 +2,13 @@
 /**
  * Scanner backend tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Context;
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Scanner;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Context;
+use Crumbguard\Installer;
+use Crumbguard\Scanner;
+use Crumbguard\Settings;
 
 /**
  * Verifies the page list, scan sessions, scan mode and rescan hints.
@@ -24,17 +24,17 @@ class TestScanner extends WP_UnitTestCase {
 		global $wpdb;
 		$table = Installer::items_table();
 		$wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		delete_option( 'correct_cookie_consent_settings' );
+		delete_option( 'crumbguard_settings' );
 		Context::set_scan_mode_override( null );
 		Context::reset_scan_mode_cache();
-		unset( $_GET['ccc_scan'], $_GET['ccc_scan_mode'] );
+		unset( $_GET['crumbguard_scan'], $_GET['crumbguard_scan_mode'] );
 	}
 
 	/**
 	 * Clean up.
 	 */
 	public function tear_down() {
-		unset( $_GET['ccc_scan'], $_GET['ccc_scan_mode'] );
+		unset( $_GET['crumbguard_scan'], $_GET['crumbguard_scan_mode'] );
 		Context::reset_scan_mode_cache();
 		wp_set_current_user( 0 );
 		parent::tear_down();
@@ -56,7 +56,7 @@ class TestScanner extends WP_UnitTestCase {
 	 */
 	public function test_page_list_includes_pages_and_cpt_samples() {
 		register_post_type(
-			'ccc_thing',
+			'crumbguard_thing',
 			array(
 				'public'             => true,
 				'publicly_queryable' => true,
@@ -69,7 +69,7 @@ class TestScanner extends WP_UnitTestCase {
 				'post_status' => 'draft',
 			)
 		);
-		$things = $this->factory()->post->create_many( 5, array( 'post_type' => 'ccc_thing' ) );
+		$things = $this->factory()->post->create_many( 5, array( 'post_type' => 'crumbguard_thing' ) );
 		$cat    = $this->factory()->category->create();
 		$post   = $this->factory()->post->create( array( 'post_category' => array( $cat ) ) );
 		$att    = $this->factory()->attachment->create_object(
@@ -99,7 +99,7 @@ class TestScanner extends WP_UnitTestCase {
 		);
 		$this->assertCount( 3, $thing_urls );
 		$this->assertContains( get_term_link( $cat ), $list );
-		unregister_post_type( 'ccc_thing' );
+		unregister_post_type( 'crumbguard_thing' );
 	}
 
 	/**
@@ -124,9 +124,9 @@ class TestScanner extends WP_UnitTestCase {
 		$only_landing = static function () {
 			return array( 'e-landing-page', 'no-such-type' );
 		};
-		add_filter( 'correct_cookie_consent_scan_post_types', $only_landing );
+		add_filter( 'crumbguard_scan_post_types', $only_landing );
 		$list = ( new Scanner() )->page_list( 50 );
-		remove_filter( 'correct_cookie_consent_scan_post_types', $only_landing );
+		remove_filter( 'crumbguard_scan_post_types', $only_landing );
 		$this->assertContains( get_permalink( $landing ), $list );
 		$this->assertNotContains( get_permalink( $post ), $list );
 
@@ -144,8 +144,8 @@ class TestScanner extends WP_UnitTestCase {
 		$scan  = new Scanner();
 		$sess  = $scan->start( $admin );
 
-		$_GET['ccc_scan']      = $sess['token'];
-		$_GET['ccc_scan_mode'] = 'accepted';
+		$_GET['crumbguard_scan']      = $sess['token'];
+		$_GET['crumbguard_scan_mode'] = 'accepted';
 
 		wp_set_current_user( $admin );
 		Context::reset_scan_mode_cache();
@@ -164,12 +164,12 @@ class TestScanner extends WP_UnitTestCase {
 		$this->assertNull( Context::scan_mode() );
 
 		wp_set_current_user( $admin );
-		$_GET['ccc_scan'] = 'wrong';
+		$_GET['crumbguard_scan'] = 'wrong';
 		Context::reset_scan_mode_cache();
 		$this->assertNull( Context::scan_mode() );
 
-		$_GET['ccc_scan']      = $sess['token'];
-		$_GET['ccc_scan_mode'] = 'bogus';
+		$_GET['crumbguard_scan']      = $sess['token'];
+		$_GET['crumbguard_scan_mode'] = 'bogus';
 		Context::reset_scan_mode_cache();
 		$this->assertNull( Context::scan_mode() );
 	}
@@ -180,8 +180,8 @@ class TestScanner extends WP_UnitTestCase {
 	public function test_scan_mode_null_without_session() {
 		$admin = $this->factory()->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $admin );
-		$_GET['ccc_scan']      = 'whatever';
-		$_GET['ccc_scan_mode'] = 'none';
+		$_GET['crumbguard_scan']      = 'whatever';
+		$_GET['crumbguard_scan_mode'] = 'none';
 		Context::reset_scan_mode_cache();
 		$this->assertNull( Context::scan_mode() );
 	}
@@ -337,7 +337,7 @@ class TestScanner extends WP_UnitTestCase {
 		remove_all_actions( 'upgrader_process_complete' );
 		( new Scanner() )->register();
 		Settings::set( 'rescan_recommended', false );
-		do_action( 'activated_plugin', plugin_basename( CORRECT_COOKIE_CONSENT_FILE ) );
+		do_action( 'activated_plugin', plugin_basename( CRUMBGUARD_FILE ) );
 		$this->assertFalse( Settings::get( 'rescan_recommended' ) );
 		do_action( 'activated_plugin', 'other/other.php' );
 		$this->assertTrue( Settings::get( 'rescan_recommended' ) );
@@ -480,26 +480,26 @@ class TestScanner extends WP_UnitTestCase {
 		$count = 0;
 		// nocache_headers() itself is a no-op once PHPUnit has sent output, so observe the start hook.
 		add_action(
-			'correct_cookie_consent_scan_mode_started',
+			'crumbguard_scan_mode_started',
 			static function () use ( &$count ) {
 				++$count;
 			}
 		);
 
-		$_GET['ccc_scan']      = 'wrong';
-		$_GET['ccc_scan_mode'] = 'none';
+		$_GET['crumbguard_scan']      = 'wrong';
+		$_GET['crumbguard_scan_mode'] = 'none';
 		Context::reset_scan_mode_cache();
 		Context::maybe_start_scan_mode();
 		$this->assertSame( 0, $count );
 
-		$_GET['ccc_scan'] = $sess['token'];
+		$_GET['crumbguard_scan'] = $sess['token'];
 		Context::reset_scan_mode_cache();
 		Context::maybe_start_scan_mode();
 		Context::maybe_start_scan_mode();
 		$this->assertSame( 1, $count );
 		$this->assertTrue( defined( 'DONOTCACHEPAGE' ) );
 
-		unset( $_GET['ccc_scan'], $_GET['ccc_scan_mode'] );
+		unset( $_GET['crumbguard_scan'], $_GET['crumbguard_scan_mode'] );
 		Context::set_scan_mode_override( 'accepted' );
 		$this->assertSame( 'accepted', Context::scan_mode() );
 	}
@@ -509,7 +509,7 @@ class TestScanner extends WP_UnitTestCase {
 	 */
 	public function test_scan_mode_hook_registered_early() {
 		( new Scanner() )->register();
-		$this->assertSame( -2000, has_action( 'template_redirect', array( 'CorrectCookieConsent\\Context', 'maybe_start_scan_mode' ) ) );
+		$this->assertSame( -2000, has_action( 'template_redirect', array( 'Crumbguard\\Context', 'maybe_start_scan_mode' ) ) );
 	}
 
 	/**
@@ -551,22 +551,22 @@ class TestScanner extends WP_UnitTestCase {
 	 */
 	public function test_admin_scan_script_registered_with_l10n() {
 		( new Scanner() )->register();
-		$this->assertSame( 10, has_action( 'admin_enqueue_scripts', array( 'CorrectCookieConsent\\Scanner', 'register_admin_script' ) ) );
+		$this->assertSame( 10, has_action( 'admin_enqueue_scripts', array( 'Crumbguard\\Scanner', 'register_admin_script' ) ) );
 
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'editor' ) ) );
 		Scanner::register_admin_script();
-		$this->assertFalse( wp_script_is( 'ccc-admin-scan', 'registered' ) );
+		$this->assertFalse( wp_script_is( 'crumbguard-admin-scan', 'registered' ) );
 
 		wp_set_current_user( $this->factory()->user->create( array( 'role' => 'administrator' ) ) );
 		Scanner::register_admin_script();
-		$this->assertTrue( wp_script_is( 'ccc-admin-scan', 'registered' ) );
-		$this->assertFalse( wp_script_is( 'ccc-admin-scan', 'enqueued' ) );
-		$script = wp_scripts()->registered['ccc-admin-scan'];
+		$this->assertTrue( wp_script_is( 'crumbguard-admin-scan', 'registered' ) );
+		$this->assertFalse( wp_script_is( 'crumbguard-admin-scan', 'enqueued' ) );
+		$script = wp_scripts()->registered['crumbguard-admin-scan'];
 		$this->assertStringEndsWith( 'assets/js/admin-scan.js', $script->src );
 		$this->assertSame( 1, $script->extra['group'] );
 
 		$data = Scanner::admin_script_data();
-		$this->assertSame( rest_url( 'correct-cookie-consent/v1/' ), $data['rest'] );
+		$this->assertSame( rest_url( 'crumbguard/v1/' ), $data['rest'] );
 		$this->assertSame( 1, wp_verify_nonce( $data['nonce'], 'wp_rest' ) );
 		$this->assertSame( 'Scanning page %1$d of %2$d (%3$s)', $data['strings']['progress'] );
 		$this->assertSame( 'checking without consent', $data['strings']['phaseNone'] );
@@ -575,9 +575,9 @@ class TestScanner extends WP_UnitTestCase {
 			$this->assertIsString( $data['strings'][ $key ] );
 			$this->assertNotSame( '', $data['strings'][ $key ] );
 		}
-		$localized = wp_scripts()->get_data( 'ccc-admin-scan', 'data' );
-		$this->assertStringContainsString( 'var CorrectCookieConsentScanL10n = {', $localized );
-		wp_deregister_script( 'ccc-admin-scan' );
+		$localized = wp_scripts()->get_data( 'crumbguard-admin-scan', 'data' );
+		$this->assertStringContainsString( 'var CrumbguardScanL10n = {', $localized );
+		wp_deregister_script( 'crumbguard-admin-scan' );
 	}
 
 	/**

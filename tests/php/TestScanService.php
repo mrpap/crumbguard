@@ -2,13 +2,13 @@
 /**
  * Scan service tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Item_Repository;
-use CorrectCookieConsent\Scan_Service;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Installer;
+use Crumbguard\Item_Repository;
+use Crumbguard\Scan_Service;
+use Crumbguard\Settings;
 
 /**
  * Verifies persistence of scan results and settings side effects.
@@ -24,7 +24,7 @@ class TestScanService extends WP_UnitTestCase {
 		Installer::activate();
 		$table = Installer::items_table();
 		$wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		delete_option( 'correct_cookie_consent_settings' );
+		delete_option( 'crumbguard_settings' );
 	}
 
 	/**
@@ -38,7 +38,7 @@ class TestScanService extends WP_UnitTestCase {
 			'upserts'           => array(
 				array(
 					'type'       => 'cookie',
-					'name'       => 'ccc_consent',
+					'name'       => 'crumbguard_consent',
 					'category'   => 'necessary',
 					'status'     => 'declared',
 					'source'     => 'plugin',
@@ -62,7 +62,7 @@ class TestScanService extends WP_UnitTestCase {
 	 * A new category bumps the version and stores everything.
 	 */
 	public function test_apply_bumps_consent_version_when_new_category_appears() {
-		set_transient( 'correct_cookie_consent_policy_page', 5 );
+		set_transient( 'crumbguard_policy_page', 5 );
 		Settings::set( 'rescan_recommended', true );
 		$service = new Scan_Service( new Item_Repository() );
 		$service->apply( self::result( array( 'necessary', 'marketing' ) ), 7, 2 );
@@ -70,14 +70,14 @@ class TestScanService extends WP_UnitTestCase {
 		$this->assertSame( 2, Settings::get( 'consent_version' ) );
 		$this->assertSame( array( 'necessary', 'marketing' ), Settings::get( 'categories_in_use' ) );
 		$this->assertFalse( Settings::get( 'rescan_recommended' ) );
-		$this->assertFalse( get_transient( 'correct_cookie_consent_policy_page' ) );
+		$this->assertFalse( get_transient( 'crumbguard_policy_page' ) );
 		$last = Settings::get( 'last_scan' );
 		$this->assertSame( 7, $last['pages'] );
 		$this->assertSame( 2, $last['failed'] );
 		$this->assertSame( array( 'Cookiebot' ), $last['cmp_detected'] );
 		$this->assertSame( 'https://a.test/', $last['leaks'][0]['page'] );
 		$this->assertNotFalse( strtotime( $last['time'] ) );
-		$this->assertNotNull( ( new Item_Repository() )->find( 'cookie', 'ccc_consent' ) );
+		$this->assertNotNull( ( new Item_Repository() )->find( 'cookie', 'crumbguard_consent' ) );
 	}
 
 	/**
@@ -116,9 +116,9 @@ class TestScanService extends WP_UnitTestCase {
 	 */
 	public function test_apply_fires_rules_changed() {
 		update_option( Item_Repository::FRONTEND_CACHE, array( 'stale' => true ), false );
-		$before = did_action( 'correct_cookie_consent_rules_changed' );
+		$before = did_action( 'crumbguard_rules_changed' );
 		( new Scan_Service( new Item_Repository() ) )->apply( self::result( array( 'necessary' ) ), 1, 0 );
-		$this->assertGreaterThan( $before, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertGreaterThan( $before, did_action( 'crumbguard_rules_changed' ) );
 		$this->assertFalse( get_option( Item_Repository::FRONTEND_CACHE ) );
 	}
 
@@ -128,11 +128,11 @@ class TestScanService extends WP_UnitTestCase {
 	public function test_apply_without_visible_change_does_not_fire_rules_changed() {
 		$service = new Scan_Service( new Item_Repository() );
 		$service->apply( self::result( array( 'necessary' ) ), 1, 0 );
-		$before                           = did_action( 'correct_cookie_consent_rules_changed' );
+		$before                           = did_action( 'crumbguard_rules_changed' );
 		$again                            = self::result( array( 'necessary' ) );
 		$again['upserts'][0]['last_seen'] = '2026-11-19 10:00:00';
 		$service->apply( $again, 1, 0 );
-		$this->assertSame( $before, did_action( 'correct_cookie_consent_rules_changed' ) );
+		$this->assertSame( $before, did_action( 'crumbguard_rules_changed' ) );
 	}
 
 	/**

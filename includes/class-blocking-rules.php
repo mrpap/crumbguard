@@ -2,10 +2,10 @@
 /**
  * Blocking rules.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 

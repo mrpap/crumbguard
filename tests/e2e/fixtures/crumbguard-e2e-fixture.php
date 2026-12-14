@@ -1,20 +1,20 @@
 <?php
 /**
- * Plugin Name: Correct Cookie Consent e2e fixture
+ * Plugin Name: Crumbguard e2e fixture
  * Description: Test-only third-party snippets for the end-to-end suite. Installed by tests/e2e/setup.sh and removed by teardown.sh.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Whether the current request shows the ccc-e2e post.
+ * Whether the current request shows the crumbguard-e2e post.
  *
  * @return bool
  */
-function correct_cookie_consent_e2e_is_fixture_post() {
-	return is_singular( 'post' ) && 'ccc-e2e' === get_post_field( 'post_name', get_queried_object_id() );
+function crumbguard_e2e_is_fixture_post() {
+	return is_singular( 'post' ) && 'crumbguard-e2e' === get_post_field( 'post_name', get_queried_object_id() );
 }
 
 /**
@@ -23,18 +23,18 @@ function correct_cookie_consent_e2e_is_fixture_post() {
  * @param string $locale Locale.
  * @return string
  */
-function correct_cookie_consent_e2e_locale( $locale ) {
-	if ( isset( $_COOKIE['ccc_e2e_locale'] ) && 'sv_SE' === $_COOKIE['ccc_e2e_locale'] ) {
+function crumbguard_e2e_locale( $locale ) {
+	if ( isset( $_COOKIE['crumbguard_e2e_locale'] ) && 'sv_SE' === $_COOKIE['crumbguard_e2e_locale'] ) {
 		return 'sv_SE';
 	}
 	return $locale;
 }
-add_filter( 'locale', 'correct_cookie_consent_e2e_locale' );
+add_filter( 'locale', 'crumbguard_e2e_locale' );
 
 add_action(
 	'wp_head',
 	static function () {
-		if ( ! correct_cookie_consent_e2e_is_fixture_post() ) {
+		if ( ! crumbguard_e2e_is_fixture_post() ) {
 			return;
 		}
 		// phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Fixture: the raw snippets site owners paste.
@@ -59,12 +59,12 @@ fbq('track', 'PageView');
 add_filter(
 	'the_content',
 	static function ( $content ) {
-		if ( ! correct_cookie_consent_e2e_is_fixture_post() ) {
+		if ( ! crumbguard_e2e_is_fixture_post() ) {
 			return $content;
 		}
 		return $content
-			. '<iframe id="ccc-e2e-youtube" width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>'
-			. '<iframe id="ccc-e2e-maps" width="600" height="450" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2035.0!2d18.07!3d59.33" title="Map" loading="lazy"></iframe>';
+			. '<iframe id="crumbguard-e2e-youtube" width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>'
+			. '<iframe id="crumbguard-e2e-maps" width="600" height="450" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2035.0!2d18.07!3d59.33" title="Map" loading="lazy"></iframe>';
 	},
 	20
 );

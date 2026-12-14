@@ -2,13 +2,13 @@
 /**
  * WP Consent API integration tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Banner;
-use CorrectCookieConsent\Plugin;
-use CorrectCookieConsent\Settings;
-use CorrectCookieConsent\Wp_Consent_Api;
+use Crumbguard\Banner;
+use Crumbguard\Plugin;
+use Crumbguard\Settings;
+use Crumbguard\Wp_Consent_Api;
 
 /**
  * Verifies registration with the WP Consent API plugin.
@@ -31,7 +31,7 @@ class TestWpConsentApi extends WP_UnitTestCase {
 	 * @return string
 	 */
 	private static function registered_hook() {
-		return 'wp_consent_api_registered_' . plugin_basename( CORRECT_COOKIE_CONSENT_FILE );
+		return 'wp_consent_api_registered_' . plugin_basename( CRUMBGUARD_FILE );
 	}
 
 	/**
@@ -101,9 +101,9 @@ class TestWpConsentApi extends WP_UnitTestCase {
 		$this->assertFalse( apply_filters( self::registered_hook(), false ), 'visitor request' );
 		$this->assertSame( '', apply_filters( 'wp_get_consent_type', '' ), 'visitor request' );
 
-		$_GET['ccc_scan'] = 'token';
+		$_GET['crumbguard_scan'] = 'token';
 		$this->assertTrue( apply_filters( self::registered_hook(), false ), 'scan request' );
 		$this->assertSame( 'optin', apply_filters( 'wp_get_consent_type', '' ), 'scan request' );
-		unset( $_GET['ccc_scan'] );
+		unset( $_GET['crumbguard_scan'] );
 	}
 }

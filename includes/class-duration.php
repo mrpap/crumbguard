@@ -2,10 +2,10 @@
 /**
  * Cookie lifetime helpers.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,32 +46,32 @@ class Duration {
 			return '';
 		}
 		if ( 'session' === $duration ) {
-			return __( 'Session', 'correct-cookie-consent' );
+			return __( 'Session', 'crumbguard' );
 		}
 		if ( 'persistent' === $duration ) {
-			return __( 'Persistent', 'correct-cookie-consent' );
+			return __( 'Persistent', 'crumbguard' );
 		}
 		$n = $duration['n'];
 		switch ( $duration['unit'] ) {
 			case 'minute':
 				/* translators: %d: number of minutes. */
-				$format = _n( '%d minute', '%d minutes', $n, 'correct-cookie-consent' );
+				$format = _n( '%d minute', '%d minutes', $n, 'crumbguard' );
 				break;
 			case 'hour':
 				/* translators: %d: number of hours. */
-				$format = _n( '%d hour', '%d hours', $n, 'correct-cookie-consent' );
+				$format = _n( '%d hour', '%d hours', $n, 'crumbguard' );
 				break;
 			case 'day':
 				/* translators: %d: number of days. */
-				$format = _n( '%d day', '%d days', $n, 'correct-cookie-consent' );
+				$format = _n( '%d day', '%d days', $n, 'crumbguard' );
 				break;
 			case 'month':
 				/* translators: %d: number of months. */
-				$format = _n( '%d month', '%d months', $n, 'correct-cookie-consent' );
+				$format = _n( '%d month', '%d months', $n, 'crumbguard' );
 				break;
 			default:
 				/* translators: %d: number of years. */
-				$format = _n( '%d year', '%d years', $n, 'correct-cookie-consent' );
+				$format = _n( '%d year', '%d years', $n, 'crumbguard' );
 		}
 		return sprintf( $format, $n );
 	}

@@ -2,10 +2,10 @@
 /**
  * Inline head script.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -13,6 +13,19 @@ defined( 'ABSPATH' ) || exit;
  * Prints the consent core, rules, consent version, scan mode (scan pages only), Consent Mode defaults and guard as one inline script.
  */
 class Head_Script {
+
+	/**
+	 * Script tag attributes: keep caching, deferring and minifying plugins (and the blocker) away from it.
+	 */
+	const ATTRIBUTES = array(
+		'id'                     => 'crumbguard-head-js',
+		'data-crumbguard-ignore' => true,
+		'data-cfasync'           => 'false',
+		'data-no-optimize'       => '1',
+		'data-no-defer'          => '1',
+		'data-no-minify'         => '1',
+		'nowprocket'             => true,
+	);
 
 	const CONSENT_DEFAULT = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
 		. "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});\n"
@@ -48,37 +61,46 @@ class Head_Script {
 		if ( ! Context::is_frontend_page() ) {
 			return;
 		}
-		echo $this->render(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Local JS files and JSON encoded with HEX flags.
+		wp_print_inline_script_tag( $this->script(), self::ATTRIBUTES );
 	}
 
 	/**
-	 * The script element. Same for every visitor; only scan-mode requests (never cached) differ.
+	 * The script element, as a string.
 	 *
 	 * @return string
 	 */
 	public function render(): string {
+		return wp_get_inline_script_tag( $this->script(), self::ATTRIBUTES );
+	}
+
+	/**
+	 * The script. Same for every visitor; only scan-mode requests (never cached) differ.
+	 *
+	 * @return string
+	 */
+	public function script(): string {
 		$rules = call_user_func( $this->rules_factory );
 		$js    = $rules instanceof Blocking_Rules ? $rules->for_js() : array();
-		$json  = wp_json_encode( $js, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		$json  = wp_json_encode( $js );
 
 		$parts = array();
 		$core  = self::asset( 'consent-core.js' );
 		if ( '' !== $core ) {
 			$parts[] = $core;
 		}
-		$parts[]   = 'window.CorrectCookieConsentRules = ' . ( is_string( $json ) ? $json : '[]' ) . ';';
-		$parts[]   = 'window.CorrectCookieConsentVersion = ' . (int) Settings::get( 'consent_version' ) . ';';
+		$parts[]   = 'window.CrumbguardRules = ' . ( is_string( $json ) ? $json : '[]' ) . ';';
+		$parts[]   = 'window.CrumbguardVersion = ' . (int) Settings::get( 'consent_version' ) . ';';
 		$scan_mode = Context::scan_mode();
 		if ( null !== $scan_mode ) {
 			// Scan pages are never cached, so this per-request line is safe.
-			$parts[] = "window.CorrectCookieConsentScanMode='" . ( 'accepted' === $scan_mode ? 'accepted' : 'none' ) . "';";
+			$parts[] = "window.CrumbguardScanMode='" . ( 'accepted' === $scan_mode ? 'accepted' : 'none' ) . "';";
 		}
 		$parts[] = self::CONSENT_DEFAULT;
 		$guard   = self::asset( 'guard.js' );
 		if ( '' !== $guard ) {
 			$parts[] = $guard;
 		}
-		return '<script ' . Banner::OPTIMIZER_OPT_OUTS . '>' . "\n" . implode( "\n", $parts ) . "\n</script>\n";
+		return implode( "\n", $parts );
 	}
 
 	/**
@@ -88,7 +110,7 @@ class Head_Script {
 	 * @return string
 	 */
 	private static function asset( string $file ): string {
-		$path = CORRECT_COOKIE_CONSENT_PATH . 'assets/js/' . $file;
+		$path = CRUMBGUARD_PATH . 'assets/js/' . $file;
 		if ( ! is_readable( $path ) ) {
 			return '';
 		}

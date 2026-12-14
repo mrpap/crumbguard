@@ -2,10 +2,10 @@
 /**
  * Texts tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Texts;
+use Crumbguard\Texts;
 
 /**
  * Verifies the central visitor copy.

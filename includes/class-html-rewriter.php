@@ -2,10 +2,10 @@
 /**
  * HTML rewriter.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -65,7 +65,7 @@ class Html_Rewriter {
 	 * @param \WP_HTML_Tag_Processor $p Processor at a SCRIPT.
 	 */
 	private function script( \WP_HTML_Tag_Processor $p ): void {
-		if ( null !== $p->get_attribute( 'data-ccc-ignore' ) ) {
+		if ( null !== $p->get_attribute( 'data-crumbguard-ignore' ) ) {
 			return;
 		}
 		$type = $p->get_attribute( 'type' );
@@ -79,7 +79,7 @@ class Html_Rewriter {
 
 		$developer = self::developer_category( $p );
 		if ( null !== $developer ) {
-			$label = $p->get_attribute( 'data-ccc-label' );
+			$label = $p->get_attribute( 'data-crumbguard-label' );
 			$this->block_script( $p, $type, $src, $developer, is_string( $label ) ? $label : '' );
 			return;
 		}
@@ -103,14 +103,14 @@ class Html_Rewriter {
 	private function block_script( \WP_HTML_Tag_Processor $p, string $type, ?string $src, string $category, string $label ): void {
 		$p->set_attribute( 'type', 'text/plain' );
 		if ( 'module' === $type ) {
-			$p->set_attribute( 'data-ccc-type', 'module' );
+			$p->set_attribute( 'data-crumbguard-type', 'module' );
 		}
 		if ( null !== $src ) {
 			$p->remove_attribute( 'src' );
-			$p->set_attribute( 'data-ccc-src', $src );
+			$p->set_attribute( 'data-crumbguard-src', $src );
 		}
-		$p->set_attribute( 'data-ccc-category', $category );
-		$p->set_attribute( 'data-ccc-label', $label );
+		$p->set_attribute( 'data-crumbguard-category', $category );
+		$p->set_attribute( 'data-crumbguard-label', $label );
 	}
 
 	/**
@@ -119,7 +119,7 @@ class Html_Rewriter {
 	 * @param \WP_HTML_Tag_Processor $p Processor at an IFRAME.
 	 */
 	private function iframe( \WP_HTML_Tag_Processor $p ): void {
-		if ( null !== $p->get_attribute( 'data-ccc-ignore' ) ) {
+		if ( null !== $p->get_attribute( 'data-crumbguard-ignore' ) ) {
 			return;
 		}
 		$src = $p->get_attribute( 'src' );
@@ -128,7 +128,7 @@ class Html_Rewriter {
 		}
 		$developer = self::developer_category( $p );
 		if ( null !== $developer ) {
-			$label = $p->get_attribute( 'data-ccc-label' );
+			$label = $p->get_attribute( 'data-crumbguard-label' );
 			$label = is_string( $label ) && '' !== trim( $label ) ? $label : self::host_label( $src );
 			$match = array(
 				'category' => $developer,
@@ -141,14 +141,14 @@ class Html_Rewriter {
 			return;
 		}
 		$p->remove_attribute( 'src' );
-		$p->set_attribute( 'data-ccc-src', $src );
-		$p->set_attribute( 'data-ccc-category', $match['category'] );
-		$p->set_attribute( 'data-ccc-label', $match['label'] );
-		$p->add_class( 'ccc-blocked-embed' );
+		$p->set_attribute( 'data-crumbguard-src', $src );
+		$p->set_attribute( 'data-crumbguard-category', $match['category'] );
+		$p->set_attribute( 'data-crumbguard-label', $match['label'] );
+		$p->add_class( 'crumbguard-blocked-embed' );
 	}
 
 	/**
-	 * Category a developer set with data-ccc-category, if it is one that waits for consent.
+	 * Category a developer set with data-crumbguard-category, if it is one that waits for consent.
 	 *
 	 * Matching is case-insensitive. Any other value (necessary, unclassified, unknown)
 	 * returns null so the tag goes through normal matching.
@@ -157,7 +157,7 @@ class Html_Rewriter {
 	 * @return string|null
 	 */
 	private static function developer_category( \WP_HTML_Tag_Processor $p ): ?string {
-		$value = $p->get_attribute( 'data-ccc-category' );
+		$value = $p->get_attribute( 'data-crumbguard-category' );
 		if ( ! is_string( $value ) ) {
 			return null;
 		}
@@ -198,9 +198,9 @@ class Html_Rewriter {
 		if ( ! isset( self::VIDEO_LABELS[ $type ] ) ) {
 			return;
 		}
-		$p->set_attribute( 'data-ccc-category', 'marketing' );
-		$p->set_attribute( 'data-ccc-label', self::VIDEO_LABELS[ $type ] );
-		$p->add_class( 'ccc-blocked-widget' );
+		$p->set_attribute( 'data-crumbguard-category', 'marketing' );
+		$p->set_attribute( 'data-crumbguard-label', self::VIDEO_LABELS[ $type ] );
+		$p->add_class( 'crumbguard-blocked-widget' );
 	}
 
 	/**

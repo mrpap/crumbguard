@@ -1,995 +1,976 @@
-# Copyright (C) 2026 Antonios Papadopoulos
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Correct Cookie Consent 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/correct-cookie-consent\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: Crumbguard 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/crumbguard\n"
+"POT-Creation-Date: 2026-12-03T12:19:30+00:00\n"
+"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"Last-Translator: Antonios Papadopoulos\n"
+"Language-Team: Antonios Papadopoulos\n"
+"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T13:00:00+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: correct-cookie-consent\n"
+"X-Domain: crumbguard\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: correct-cookie-consent.php
-msgid "Correct Cookie Consent"
-msgstr ""
+#: crumbguard.php
+msgid "Crumbguard"
+msgstr "Crumbguard"
 
 #. Description of the plugin
-#: correct-cookie-consent.php
+#: crumbguard.php
 msgid "Self-contained cookie consent for WordPress: local scan, real cookie declaration, configurable banner and real blocking of scripts and embeds until consent."
-msgstr ""
+msgstr "Fristående cookiesamtycke för WordPress: lokal skanning, riktig cookiedeklaration, anpassningsbar banner och riktig blockering av skript och inbäddningar tills samtycke ges."
 
 #. Author of the plugin
-#: correct-cookie-consent.php
+#: crumbguard.php
 msgid "Antonios Papadopoulos"
-msgstr ""
+msgstr "Antonios Papadopoulos"
 
 #. Author URI of the plugin
-#: correct-cookie-consent.php
+#: crumbguard.php
 msgid "https://github.com/mrpap"
-msgstr ""
+msgstr "https://github.com/mrpap"
 
 #: includes/admin/class-log-page.php:162
 #: includes/admin/class-overview-page.php:50
 msgid "Invalid request."
-msgstr ""
+msgstr "Ogiltig begäran."
 
-#: includes/admin/class-menu.php:86
-#: templates/admin/overview.php:33
+#: includes/admin/class-menu.php:86 templates/admin/overview.php:33
 msgid "Cookies"
-msgstr ""
+msgstr "Cookies"
 
 #: includes/admin/class-menu.php:90
 msgid "Overview"
-msgstr ""
+msgstr "Översikt"
 
-#: includes/admin/class-menu.php:91
-#: templates/admin/banner.php:20
+#: includes/admin/class-menu.php:91 templates/admin/banner.php:20
 msgid "Banner"
-msgstr ""
+msgstr "Banner"
 
-#: includes/admin/class-menu.php:92
-#: templates/admin/company.php:18
+#: includes/admin/class-menu.php:92 templates/admin/company.php:18
 msgid "Company details"
-msgstr ""
+msgstr "Företagsuppgifter"
 
-#: includes/admin/class-menu.php:93
-#: templates/admin/log.php:18
+#: includes/admin/class-menu.php:93 templates/admin/log.php:18
 msgid "Consent log"
-msgstr ""
+msgstr "Samtyckeslogg"
 
 #: includes/admin/class-menu.php:174
 msgid "You are not allowed to do this."
-msgstr ""
+msgstr "Du har inte behörighet att göra detta."
 
 #: includes/admin/class-overview-page.php:211
 msgid "the site"
-msgstr ""
+msgstr "webbplatsen"
 
 #. translators: 1: page paths, 2: number of further pages.
 #: includes/admin/class-overview-page.php:216
 #, php-format
 msgid "%1$s and %2$d more page"
 msgid_plural "%1$s and %2$d more pages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s och %2$d sida till"
+msgstr[1] "%1$s och %2$d sidor till"
 
 #. translators: 1: host name, 2: page paths.
 #: includes/admin/class-overview-page.php:230
 #, php-format
 msgid "We do not recognise %1$s. It is loaded on %2$s. If it is part of how the site works (a form, a map, a booking or a payment), choose Necessary. If it measures visits, choose Statistics. If it shows ads or tracks visitors for marketing, choose Marketing. Any choice other than Necessary keeps it blocked until the visitor accepts that category. Not sure? Ask whoever added it to the site."
-msgstr ""
+msgstr "Vi känner inte igen %1$s. Den laddas på %2$s. Om den är en del av hur webbplatsen fungerar (ett formulär, en karta, en bokning eller en betalning), välj Nödvändiga. Om den mäter besök, välj Statistik. Om den visar annonser eller spårar besökare för marknadsföring, välj Marknadsföring. Alla val utom Nödvändiga gör att den blockeras tills besökaren godkänner den kategorin. Osäker? Fråga den som lade till den på webbplatsen."
 
 #. translators: %s: page paths.
 #: includes/admin/class-overview-page.php:234
 #, php-format
 msgid "Set by an outside service on %s"
-msgstr ""
+msgstr "Sätts av en extern tjänst på %s"
 
 #. translators: %s: page paths.
 #: includes/admin/class-overview-page.php:236
 #, php-format
 msgid "Set by the site itself on %s"
-msgstr ""
+msgstr "Sätts av webbplatsen själv på %s"
 
 #: includes/admin/class-overview-page.php:237
 msgid "before the visitor has made a choice"
-msgstr ""
+msgstr "innan besökaren har gjort ett val"
 
 #: includes/admin/class-overview-page.php:237
 msgid "after the visitor has made a choice"
-msgstr ""
+msgstr "efter att besökaren har gjort ett val"
 
 #. translators: 1: who sets it and where, 2: when it is set.
 #: includes/admin/class-overview-page.php:239
 #, php-format
 msgid "%1$s, %2$s. If the site needs it to work (logging in, a shopping cart, a form), choose Necessary. If it remembers the visitor's choices, choose Preferences. If it measures visits, choose Statistics. If it is used for ads, choose Marketing. The plugin does not block it: the category only decides where it is listed on the cookie page. Not sure? Ask whoever built the feature on that page."
-msgstr ""
+msgstr "%1$s, %2$s. Om webbplatsen behöver den för att fungera (inloggning, varukorg, ett formulär), välj Nödvändiga. Om den kommer ihåg besökarens val, välj Inställningar. Om den mäter besök, välj Statistik. Om den används för annonser, välj Marknadsföring. Tillägget blockerar den inte: kategorin avgör bara var den listas på cookiesidan. Osäker? Fråga den som byggde funktionen på den sidan."
 
 #. translators: 1: cookie name, 2: page path, 3: category name, 4: category key.
 #: includes/admin/class-overview-page.php:252
 #, php-format
-msgid "%1$s is set before the visitor has made a choice, on %2$s. It belongs to %3$s, so it must wait for consent. The script that sets it is usually added outside the plugin's reach: hard-coded in the theme, in a page builder's custom code or in Google Tag Manager. Add data-ccc-category=\"%4$s\" to that script tag, or move it where the plugin can block it, then scan again."
-msgstr ""
+msgid "%1$s is set before the visitor has made a choice, on %2$s. It belongs to %3$s, so it must wait for consent. The script that sets it is usually added outside the plugin's reach: hard-coded in the theme, in a page builder's custom code or in Google Tag Manager. Add data-crumbguard-category=\"%4$s\" to that script tag, or move it where the plugin can block it, then scan again."
+msgstr "%1$s sätts innan besökaren har gjort ett val, på %2$s. Den hör till %3$s och måste därför vänta på samtycke. Skriptet som sätter den ligger oftast utanför tilläggets räckvidd: hårdkodat i temat, i sidbyggarens egen kod eller i Google Tag Manager. Lägg till data-crumbguard-category=\"%4$s\" på skripttaggen, eller flytta skriptet dit tillägget kan blockera det, och skanna sedan igen."
 
 #. translators: %s: consent tool name, for example Cookiebot.
 #. translators: %s: list of plugin names.
-#: includes/class-conflicts.php:152
-#: includes/class-conflicts.php:181
+#: includes/class-conflicts.php:152 includes/class-conflicts.php:181
 #, php-format
-msgid "Correct Cookie Consent conflicts with %s."
-msgstr ""
+msgid "Crumbguard conflicts with %s."
+msgstr "Crumbguard krockar med %s."
 
 #. translators: 1: consent tool name, 2: list of page paths.
 #: includes/class-conflicts.php:159
 #, php-format
 msgid "%1$s's script was found during the scan on: %2$s. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again."
-msgstr ""
+msgstr "Skript från %1$s hittades vid skanningen på: %2$s. Ta bort det (till exempel en HTML-widget, temat eller Google Tag Manager) och skanna igen."
 
 #. translators: %s: consent tool name.
 #: includes/class-conflicts.php:165
 #, php-format
 msgid "%s's script was found during the scan. Remove it (for example an HTML widget, the theme or Google Tag Manager) and scan again."
-msgstr ""
+msgstr "Skript från %s hittades vid skanningen. Ta bort det (till exempel en HTML-widget, temat eller Google Tag Manager) och skanna igen."
 
 #. translators: %s: list of plugin names.
 #: includes/class-conflicts.php:186
 #, php-format
 msgid "Two cookie plugins will show two banners and block scripts unpredictably. Deactivate and delete %s, then run a new scan."
-msgstr ""
+msgstr "Två cookietillägg visar två banners och blockerar skript på ett oförutsägbart sätt. Inaktivera och ta bort %s och kör sedan en ny skanning."
 
 #: includes/class-duration.php:49
 msgid "Session"
-msgstr ""
+msgstr "Session"
 
 #: includes/class-duration.php:52
 msgid "Persistent"
-msgstr ""
+msgstr "Beständig"
 
 #. translators: %d: number of minutes.
 #: includes/class-duration.php:58
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d minut"
+msgstr[1] "%d minuter"
 
 #. translators: %d: number of hours.
 #: includes/class-duration.php:62
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d timme"
+msgstr[1] "%d timmar"
 
 #. translators: %d: number of days.
 #: includes/class-duration.php:66
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d dag"
+msgstr[1] "%d dagar"
 
 #. translators: %d: number of months.
 #: includes/class-duration.php:70
 #, php-format
 msgid "%d month"
 msgid_plural "%d months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d månad"
+msgstr[1] "%d månader"
 
 #. translators: %d: number of years.
 #: includes/class-duration.php:74
 #, php-format
 msgid "%d year"
 msgid_plural "%d years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d år"
+msgstr[1] "%d år"
 
 #. translators: 1: page number, 2: number of pages, 3: phase, e.g. "checking without consent".
 #: includes/class-scanner.php:70
 #, php-format
 msgid "Scanning page %1$d of %2$d (%3$s)"
-msgstr ""
+msgstr "Skannar sida %1$d av %2$d (%3$s)"
 
 #: includes/class-scanner.php:71
 msgid "checking without consent"
-msgstr ""
+msgstr "kontrollerar utan samtycke"
 
 #: includes/class-scanner.php:72
 msgid "checking with consent"
-msgstr ""
+msgstr "kontrollerar med samtycke"
 
 #: includes/class-scanner.php:73
 msgid "checking cookies set by the server"
-msgstr ""
+msgstr "kontrollerar cookies som sätts av servern"
 
 #: includes/class-scanner.php:74
 msgid "Saving the results…"
-msgstr ""
+msgstr "Sparar resultaten…"
 
 #: includes/class-scanner.php:75
 msgid "Keep this page open while the scan runs. If you leave, the scan pauses; start it again within 30 minutes and it continues where it stopped."
-msgstr ""
+msgstr "Låt sidan vara öppen medan skanningen pågår. Om du lämnar sidan pausas skanningen; starta den igen inom 30 minuter så fortsätter den där den slutade."
 
 #. translators: %s: page URL.
 #: includes/class-scanner.php:77
 #, php-format
 msgid "Could not load %s. It is recorded as failed."
-msgstr ""
+msgstr "Kunde inte läsa in %s. Sidan registreras som misslyckad."
 
 #. translators: %s: page URL.
 #: includes/class-scanner.php:79
 #, php-format
 msgid "Could not save the result for %s."
-msgstr ""
+msgstr "Kunde inte spara resultatet för %s."
 
 #: includes/class-scanner.php:80
 msgid "The scan could not be started."
-msgstr ""
+msgstr "Skanningen kunde inte startas."
 
 #: includes/class-scanner.php:81
 msgid "The scan could not be finished."
-msgstr ""
+msgstr "Skanningen kunde inte slutföras."
 
 #. translators: 1: pages scanned, 2: pages that failed, 3: cookies declared, 4: cookies that need review.
 #: includes/class-scanner.php:83
 #, php-format
 msgid "Scan complete. Pages scanned: %1$d (failed: %2$d). Cookies declared: %3$d. Needs review: %4$d."
-msgstr ""
+msgstr "Skanningen är klar. Skannade sidor: %1$d (misslyckade: %2$d). Deklarerade cookies: %3$d. Behöver granskas: %4$d."
 
 #: includes/class-scanner.php:84
 msgid "No page could be scanned, so the cookie list was not changed. Check that the site loads for logged-in administrators and try again."
-msgstr ""
+msgstr "Ingen sida kunde skannas, så cookielistan har inte ändrats. Kontrollera att webbplatsen laddas för inloggade administratörer och försök igen."
 
 #: includes/class-texts.php:24
 msgid "We use cookies"
-msgstr ""
+msgstr "Vi använder cookies"
 
 #: includes/class-texts.php:25
 msgid "Read our cookie policy"
-msgstr ""
+msgstr "Läs vår cookiepolicy"
 
 #: includes/class-texts.php:26
 msgid "Accept all"
-msgstr ""
+msgstr "Godkänn alla"
 
 #: includes/class-texts.php:27
 msgid "Reject all"
-msgstr ""
+msgstr "Neka alla"
 
 #: includes/class-texts.php:28
 msgid "Customise"
-msgstr ""
+msgstr "Anpassa"
 
 #: includes/class-texts.php:29
 msgid "Accept selected"
-msgstr ""
+msgstr "Godkänn valda"
 
 #: includes/class-texts.php:30
 msgid "OK"
-msgstr ""
+msgstr "Okej"
 
 #: includes/class-texts.php:31
 msgid "Show details"
-msgstr ""
+msgstr "Visa detaljer"
 
 #: includes/class-texts.php:32
 msgid "Not used"
-msgstr ""
+msgstr "Används inte"
 
 #: includes/class-texts.php:33
 msgid "This website does not use these cookies right now. If that changes, we will ask you again."
-msgstr ""
+msgstr "Webbplatsen använder inga sådana cookies just nu. Om det ändras frågar vi dig igen."
 
 #: includes/class-texts.php:34
 msgid "Close"
-msgstr ""
+msgstr "Stäng"
 
-#: includes/class-texts.php:35
-#: includes/class-texts.php:37
+#: includes/class-texts.php:35 includes/class-texts.php:37
 #: templates/admin/banner.php:57
 msgid "Cookie settings"
-msgstr ""
+msgstr "Cookieinställningar"
 
 #: includes/class-texts.php:36
 msgid "Always on"
-msgstr ""
+msgstr "Alltid på"
 
 #: includes/class-texts.php:38
 msgid "Choose which types of cookies you accept. Necessary cookies cannot be switched off because the website does not work without them."
-msgstr ""
+msgstr "Välj vilka typer av cookies du godkänner. Nödvändiga cookies kan inte stängas av eftersom webbplatsen inte fungerar utan dem."
 
 #: includes/class-texts.php:56
 msgid "We only use necessary cookies, which the website needs to work. They do not need your consent, but you can see which they are."
-msgstr ""
+msgstr "Vi använder bara nödvändiga cookies, som krävs för att webbplatsen ska fungera. De behöver inget samtycke, men du kan se vilka de är."
 
 #. translators: 1: comma-separated cookie types, 2: the last type.
 #: includes/class-texts.php:60
 #, php-format
 msgid "%1$s and %2$s"
-msgstr ""
+msgstr "%1$s och %2$s"
 
 #. translators: %s: cookie types in use, e.g. "statistics and marketing".
 #: includes/class-texts.php:62
 #, php-format
 msgid "We use necessary cookies to make this website work. With your consent, we also use cookies for %s. You can change or withdraw your consent at any time."
-msgstr ""
+msgstr "Vi använder nödvändiga cookies för att webbplatsen ska fungera. Med ditt samtycke använder vi även cookies för %s. Du kan när som helst ändra eller återkalla ditt samtycke."
 
 #: includes/class-texts.php:75
 msgid "This website only uses necessary cookies right now. The other types are listed so you can see what is not used."
-msgstr ""
+msgstr "Den här webbplatsen använder bara nödvändiga cookies just nu. Övriga typer visas så att du ser vad som inte används."
 
 #. translators: %d: number of cookies, storage items and external services in a category.
 #: includes/class-texts.php:86
 #, php-format
 msgid "Show which (%d)"
-msgstr ""
+msgstr "Visa vilka (%d)"
 
 #: includes/class-texts.php:98
 msgid "Necessary"
-msgstr ""
+msgstr "Nödvändiga"
 
 #: includes/class-texts.php:100
 msgid "Preferences"
-msgstr ""
+msgstr "Inställningar"
 
 #: includes/class-texts.php:102
 msgid "Statistics"
-msgstr ""
+msgstr "Statistik"
 
 #: includes/class-texts.php:104
 msgid "Marketing"
-msgstr ""
+msgstr "Marknadsföring"
 
 #: includes/class-texts.php:106
 msgid "Unclassified"
-msgstr ""
+msgstr "Oklassificerade"
 
 #: includes/class-texts.php:119
 msgid "Required for basic functions such as security and remembering your cookie choice."
-msgstr ""
+msgstr "Krävs för grundläggande funktioner som säkerhet och att spara ditt cookieval."
 
 #: includes/class-texts.php:121
 msgid "Remember your choices, such as language."
-msgstr ""
+msgstr "Kommer ihåg dina val, till exempel språk."
 
 #: includes/class-texts.php:123
 msgid "Help us understand how the website is used, through anonymised statistics."
-msgstr ""
+msgstr "Hjälper oss förstå hur webbplatsen används, via anonymiserad statistik."
 
 #: includes/class-texts.php:125
 msgid "Used to show relevant ads and embedded content such as YouTube."
-msgstr ""
+msgstr "Används för att visa relevanta annonser och inbäddat innehåll som YouTube."
 
 #: includes/class-texts.php:127
 msgid "Cookies that have not yet been classified."
-msgstr ""
+msgstr "Cookies som ännu inte har klassificerats."
 
 #. translators: %d: number of cookies, storage items and external services in a category.
 #: includes/class-texts.php:139
 #, php-format
 msgid "%d item"
 msgid_plural "%d items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d st"
+msgstr[1] "%d st"
 
-#: includes/class-texts.php:150
-#: templates/admin/overview.php:111
+#: includes/class-texts.php:150 templates/admin/overview.php:111
 msgid "Storage"
-msgstr ""
+msgstr "Lagring"
 
-#: includes/class-texts.php:153
-#: templates/admin/overview.php:111
+#: includes/class-texts.php:153 templates/admin/overview.php:111
 msgid "External service"
-msgstr ""
+msgstr "Extern tjänst"
 
 #: includes/class-texts.php:167
 msgctxt "category in a sentence"
 msgid "preferences"
-msgstr ""
+msgstr "inställningar"
 
 #: includes/class-texts.php:169
 msgctxt "category in a sentence"
 msgid "statistics"
-msgstr ""
+msgstr "statistik"
 
 #: includes/class-texts.php:172
 msgctxt "category in a sentence"
 msgid "marketing"
-msgstr ""
+msgstr "marknadsföring"
 
 #. translators: 1: service name, 2: category in a sentence, e.g. marketing.
 #: includes/class-texts.php:187
 #, php-format
 msgid "This content comes from %1$s, which uses cookies for %2$s. Accept %2$s cookies to show it."
-msgstr ""
+msgstr "Det här innehållet kommer från %1$s, som använder cookies för %2$s. Godkänn cookies för %2$s för att visa det."
 
 #: includes/class-texts.php:188
 msgid "Accept and show"
-msgstr ""
+msgstr "Godkänn och visa"
 
 #. translators: %s: service name.
 #: includes/class-texts.php:190
 #, php-format
 msgid "Open on %s"
-msgstr ""
+msgstr "Öppna på %s"
 
 #: includes/class-texts.php:203
 msgid "Used by the website to provide basic functionality."
-msgstr ""
+msgstr "Används av webbplatsen för grundläggande funktioner."
 
 #: includes/class-texts.php:205
 msgid "Used by the website to remember your choices."
-msgstr ""
+msgstr "Används av webbplatsen för att komma ihåg dina val."
 
 #: includes/class-texts.php:207
 msgid "Used by the website for statistics."
-msgstr ""
+msgstr "Används av webbplatsen för statistik."
 
 #: includes/class-texts.php:209
 msgid "Used by the website for marketing."
-msgstr ""
+msgstr "Används av webbplatsen för marknadsföring."
 
 #: includes/class-texts.php:211
 msgid "Not yet classified."
-msgstr ""
+msgstr "Ännu inte klassificerad."
 
 #. translators: 1: company name, 2: organisation number.
 #: includes/class-texts.php:230
 #, php-format
 msgid "%1$s (org. no. %2$s)"
-msgstr ""
+msgstr "%1$s (org.nr %2$s)"
 
 #: includes/class-texts.php:235
 msgid "What are cookies?"
-msgstr ""
+msgstr "Vad är cookies?"
 
 #: includes/class-texts.php:236
 msgid "Cookies are small text files that are stored on your device when you visit a website. Some are necessary for the website to work; others are used for statistics or marketing and are only set if you accept them."
-msgstr ""
+msgstr "Cookies är små textfiler som lagras på din enhet när du besöker en webbplats. Vissa är nödvändiga för att webbplatsen ska fungera, andra används för statistik eller marknadsföring och sätts bara om du godkänner det."
 
 #. translators: %1$s: company name.
 #: includes/class-texts.php:240
 #, php-format
 msgid "How %1$s uses cookies"
-msgstr ""
+msgstr "Hur %1$s använder cookies"
 
 #. translators: %d: number of cookies.
 #: includes/class-texts.php:242
 #, php-format
 msgid "This website uses %d cookie, divided into the categories below. The list is updated automatically when the website is scanned."
 msgid_plural "This website uses %d cookies, divided into the categories below. The list is updated automatically when the website is scanned."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Den här webbplatsen använder %d cookie, fördelad på kategorierna nedan. Listan uppdateras automatiskt när webbplatsen skannas."
+msgstr[1] "Den här webbplatsen använder %d cookies, fördelade på kategorierna nedan. Listan uppdateras automatiskt när webbplatsen skannas."
 
 #: includes/class-texts.php:245
 msgid "How to manage cookies"
-msgstr ""
+msgstr "Hur du hanterar cookies"
 
 #: includes/class-texts.php:246
 msgid "You can change your choice at any time using the button below or the cookie settings icon on the website. You can also set your browser to block or delete cookies. Note that some parts of the website may not work correctly if you block necessary cookies."
-msgstr ""
+msgstr "Du kan när som helst ändra ditt val med knappen nedan eller via ikonen för cookieinställningar på webbplatsen. Du kan också ställa in din webbläsare så att den blockerar eller raderar cookies. Observera att vissa delar av webbplatsen kanske inte fungerar korrekt om du blockerar nödvändiga cookies."
 
 #: includes/class-texts.php:249
-#: includes/elementor/class-full-page-widget.php:81
-#: blocks/editor.js:41
+#: includes/elementor/class-full-page-widget.php:81 blocks/editor.js:41
 msgid "Legal basis"
-msgstr ""
+msgstr "Rättslig grund"
 
 #: includes/class-texts.php:250
 msgid "Necessary cookies are used under the Swedish Electronic Communications Act (2022:482), chapter 9, section 28, and do not require consent. All other cookies are only used with your consent under Article 6(1)(a) of the GDPR."
-msgstr ""
+msgstr "Nödvändiga cookies används med stöd av lagen (2022:482) om elektronisk kommunikation, 9 kap. 28 §, och kräver inget samtycke. Övriga cookies används endast med ditt samtycke enligt artikel 6.1 a i dataskyddsförordningen (GDPR)."
 
 #: includes/class-texts.php:253
-#: includes/elementor/class-full-page-widget.php:82
-#: blocks/editor.js:42
+#: includes/elementor/class-full-page-widget.php:82 blocks/editor.js:42
 msgid "Your rights"
-msgstr ""
+msgstr "Dina rättigheter"
 
 #. translators: 1: company name, 2: contact email.
 #: includes/class-texts.php:255
 #, php-format
 msgid "You can change or withdraw your consent at any time. If you have questions about how we use cookies, contact %1$s at %2$s. You also have the right to lodge a complaint with the Swedish Authority for Privacy Protection (IMY)."
-msgstr ""
+msgstr "Du kan när som helst ändra eller återkalla ditt samtycke. Har du frågor om hur vi använder cookies kan du kontakta %1$s på %2$s. Du har också rätt att lämna klagomål till Integritetsskyddsmyndigheten (IMY)."
 
 #: includes/class-texts.php:267
 msgid "Cookie declaration"
-msgstr ""
+msgstr "Cookiedeklaration"
 
 #. translators: %s: date.
 #: includes/class-texts.php:269
 #, php-format
 msgid "Last updated %s"
-msgstr ""
+msgstr "Senast uppdaterad %s"
 
-#: includes/class-texts.php:270
-#: templates/admin/overview.php:140
+#: includes/class-texts.php:270 templates/admin/overview.php:140
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
-#: includes/class-texts.php:271
-#: templates/admin/overview.php:141
+#: includes/class-texts.php:271 templates/admin/overview.php:141
 msgid "Provider"
-msgstr ""
+msgstr "Leverantör"
 
 #: includes/class-texts.php:272
 msgid "Purpose"
-msgstr ""
+msgstr "Syfte"
 
-#: includes/class-texts.php:273
-#: templates/admin/overview.php:142
+#: includes/class-texts.php:273 templates/admin/overview.php:142
 msgid "Duration"
-msgstr ""
+msgstr "Varaktighet"
 
 #: includes/class-texts.php:284
-#: includes/elementor/class-full-page-widget.php:83
-#: blocks/editor.js:43
+#: includes/elementor/class-full-page-widget.php:83 blocks/editor.js:43
 msgid "Your consent"
-msgstr ""
+msgstr "Ditt samtycke"
 
 #. translators: 1: accepted categories, 2: date given, 3: consent ID.
 #: includes/class-texts.php:286
 #, php-format
 msgid "You have accepted: %1$s. Given %2$s · ID %3$s"
-msgstr ""
+msgstr "Du har godkänt: %1$s. Givet %2$s · ID %3$s"
 
 #: includes/class-texts.php:287
 msgid "You have not made a choice yet."
-msgstr ""
+msgstr "Du har inte gjort något val än."
 
 #. translators: %s: cookie types in use that the visitor did not accept.
 #: includes/class-texts.php:289
 #, php-format
 msgid "Declined: %s."
-msgstr ""
+msgstr "Nekat: %s."
 
 #: includes/class-texts.php:290
 msgid "Withdraw"
-msgstr ""
+msgstr "Återkalla"
 
 #: includes/class-texts.php:291
 msgid "Change settings"
-msgstr ""
+msgstr "Ändra inställningar"
 
 #: includes/class-texts.php:292
 msgid "Change cookie settings"
-msgstr ""
+msgstr "Ändra cookieinställningar"
 
 #: includes/elementor/class-cookies-table-widget.php:30
 msgid "Cookie table"
-msgstr ""
+msgstr "Cookietabell"
 
 #: includes/elementor/class-cookies-table-widget.php:61
 msgid "Table"
-msgstr ""
+msgstr "Tabell"
 
 #: includes/elementor/class-cookies-table-widget.php:68
 msgid "Show settings link"
-msgstr ""
+msgstr "Visa länk till inställningar"
 
 #: includes/elementor/class-cookies-table-widget.php:70
 #: includes/elementor/class-full-page-widget.php:91
 msgid "Show"
-msgstr ""
+msgstr "Visa"
 
 #: includes/elementor/class-cookies-table-widget.php:71
 #: includes/elementor/class-full-page-widget.php:92
 msgid "Hide"
-msgstr ""
+msgstr "Dölj"
 
 #: includes/elementor/class-cookies-table-widget.php:81
 #: includes/elementor/class-full-page-widget.php:103
 msgid "Style"
-msgstr ""
+msgstr "Stil"
 
 #: includes/elementor/class-cookies-table-widget.php:89
 #: includes/elementor/class-full-page-widget.php:114
 msgid "Heading typography"
-msgstr ""
+msgstr "Typografi för rubriker"
 
 #: includes/elementor/class-cookies-table-widget.php:97
 #: includes/elementor/class-full-page-widget.php:130
 msgid "Body typography"
-msgstr ""
+msgstr "Typografi för brödtext"
 
 #: includes/elementor/class-cookies-table-widget.php:104
 #: includes/elementor/class-full-page-widget.php:137
 msgid "Text colour"
-msgstr ""
+msgstr "Textfärg"
 
 #: includes/elementor/class-full-page-widget.php:42
 msgid "Cookie policy (full page)"
-msgstr ""
+msgstr "Cookiepolicy (hel sida)"
 
-#: includes/elementor/class-full-page-widget.php:73
-#: blocks/editor.js:37
+#: includes/elementor/class-full-page-widget.php:73 blocks/editor.js:37
 msgid "Sections"
-msgstr ""
+msgstr "Avsnitt"
 
-#: includes/elementor/class-full-page-widget.php:78
-#: blocks/editor.js:38
+#: includes/elementor/class-full-page-widget.php:78 blocks/editor.js:38
 msgid "What are cookies"
-msgstr ""
+msgstr "Vad är cookies"
 
-#: includes/elementor/class-full-page-widget.php:79
-#: blocks/editor.js:39
+#: includes/elementor/class-full-page-widget.php:79 blocks/editor.js:39
 msgid "How we use cookies"
-msgstr ""
+msgstr "Hur vi använder cookies"
 
-#: includes/elementor/class-full-page-widget.php:80
-#: blocks/editor.js:40
+#: includes/elementor/class-full-page-widget.php:80 blocks/editor.js:40
 msgid "Managing cookies"
-msgstr ""
+msgstr "Hantera cookies"
 
 #: includes/elementor/class-full-page-widget.php:121
 msgid "Heading colour"
-msgstr ""
+msgstr "Rubrikfärg"
 
 #: includes/elementor/class-full-page-widget.php:146
 msgid "Section gap"
-msgstr ""
+msgstr "Avstånd mellan avsnitt"
 
 #: includes/elementor/class-integration.php:77
 msgid "Table header background"
-msgstr ""
+msgstr "Bakgrund för tabellhuvud"
 
 #: includes/elementor/class-integration.php:85
 msgid "Border colour"
-msgstr ""
+msgstr "Kantfärg"
 
 #: includes/elementor/class-integration.php:95
 msgid "Cell padding"
-msgstr ""
+msgstr "Cellutfyllnad"
 
-#: templates/admin/banner.php:22
-#: templates/admin/company.php:20
+#: templates/admin/banner.php:22 templates/admin/company.php:20
 #: templates/admin/overview.php:39
 msgid "Saved."
-msgstr ""
+msgstr "Sparat."
 
 #: templates/admin/banner.php:28
 msgid "Accent colour"
-msgstr ""
+msgstr "Accentfärg"
 
 #: templates/admin/banner.php:32
 msgid "Banner layout"
-msgstr ""
+msgstr "Bannerns layout"
 
 #: templates/admin/banner.php:37
 msgid "Card at the top"
-msgstr ""
+msgstr "Kort upptill"
 
 #: templates/admin/banner.php:38
 msgid "Card in the middle"
-msgstr ""
+msgstr "Kort i mitten"
 
 #: templates/admin/banner.php:39
 msgid "Card at the bottom"
-msgstr ""
+msgstr "Kort nertill"
 
 #: templates/admin/banner.php:40
 msgid "Bar along the top"
-msgstr ""
+msgstr "List längs överkanten"
 
 #: templates/admin/banner.php:41
 msgid "Bar along the bottom"
-msgstr ""
+msgstr "List längs nederkanten"
 
 #: templates/admin/banner.php:48
 msgid "Every layout dims the page behind it. On phones the banner always spans the full width."
-msgstr ""
+msgstr "Alla layouter tonar ner sidan bakom. På mobilen täcker bannern alltid hela bredden."
 
 #: templates/admin/banner.php:52
 msgid "Settings button"
-msgstr ""
+msgstr "Inställningsknapp"
 
 #: templates/admin/banner.php:54
 msgid "Show the floating cookie button after a visitor has chosen"
-msgstr ""
+msgstr "Visa den flytande cookieknappen efter att besökaren har valt"
 
 #: templates/admin/banner.php:56
 msgid "Visitors must always be able to change their choice. If you turn the button off, add a link to the footer that points to #cookie-settings, for example:"
-msgstr ""
+msgstr "Besökare måste alltid kunna ändra sitt val. Stänger du av knappen, lägg till en länk i sidfoten som pekar på #cookie-settings, till exempel:"
 
 #: templates/admin/banner.php:60
 msgid "Position"
-msgstr ""
+msgstr "Placering"
 
 #: templates/admin/banner.php:64
 msgid "Bottom left"
-msgstr ""
+msgstr "Nere till vänster"
 
 #: templates/admin/banner.php:65
 msgid "Bottom right"
-msgstr ""
+msgstr "Nere till höger"
 
 #: templates/admin/banner.php:66
 msgid "Top left"
-msgstr ""
+msgstr "Uppe till vänster"
 
 #: templates/admin/banner.php:67
 msgid "Top right"
-msgstr ""
+msgstr "Uppe till höger"
 
 #: templates/admin/banner.php:78
 msgid "Cookie policy page"
-msgstr ""
+msgstr "Sida för cookiepolicy"
 
 #: templates/admin/banner.php:86
 msgid "Detect automatically"
-msgstr ""
+msgstr "Identifiera automatiskt"
 
 #. translators: %s: page title.
 #: templates/admin/banner.php:95
 #, php-format
 msgid "Auto-detected: %s"
-msgstr ""
+msgstr "Identifierad automatiskt: %s"
 
 #: templates/admin/banner.php:103
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 #: templates/admin/banner.php:106
 msgid "Google Tag Manager category"
-msgstr ""
+msgstr "Kategori för Google Tag Manager"
 
 #: templates/admin/banner.php:116
 msgid "Manual blocking rules"
-msgstr ""
+msgstr "Manuella blockeringsregler"
 
 #: templates/admin/banner.php:119
 msgid "One rule per line: pattern | category. Example: hotjar.com | statistics"
-msgstr ""
+msgstr "En regel per rad: mönster | kategori. Exempel: hotjar.com | statistics"
 
 #: templates/admin/company.php:22
 msgid "These details appear in your cookie declaration."
-msgstr ""
+msgstr "Uppgifterna visas i din cookiedeklaration."
 
 #: templates/admin/company.php:27
 msgid "Company name"
-msgstr ""
+msgstr "Företagsnamn"
 
 #: templates/admin/company.php:31
 msgid "Organisation number"
-msgstr ""
+msgstr "Organisationsnummer"
 
 #: templates/admin/company.php:35
 msgid "Contact email"
-msgstr ""
+msgstr "E-postadress för kontakt"
 
-#: templates/admin/log.php:22
-#: templates/admin/log.php:30
+#: templates/admin/log.php:22 templates/admin/log.php:30
 msgid "Consent ID"
-msgstr ""
+msgstr "Samtyckes-ID"
 
 #: templates/admin/log.php:23
 msgid "Start of the consent ID"
-msgstr ""
+msgstr "Början av samtyckes-ID:t"
 
 #: templates/admin/log.php:24
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: templates/admin/log.php:31
 msgid "Date (UTC)"
-msgstr ""
+msgstr "Datum (UTC)"
 
 #: templates/admin/log.php:32
 msgid "Categories"
-msgstr ""
+msgstr "Kategorier"
 
 #: templates/admin/log.php:33
 msgid "Policy version"
-msgstr ""
+msgstr "Policyversion"
 
 #: templates/admin/log.php:34
 msgid "Action"
-msgstr ""
+msgstr "Åtgärd"
 
 #: templates/admin/log.php:35
 msgid "Language"
-msgstr ""
+msgstr "Språk"
 
 #: templates/admin/log.php:36
 msgid "Export"
-msgstr ""
+msgstr "Exportera"
 
 #: templates/admin/log.php:41
 msgid "No entries."
-msgstr ""
+msgstr "Inga poster."
 
 #: templates/admin/log.php:51
 msgid "Export this entry as CSV"
-msgstr ""
+msgstr "Exportera den här posten som CSV"
 
 #: templates/admin/log.php:51
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #: templates/admin/log.php:58
 msgid "Export as CSV"
-msgstr ""
+msgstr "Exportera som CSV"
 
 #. translators: %1$s: maximum number of rows in one export.
 #: templates/admin/log.php:66
 #, php-format
 msgid "This range has more than %1$s entries. Choose a shorter range, or download the first %1$s."
-msgstr ""
+msgstr "Perioden har fler än %1$s poster. Välj en kortare period eller ladda ner de första %1$s."
 
 #. translators: %s: maximum number of rows in one export.
 #: templates/admin/log.php:81
 #, php-format
 msgid "Download the first %s"
-msgstr ""
+msgstr "Ladda ner de första %s"
 
 #: templates/admin/log.php:90
 msgid "From"
-msgstr ""
+msgstr "Från"
 
 #: templates/admin/log.php:92
 msgid "To"
-msgstr ""
+msgstr "Till"
 
 #: templates/admin/log.php:94
 msgid "Download CSV"
-msgstr ""
+msgstr "Ladda ner CSV"
 
 #: templates/admin/overview.php:36
 msgid "Cookie library could not be loaded; blocking of known services is disabled."
-msgstr ""
+msgstr "Cookiebiblioteket kunde inte läsas in. Blockering av kända tjänster är avstängd."
 
 #: templates/admin/overview.php:43
 msgid "Not active yet: the banner and blocking start when a scan has finished. Until then visitors see the website as usual."
-msgstr ""
+msgstr "Inte aktivt än: bannern och blockeringen startar när en skanning är klar. Till dess ser besökarna webbplatsen som vanligt."
 
-#: templates/admin/overview.php:48
-#: templates/admin/overview.php:50
+#: templates/admin/overview.php:48 templates/admin/overview.php:50
 msgid "Scan your website"
-msgstr ""
+msgstr "Skanna din webbplats"
 
 #: templates/admin/overview.php:49
 msgid "The scan visits your pages, finds the cookies and scripts they use and builds your cookie declaration."
-msgstr ""
+msgstr "Skanningen besöker dina sidor, hittar de cookies och skript som används och bygger din cookiedeklaration."
 
 #: templates/admin/overview.php:55
 msgid "Rescan website"
-msgstr ""
+msgstr "Skanna webbplatsen igen"
 
 #: templates/admin/overview.php:59
 msgid "Last scan failed"
-msgstr ""
+msgstr "Senaste skanningen misslyckades"
 
 #. translators: 1: date and time, 2: number of pages.
 #: templates/admin/overview.php:62
 #, php-format
 msgid "Last scan: %1$s · %2$d page"
 msgid_plural "Last scan: %1$s · %2$d pages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Senaste skanning: %1$s · %2$d sida"
+msgstr[1] "Senaste skanning: %1$s · %2$d sidor"
 
 #. translators: %d: number of pages that failed.
 #: templates/admin/overview.php:65
 #, php-format
 msgid "%d failed"
-msgstr ""
+msgstr "%d misslyckades"
 
 #: templates/admin/overview.php:74
 msgid "Rescan recommended: plugins or the theme have changed since the last scan."
-msgstr ""
+msgstr "Ny skanning rekommenderas: tillägg eller temat har ändrats sedan den senaste skanningen."
 
 #. translators: %d: number of items that need a decision.
 #: templates/admin/overview.php:83
 #, php-format
 msgid "%d item needs your decision"
 msgid_plural "%d items need your decision"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d post behöver ditt beslut"
+msgstr[1] "%d poster behöver ditt beslut"
 
 #: templates/admin/overview.php:85
 msgid "All clear"
-msgstr ""
+msgstr "Allt klart"
 
 #. translators: %d: number of cookies set before consent.
 #: templates/admin/overview.php:89
 #, php-format
 msgid "%d set before consent"
 msgid_plural "%d set before consent"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d sätts före samtycke"
+msgstr[1] "%d sätts före samtycke"
 
 #. translators: %d: number of declared cookies, storage items and services.
 #: templates/admin/overview.php:92
 #, php-format
 msgid "%d declared"
 msgid_plural "%d declared"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d deklarerad"
+msgstr[1] "%d deklarerade"
 
 #. translators: %s: list of service names.
 #: templates/admin/overview.php:95
 #, php-format
 msgid "waiting for consent: %s"
-msgstr ""
+msgstr "väntar på samtycke: %s"
 
 #: templates/admin/overview.php:105
 msgid "Needs your decision"
-msgstr ""
+msgstr "Behöver ditt beslut"
 
 #: templates/admin/overview.php:111
 msgid "Cookie"
-msgstr ""
+msgstr "Cookie"
 
 #: templates/admin/overview.php:126
 msgid "Set before consent"
-msgstr ""
+msgstr "Sätts före samtycke"
 
 #: templates/admin/overview.php:136
 msgid "Cookies and services"
-msgstr ""
+msgstr "Cookies och tjänster"
 
-#: templates/admin/overview.php:143
-#: templates/admin/overview.php:166
+#: templates/admin/overview.php:143 templates/admin/overview.php:166
 msgid "Edit"
-msgstr ""
+msgstr "Ändra"
 
 #: templates/admin/overview.php:171
 msgid "Category"
-msgstr ""
+msgstr "Kategori"
 
 #: templates/admin/overview.php:173
 msgid "Purpose (Swedish)"
-msgstr ""
+msgstr "Syfte (svenska)"
 
 #: templates/admin/overview.php:175
 msgid "Purpose (English)"
-msgstr ""
+msgstr "Syfte (engelska)"
 
 #: templates/admin/overview.php:177
 msgid "Leave both empty to use the standard description."
-msgstr ""
+msgstr "Lämna båda tomma för att använda standardbeskrivningen."
 
 #: templates/admin/overview.php:179
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 #: templates/admin/overview.php:186
 msgid "Delete"
-msgstr ""
+msgstr "Ta bort"
 
 #: blocks/editor.js:26
 msgid "Preview unavailable in this editor."
-msgstr ""
+msgstr "Förhandsgranskning är inte tillgänglig i den här redigeraren."
 
 #: blocks/editor.js:51
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
 #: blocks/editor.js:52
 msgid "Show link to change settings"
-msgstr ""
+msgstr "Visa länk för att ändra inställningar"
 
 #: blocks/cookies-table/block.json
 msgctxt "block title"
 msgid "Cookie table"
-msgstr ""
+msgstr "Cookietabell"
 
 #: blocks/cookies-table/block.json
 msgctxt "block description"
 msgid "The live cookie declaration table."
-msgstr ""
+msgstr "Tabellen med den aktuella cookiedeklarationen."
 
 #: blocks/full-page/block.json
 msgctxt "block title"
 msgid "Cookie policy (full page)"
-msgstr ""
+msgstr "Cookiepolicy (hel sida)"
 
 #: blocks/full-page/block.json
 msgctxt "block description"
 msgid "The full cookie policy with the live cookie declaration."
-msgstr ""
+msgstr "Hela cookiepolicyn med den aktuella cookiedeklarationen."
+
+
+

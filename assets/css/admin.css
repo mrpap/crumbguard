@@ -1,30 +1,30 @@
-.ccc-admin .ccc-header { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
-.ccc-admin .ccc-last-scan { color: #50575e; }
-.ccc-admin .ccc-status { font-size: 14px; margin: 4px 0 16px; }
-.ccc-admin .ccc-card { max-width: 860px; margin: 0 0 12px; }
-.ccc-admin .ccc-card h3 { margin: 0 0 6px; }
-.ccc-admin .ccc-decision { border-left: 4px solid #dba617; }
-.ccc-admin .ccc-leak-card { border-left: 4px solid #d63638; }
-.ccc-admin .ccc-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.ccc-admin .ccc-group-row th { background: #f6f7f7; font-weight: 600; }
-.ccc-admin .ccc-edit summary { cursor: pointer; color: #2271b1; }
-.ccc-admin .ccc-edit form { margin-top: 8px; }
-.ccc-admin .ccc-rescan { color: #8a5a00; font-weight: 600; }
-.ccc-admin .ccc-inline-message { padding: 8px 12px; margin: 12px 0; border-left: 4px solid; background: #fff; }
-.ccc-admin .ccc-inline-success { border-color: #00a32a; }
-.ccc-admin .ccc-inline-error { border-color: #d63638; }
-.ccc-admin .ccc-inline-form { display: flex; gap: 6px; align-items: center; margin: 0; }
-.ccc-admin .ccc-items td { vertical-align: top; }
-.ccc-admin .ccc-type { color: #646970; font-size: 12px; margin-left: 4px; }
-.ccc-admin .ccc-leak { color: #b32d2e; vertical-align: text-bottom; }
-.ccc-admin .ccc-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
-.ccc-admin .ccc-columns .card { max-width: none; }
-.ccc-admin .ccc-list { margin: 0; padding-left: 18px; list-style: disc; }
-.ccc-admin .ccc-search { margin: 12px 0; display: flex; gap: 8px; align-items: center; }
-.ccc-admin .ccc-log { margin-bottom: 16px; }
-.ccc-admin .ccc-advanced summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
-.ccc-admin .ccc-scan-progress { width: 100%; }
-.ccc-admin .ccc-scan-error { color: #b32d2e; }
-.ccc-admin .ccc-scan-success { color: #007017; }
-@media (max-width: 960px) { .ccc-admin .ccc-columns { grid-template-columns: 1fr; } }
-.ccc-admin .ccc-not-live { border-color: #dba617; }
+.crumbguard-admin .crumbguard-header { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.crumbguard-admin .crumbguard-last-scan { color: #50575e; }
+.crumbguard-admin .crumbguard-status { font-size: 14px; margin: 4px 0 16px; }
+.crumbguard-admin .crumbguard-card { max-width: 860px; margin: 0 0 12px; }
+.crumbguard-admin .crumbguard-card h3 { margin: 0 0 6px; }
+.crumbguard-admin .crumbguard-decision { border-left: 4px solid #dba617; }
+.crumbguard-admin .crumbguard-leak-card { border-left: 4px solid #d63638; }
+.crumbguard-admin .crumbguard-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.crumbguard-admin .crumbguard-group-row th { background: #f6f7f7; font-weight: 600; }
+.crumbguard-admin .crumbguard-edit summary { cursor: pointer; color: #2271b1; }
+.crumbguard-admin .crumbguard-edit form { margin-top: 8px; }
+.crumbguard-admin .crumbguard-rescan { color: #8a5a00; font-weight: 600; }
+.crumbguard-admin .crumbguard-inline-message { padding: 8px 12px; margin: 12px 0; border-left: 4px solid; background: #fff; }
+.crumbguard-admin .crumbguard-inline-success { border-color: #00a32a; }
+.crumbguard-admin .crumbguard-inline-error { border-color: #d63638; }
+.crumbguard-admin .crumbguard-inline-form { display: flex; gap: 6px; align-items: center; margin: 0; }
+.crumbguard-admin .crumbguard-items td { vertical-align: top; }
+.crumbguard-admin .crumbguard-type { color: #646970; font-size: 12px; margin-left: 4px; }
+.crumbguard-admin .crumbguard-leak { color: #b32d2e; vertical-align: text-bottom; }
+.crumbguard-admin .crumbguard-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+.crumbguard-admin .crumbguard-columns .card { max-width: none; }
+.crumbguard-admin .crumbguard-list { margin: 0; padding-left: 18px; list-style: disc; }
+.crumbguard-admin .crumbguard-search { margin: 12px 0; display: flex; gap: 8px; align-items: center; }
+.crumbguard-admin .crumbguard-log { margin-bottom: 16px; }
+.crumbguard-admin .crumbguard-advanced summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+.crumbguard-admin .crumbguard-scan-progress { width: 100%; }
+.crumbguard-admin .crumbguard-scan-error { color: #b32d2e; }
+.crumbguard-admin .crumbguard-scan-success { color: #007017; }
+@media (max-width: 960px) { .crumbguard-admin .crumbguard-columns { grid-template-columns: 1fr; } }
+.crumbguard-admin .crumbguard-not-live { border-color: #dba617; }

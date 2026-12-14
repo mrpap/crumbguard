@@ -2,12 +2,12 @@
 /**
  * Conflict detection tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Admin\Menu;
-use CorrectCookieConsent\Conflicts;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Admin\Menu;
+use Crumbguard\Conflicts;
+use Crumbguard\Settings;
 
 /**
  * Verifies other consent plugins and scanned CMPs raise the notice.
@@ -90,7 +90,7 @@ class TestConflicts extends WP_UnitTestCase {
 
 		$out = $this->notice_on( 'plugins' );
 		$this->assertStringContainsString( 'notice notice-error', $out );
-		$this->assertStringContainsString( '<strong>Correct Cookie Consent conflicts with Cookiebot and Complianz.</strong>', $out );
+		$this->assertStringContainsString( '<strong>Crumbguard conflicts with Cookiebot and Complianz.</strong>', $out );
 		$this->assertStringNotContainsString( 'is-dismissible', $out );
 
 		$ids = Menu::screen_ids();

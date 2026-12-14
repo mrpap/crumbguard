@@ -19,10 +19,10 @@ test('guard neuters dynamically appended matching script when not allowed', func
 	p.document.head.appendChild(s);
 	assert.equal(s.getAttribute('type'), 'text/plain');
 	assert.equal(s.getAttribute('src'), null);
-	assert.equal(s.getAttribute('data-ccc-src'), 'https://www.googletagmanager.com/gtag/js?id=G-1');
-	assert.equal(s.getAttribute('data-ccc-category'), 'statistics');
-	assert.equal(s.getAttribute('data-ccc-label'), 'Google Analytics');
-	assert.ok(p.window.CorrectCookieConsentQueue.indexOf(s) !== -1, 'queued');
+	assert.equal(s.getAttribute('data-crumbguard-src'), 'https://www.googletagmanager.com/gtag/js?id=G-1');
+	assert.equal(s.getAttribute('data-crumbguard-category'), 'statistics');
+	assert.equal(s.getAttribute('data-crumbguard-label'), 'Google Analytics');
+	assert.ok(p.window.CrumbguardQueue.indexOf(s) !== -1, 'queued');
 	done(p);
 });
 
@@ -33,7 +33,7 @@ test('guard lets script through when allowed', function () {
 	p.document.head.appendChild(s);
 	assert.equal(s.getAttribute('type'), null);
 	assert.equal(s.getAttribute('src'), 'https://www.googletagmanager.com/gtag/js?id=G-1');
-	assert.equal(s.hasAttribute('data-ccc-src'), false);
+	assert.equal(s.hasAttribute('data-crumbguard-src'), false);
 	done(p);
 });
 
@@ -47,7 +47,7 @@ test('guard ignores scripts that match no rule and necessary rules', function ()
 	p.document.body.appendChild(b);
 	[a, b].forEach(function (s) {
 		assert.equal(s.getAttribute('type'), null);
-		assert.equal(s.hasAttribute('data-ccc-src'), false);
+		assert.equal(s.hasAttribute('data-crumbguard-src'), false);
 	});
 	done(p);
 });
@@ -58,8 +58,8 @@ test('src property setter on a script is neutered before insertion', function ()
 	s.src = 'https://connect.facebook.net/en_US/fbevents.js';
 	assert.equal(s.getAttribute('src'), null);
 	assert.equal(s.getAttribute('type'), 'text/plain');
-	assert.equal(s.getAttribute('data-ccc-src'), 'https://connect.facebook.net/en_US/fbevents.js');
-	assert.equal(s.getAttribute('data-ccc-category'), 'marketing');
+	assert.equal(s.getAttribute('data-crumbguard-src'), 'https://connect.facebook.net/en_US/fbevents.js');
+	assert.equal(s.getAttribute('data-crumbguard-category'), 'marketing');
 	p.document.head.insertBefore(s, p.document.head.firstChild);
 	assert.equal(s.getAttribute('type'), 'text/plain');
 	done(p);
@@ -72,7 +72,7 @@ test('module script keeps its type for activation', function () {
 	s.setAttribute('src', 'https://connect.facebook.net/m.js');
 	p.document.body.append(s);
 	assert.equal(s.getAttribute('type'), 'text/plain');
-	assert.equal(s.getAttribute('data-ccc-type'), 'module');
+	assert.equal(s.getAttribute('data-crumbguard-type'), 'module');
 	done(p);
 });
 
@@ -81,11 +81,11 @@ test('relative and protocol-relative srcs are resolved before matching', functio
 	const s = p.document.createElement('script');
 	s.setAttribute('src', '  //www.googletagmanager.com/gtm.js?id=GTM-1  ');
 	p.document.body.prepend(s);
-	assert.equal(s.getAttribute('data-ccc-category'), 'statistics');
+	assert.equal(s.getAttribute('data-crumbguard-category'), 'statistics');
 	const r = p.document.createElement('script');
 	r.setAttribute('src', '/wp-content/themes/x/youtube.com.js');
 	p.document.body.appendChild(r);
-	assert.equal(r.hasAttribute('data-ccc-src'), false, 'host rule does not match a path');
+	assert.equal(r.hasAttribute('data-crumbguard-src'), false, 'host rule does not match a path');
 	done(p);
 });
 
@@ -97,10 +97,10 @@ test('iframe appended with a tracking src is neutered', function () {
 	p.document.body.appendChild(div);
 	div.after(f);
 	assert.equal(f.getAttribute('src'), null);
-	assert.equal(f.getAttribute('data-ccc-src'), 'https://www.youtube.com/embed/abc');
-	assert.equal(f.getAttribute('data-ccc-category'), 'marketing');
-	assert.equal(f.getAttribute('data-ccc-label'), 'YouTube');
-	assert.ok(f.classList.contains('ccc-blocked-embed'));
+	assert.equal(f.getAttribute('data-crumbguard-src'), 'https://www.youtube.com/embed/abc');
+	assert.equal(f.getAttribute('data-crumbguard-category'), 'marketing');
+	assert.equal(f.getAttribute('data-crumbguard-label'), 'YouTube');
+	assert.ok(f.classList.contains('crumbguard-blocked-embed'));
 	done(p);
 });
 
@@ -111,12 +111,12 @@ test('lazy src assignment on an attached iframe is caught (property and setAttri
 	p.document.body.appendChild(f);
 	f.src = f.getAttribute('data-src');
 	assert.equal(f.getAttribute('src'), null);
-	assert.equal(f.getAttribute('data-ccc-src'), 'https://www.youtube.com/embed/abc');
+	assert.equal(f.getAttribute('data-crumbguard-src'), 'https://www.youtube.com/embed/abc');
 	const g = p.document.createElement('iframe');
 	p.document.body.appendChild(g);
 	g.setAttribute('SRC', 'https://www.youtube-nocookie.com/embed/x');
 	assert.equal(g.getAttribute('src'), null);
-	assert.equal(g.getAttribute('data-ccc-src'), 'https://www.youtube-nocookie.com/embed/x');
+	assert.equal(g.getAttribute('data-crumbguard-src'), 'https://www.youtube-nocookie.com/embed/x');
 	done(p);
 });
 
@@ -137,7 +137,7 @@ test('nested tracking iframe inside an appended fragment is neutered', function 
 	p.document.body.appendChild(frag);
 	const f = p.document.querySelector('iframe');
 	assert.equal(f.getAttribute('src'), null);
-	assert.equal(f.getAttribute('data-ccc-src'), 'https://www.youtube.com/embed/abc');
+	assert.equal(f.getAttribute('data-crumbguard-src'), 'https://www.youtube.com/embed/abc');
 	done(p);
 });
 
@@ -168,7 +168,7 @@ test('insertAdjacentElement, replaceWith and before neuter matching embeds synch
 
 	inserted.forEach(function (f, i) {
 		assert.equal(f.getAttribute('src'), null, 'case ' + i);
-		assert.equal(f.getAttribute('data-ccc-src'), src, 'case ' + i);
+		assert.equal(f.getAttribute('data-crumbguard-src'), src, 'case ' + i);
 		assert.ok(f.isConnected, 'case ' + i);
 	});
 	done(p);
@@ -180,7 +180,7 @@ test('mutation observer fallback catches innerHTML iframes', async function () {
 	await h.tick(5);
 	const f = p.document.querySelector('#x iframe');
 	assert.equal(f.getAttribute('src'), null);
-	assert.equal(f.getAttribute('data-ccc-src'), 'https://www.youtube.com/embed/abc');
+	assert.equal(f.getAttribute('data-crumbguard-src'), 'https://www.youtube.com/embed/abc');
 	done(p);
 });
 
@@ -194,7 +194,7 @@ test('guard pushes gcm update immediately when the cookie is valid', function ()
 });
 
 test('guard pushes no gcm update for a stale or garbage cookie', function () {
-	[h.consentCookie(['necessary', 'statistics'], 1), 'ccc_consent=%%%'].forEach(function (c) {
+	[h.consentCookie(['necessary', 'statistics'], 1), 'crumbguard_consent=%%%'].forEach(function (c) {
 		const p = guardOnly({ cookie: c });
 		assert.equal(h.gcmUpdates(p.window).length, 0);
 		done(p);
@@ -253,18 +253,18 @@ test('guard gates every JavaScript MIME type, including parameterised ones', fun
 test('scan mode accepted allows every category without a cookie and grants Consent Mode', function () {
 	const p = guardOnly({
 		before: function (w) {
-			w.CorrectCookieConsentScanMode = 'accepted';
+			w.CrumbguardScanMode = 'accepted';
 		}
 	});
 	const s = p.document.createElement('script');
 	s.src = 'https://connect.facebook.net/en_US/fbevents.js';
 	p.document.head.appendChild(s);
 	assert.equal(s.getAttribute('src'), 'https://connect.facebook.net/en_US/fbevents.js');
-	assert.equal(s.hasAttribute('data-ccc-src'), false);
+	assert.equal(s.hasAttribute('data-crumbguard-src'), false);
 	const f = p.document.createElement('iframe');
 	f.setAttribute('src', 'https://www.youtube.com/embed/x');
 	p.document.body.appendChild(f);
-	assert.equal(f.hasAttribute('data-ccc-src'), false);
+	assert.equal(f.hasAttribute('data-crumbguard-src'), false);
 	const updates = h.gcmUpdates(p.window);
 	assert.equal(updates.length, 1);
 	assert.deepEqual(Object.assign({}, updates[0][2]), {
@@ -275,7 +275,7 @@ test('scan mode accepted allows every category without a cookie and grants Conse
 		functionality_storage: 'granted',
 		personalization_storage: 'granted'
 	});
-	assert.equal(p.document.cookie.indexOf('ccc_consent'), -1, 'no cookie written');
+	assert.equal(p.document.cookie.indexOf('crumbguard_consent'), -1, 'no cookie written');
 	done(p);
 });
 
@@ -283,18 +283,18 @@ test('scan mode none blocks every category despite a consent cookie and pushes n
 	const p = guardOnly({
 		cookie: h.consentCookie(['necessary', 'preferences', 'statistics', 'marketing']),
 		before: function (w) {
-			w.CorrectCookieConsentScanMode = 'none';
+			w.CrumbguardScanMode = 'none';
 		}
 	});
 	const s = p.document.createElement('script');
 	s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1';
 	p.document.head.appendChild(s);
 	assert.equal(s.getAttribute('type'), 'text/plain');
-	assert.equal(s.getAttribute('data-ccc-category'), 'statistics');
+	assert.equal(s.getAttribute('data-crumbguard-category'), 'statistics');
 	const f = p.document.createElement('iframe');
 	f.setAttribute('src', 'https://www.youtube.com/embed/x');
 	p.document.body.appendChild(f);
-	assert.equal(f.getAttribute('data-ccc-category'), 'marketing');
+	assert.equal(f.getAttribute('data-crumbguard-category'), 'marketing');
 	assert.equal(h.gcmUpdates(p.window).length, 0);
 	done(p);
 });

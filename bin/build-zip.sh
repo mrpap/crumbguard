@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Build a release from a temp copy; the dev checkout is never modified (except build/, which is git-ignored).
 #
-#   bin/build-zip.sh          GitHub release:  build/correct-cookie-consent.zip
+#   bin/build-zip.sh          GitHub release:  build/crumbguard.zip
 #                             Includes the GitHub update checker and the "Update URI" header, so sites
 #                             installed from GitHub keep updating from GitHub releases.
-#   bin/build-zip.sh wporg    WordPress.org:   build/correct-cookie-consent-wporg.zip and the unpacked
-#                             build/wporg/correct-cookie-consent/ (what is sent to the plugin directory).
+#   bin/build-zip.sh wporg    WordPress.org:   build/crumbguard-wporg.zip and the unpacked
+#                             build/wporg/crumbguard/ (what is sent to the plugin directory).
 #                             No update checker, no vendor/, no "Update URI": WordPress.org updates it.
+#                             No bundled translations: translate.wordpress.org provides them.
 set -euo pipefail
 
 TARGET="${1:-github}"
@@ -15,7 +16,7 @@ case "$TARGET" in
 	*) echo "Unknown target: $TARGET (use github or wporg)" >&2; exit 1 ;;
 esac
 
-SLUG=correct-cookie-consent
+SLUG=crumbguard
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -49,6 +50,11 @@ if [ "$TARGET" = wporg ]; then
 	rm -rf "$STAGE/vendor" "$STAGE/includes/class-updater.php"
 	sed -i.bak '/^ \* Update URI:/d' "$STAGE/$SLUG.php" && rm "$STAGE/$SLUG.php.bak"
 	sed -i.bak '/_update_repo`/d' "$STAGE/readme.txt" && rm "$STAGE/readme.txt.bak"
+	# Translations come from translate.wordpress.org, which WordPress loads on its own.
+	rm -rf "$STAGE/languages"
+	sed -i.bak '/^ \* Domain Path:/d' "$STAGE/$SLUG.php" && rm "$STAGE/$SLUG.php.bak"
+	sed -i.bak "/add_action( 'init', array( \$this, 'load_translations' ) )/d" "$STAGE/includes/class-plugin.php" && rm "$STAGE/includes/class-plugin.php.bak"
+	perl -0pi -e 's/\t\/\*\*\n\t \* Load the translations bundled.*?\n\t\}\n\n//s' "$STAGE/includes/class-plugin.php"
 fi
 
 # 5. Zip (and, for WordPress.org, the unpacked folder the deploy sends).

@@ -21,10 +21,10 @@ jobs:
           --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
           --health-interval=5s --health-timeout=5s --health-retries=20
     env:
-      CCC_DB_HOST: 127.0.0.1
-      CCC_DB_USER: root
-      CCC_DB_PASS: root
-      CCC_MYSQL: mysql
+      CRUMBGUARD_DB_HOST: 127.0.0.1
+      CRUMBGUARD_DB_USER: root
+      CRUMBGUARD_DB_PASS: root
+      CRUMBGUARD_MYSQL: mysql
     steps:
       - uses: actions/checkout@v5
 

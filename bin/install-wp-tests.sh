@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Prepare the WordPress core copy and database used by the PHPUnit suite.
-# Idempotent: safe to re-run. Overridable env: CCC_DB_NAME, CCC_DB_USER, CCC_DB_PASS, CCC_DB_HOST, CCC_MYSQL, CCC_WP_VERSION.
+# Idempotent: safe to re-run. Overridable env: CRUMBGUARD_DB_NAME, CRUMBGUARD_DB_USER, CRUMBGUARD_DB_PASS, CRUMBGUARD_DB_HOST, CRUMBGUARD_MYSQL, CRUMBGUARD_WP_VERSION.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DB_NAME="${CCC_DB_NAME:-correct_cookie_consent_tests}"
-DB_USER="${CCC_DB_USER:-root}"
-DB_PASS="${CCC_DB_PASS:-}"
-DB_HOST="${CCC_DB_HOST:-127.0.0.1}"
-MYSQL_BIN="${CCC_MYSQL:-/Users/Shared/DBngin/mysql/8.0.33/bin/mysql}"
+DB_NAME="${CRUMBGUARD_DB_NAME:-crumbguard_tests}"
+DB_USER="${CRUMBGUARD_DB_USER:-root}"
+DB_PASS="${CRUMBGUARD_DB_PASS:-}"
+DB_HOST="${CRUMBGUARD_DB_HOST:-127.0.0.1}"
+MYSQL_BIN="${CRUMBGUARD_MYSQL:-/Users/Shared/DBngin/mysql/8.0.33/bin/mysql}"
 
 # Match the WordPress core version to the installed wp-phpunit package (major.minor).
-if [ -n "${CCC_WP_VERSION:-}" ]; then
-	WP_VERSION="$CCC_WP_VERSION"
+if [ -n "${CRUMBGUARD_WP_VERSION:-}" ]; then
+	WP_VERSION="$CRUMBGUARD_WP_VERSION"
 else
 	WP_VERSION="$(cd "$ROOT" && composer show wp-phpunit/wp-phpunit 2>/dev/null | awk '/^versions/ {gsub(/[*, ]/, "", $0); sub(/^versions:/, "", $0); print $0}' | cut -d. -f1,2)"
 fi

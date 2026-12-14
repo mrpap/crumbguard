@@ -2,10 +2,10 @@
 /**
  * Updater tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Updater;
+use Crumbguard\Updater;
 
 /**
  * Verifies the GitHub updater is inert until a real repository is set.
@@ -16,7 +16,7 @@ class TestUpdater extends WP_UnitTestCase {
 	 * Remove any filter added by a test.
 	 */
 	public function tear_down() {
-		remove_all_filters( 'correct_cookie_consent_update_repo' );
+		remove_all_filters( 'crumbguard_update_repo' );
 		parent::tear_down();
 	}
 
@@ -25,9 +25,9 @@ class TestUpdater extends WP_UnitTestCase {
 	 */
 	public function test_updater_noop_with_placeholder_repo() {
 		add_filter(
-			'correct_cookie_consent_update_repo',
+			'crumbguard_update_repo',
 			static function () {
-				return 'https://github.com/REPLACE_ME/correct-cookie-consent/';
+				return 'https://github.com/REPLACE_ME/crumbguard/';
 			}
 		);
 		$before = has_filter( 'site_transient_update_plugins' );
@@ -43,9 +43,9 @@ class TestUpdater extends WP_UnitTestCase {
 	 */
 	public function test_updater_builds_checker_with_real_repo() {
 		add_filter(
-			'correct_cookie_consent_update_repo',
+			'crumbguard_update_repo',
 			static function () {
-				return 'https://github.com/example/correct-cookie-consent/';
+				return 'https://github.com/example/crumbguard/';
 			}
 		);
 		$updater = new Updater();
@@ -60,9 +60,9 @@ class TestUpdater extends WP_UnitTestCase {
 	 */
 	public function test_updater_uses_release_assets_only() {
 		add_filter(
-			'correct_cookie_consent_update_repo',
+			'crumbguard_update_repo',
 			static function () {
-				return 'https://github.com/example/correct-cookie-consent/';
+				return 'https://github.com/example/crumbguard/';
 			}
 		);
 		$updater = new Updater();

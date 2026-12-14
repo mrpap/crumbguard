@@ -2,10 +2,10 @@
 /**
  * WP Consent API integration.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ class Wp_Consent_Api {
 		if ( ! self::active() ) {
 			return;
 		}
-		add_filter( 'wp_consent_api_registered_' . plugin_basename( CORRECT_COOKIE_CONSENT_FILE ), array( $this, 'registered' ) );
+		add_filter( 'wp_consent_api_registered_' . plugin_basename( CRUMBGUARD_FILE ), array( $this, 'registered' ) );
 		add_filter( 'wp_get_consent_type', array( $this, 'consent_type' ) );
 	}
 
@@ -67,7 +67,7 @@ class Wp_Consent_Api {
 	 */
 	private static function applies(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence only; makes consent stricter.
-		return Settings::is_live() || isset( $_GET['ccc_scan'] );
+		return Settings::is_live() || isset( $_GET['crumbguard_scan'] );
 	}
 
 	/**

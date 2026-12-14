@@ -2,12 +2,12 @@
 /**
  * Admin menu.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent\Admin;
+namespace Crumbguard\Admin;
 
-use CorrectCookieConsent\Scanner;
+use Crumbguard\Scanner;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,10 +16,10 @@ defined( 'ABSPATH' ) || exit;
  */
 class Menu {
 
-	const SLUG    = 'correct-cookie-consent';
-	const BANNER  = 'correct-cookie-consent-banner';
-	const COMPANY = 'correct-cookie-consent-company';
-	const LOG     = 'correct-cookie-consent-log';
+	const SLUG    = 'crumbguard';
+	const BANNER  = 'crumbguard-banner';
+	const COMPANY = 'crumbguard-company';
+	const LOG     = 'crumbguard-log';
 
 	/**
 	 * Screen hook suffixes by page slug.
@@ -83,14 +83,14 @@ class Menu {
 	public function add_menu(): void {
 		$cap                       = 'manage_options';
 		self::$screen_ids          = array();
-		$this->hooks[ self::SLUG ] = (string) add_menu_page( __( 'Cookies', 'correct-cookie-consent' ), __( 'Cookies', 'correct-cookie-consent' ), $cap, self::SLUG, array( $this->overview, 'render' ), 'dashicons-shield', 80 );
+		$this->hooks[ self::SLUG ] = (string) add_menu_page( __( 'Cookies', 'crumbguard' ), __( 'Cookies', 'crumbguard' ), $cap, self::SLUG, array( $this->overview, 'render' ), 'dashicons-shield', 80 );
 		self::$screen_ids[]        = $this->hooks[ self::SLUG ];
 
 		$subpages = array(
-			self::SLUG    => array( __( 'Overview', 'correct-cookie-consent' ), array( $this->overview, 'render' ) ),
-			self::BANNER  => array( __( 'Banner', 'correct-cookie-consent' ), array( $this->settings, 'render_banner' ) ),
-			self::COMPANY => array( __( 'Company details', 'correct-cookie-consent' ), array( $this->settings, 'render_company' ) ),
-			self::LOG     => array( __( 'Consent log', 'correct-cookie-consent' ), array( $this->log, 'render' ) ),
+			self::SLUG    => array( __( 'Overview', 'crumbguard' ), array( $this->overview, 'render' ) ),
+			self::BANNER  => array( __( 'Banner', 'crumbguard' ), array( $this->settings, 'render_banner' ) ),
+			self::COMPANY => array( __( 'Company details', 'crumbguard' ), array( $this->settings, 'render_company' ) ),
+			self::LOG     => array( __( 'Consent log', 'crumbguard' ), array( $this->log, 'render' ) ),
 		);
 		foreach ( $subpages as $slug => $page ) {
 			$hook = add_submenu_page( self::SLUG, $page[0], $page[0], $cap, $slug, $page[1] );
@@ -120,17 +120,17 @@ class Menu {
 		if ( false === $slug ) {
 			return;
 		}
-		wp_enqueue_style( 'ccc-admin', CORRECT_COOKIE_CONSENT_URL . 'assets/css/admin.css', array(), CORRECT_COOKIE_CONSENT_VERSION );
+		wp_enqueue_style( 'crumbguard-admin', CRUMBGUARD_URL . 'assets/css/admin.css', array(), CRUMBGUARD_VERSION );
 
 		if ( self::SLUG === $slug ) {
 			Scanner::register_admin_script();
-			wp_enqueue_script( 'ccc-admin-scan' );
-			wp_add_inline_script( 'ccc-admin-scan', $this->scan_init_script(), 'after' );
+			wp_enqueue_script( 'crumbguard-admin-scan' );
+			wp_add_inline_script( 'crumbguard-admin-scan', $this->scan_init_script(), 'after' );
 		}
 		if ( self::BANNER === $slug ) {
 			wp_enqueue_style( 'wp-color-picker' );
 			wp_enqueue_script( 'wp-color-picker' );
-			wp_add_inline_script( 'wp-color-picker', 'jQuery(function($){$(".ccc-color-field").wpColorPicker();});', 'after' );
+			wp_add_inline_script( 'wp-color-picker', 'jQuery(function($){$(".crumbguard-color-field").wpColorPicker();});', 'after' );
 		}
 	}
 
@@ -139,9 +139,9 @@ class Menu {
 	 */
 	private function scan_init_script(): string {
 		return '(function(){'
-			. 'var L=window.CorrectCookieConsentScanL10n,S=window.CorrectCookieConsentScan;if(!L||!S){return;}'
-			. 'var box=document.getElementById("ccc-scan-progress");'
-			. 'var btns=document.querySelectorAll("[data-ccc-scan]");'
+			. 'var L=window.CrumbguardScanL10n,S=window.CrumbguardScan;if(!L||!S){return;}'
+			. 'var box=document.getElementById("crumbguard-scan-progress");'
+			. 'var btns=document.querySelectorAll("[data-crumbguard-scan]");'
 			. 'Array.prototype.forEach.call(btns,function(b){b.addEventListener("click",function(e){'
 			. 'e.preventDefault();'
 			. 'Array.prototype.forEach.call(btns,function(x){x.disabled=true;});'
@@ -171,7 +171,7 @@ class Menu {
 	 */
 	public static function authorize( string $action ): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'correct-cookie-consent' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'crumbguard' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $action );
 	}
@@ -194,6 +194,6 @@ class Menu {
 	 * @param array  $view Variables for the template.
 	 */
 	public static function render( string $name, array $view ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- $view is read by the template.
-		include CORRECT_COOKIE_CONSENT_PATH . 'templates/admin/' . $name . '.php';
+		include CRUMBGUARD_PATH . 'templates/admin/' . $name . '.php';
 	}
 }

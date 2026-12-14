@@ -2,10 +2,10 @@
 /**
  * Shortcode tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Policy_Page;
+use Crumbguard\Policy_Page;
 
 /**
  * Verifies shortcode registration and the policy page cache reset.
@@ -16,8 +16,8 @@ class TestShortcodes extends WP_UnitTestCase {
 	 * Both shortcodes exist.
 	 */
 	public function test_shortcodes_registered() {
-		$this->assertTrue( shortcode_exists( 'correct_cookie_consent_full_page' ) );
-		$this->assertTrue( shortcode_exists( 'correct_cookie_consent_table' ) );
+		$this->assertTrue( shortcode_exists( 'crumbguard_full_page' ) );
+		$this->assertTrue( shortcode_exists( 'crumbguard_table' ) );
 	}
 
 	/**
@@ -29,7 +29,7 @@ class TestShortcodes extends WP_UnitTestCase {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_content' => '[correct_cookie_consent_full_page]',
+				'post_content' => '[crumbguard_full_page]',
 			)
 		);
 		$this->assertFalse( get_transient( Policy_Page::TRANSIENT ) );

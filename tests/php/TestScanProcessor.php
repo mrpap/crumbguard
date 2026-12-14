@@ -2,11 +2,11 @@
 /**
  * Scan processor tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Scan_Processor;
+use Crumbguard\Library;
+use Crumbguard\Scan_Processor;
 
 /**
  * Verifies classification, third-party detection, leaks and row lifecycle.
@@ -71,7 +71,7 @@ class TestScanProcessor extends WP_UnitTestCase {
 			array(
 				'version'  => 1,
 				'services' => array(
-					self::service( 'correct-cookie-consent', 'necessary', array(), array( self::cookie( 'ccc_consent' ) ) ),
+					self::service( 'crumbguard', 'necessary', array(), array( self::cookie( 'crumbguard_consent' ) ) ),
 					self::service( 'wordpress', 'necessary', array(), array( self::cookie( 'wordpress_logged_in_', 'prefix' ) ) ),
 					self::service(
 						'google-analytics',
@@ -502,9 +502,9 @@ class TestScanProcessor extends WP_UnitTestCase {
 	/**
 	 * The plugin's own cookie is always declared.
 	 */
-	public function test_ccc_consent_always_present() {
+	public function test_crumbguard_consent_always_present() {
 		$result = $this->processor()->process( array( 'pages' => array() ), array() );
-		$row    = self::upsert( $result, 'cookie', 'ccc_consent' );
+		$row    = self::upsert( $result, 'cookie', 'crumbguard_consent' );
 		$this->assertSame( 'plugin', $row['source'] );
 		$this->assertSame( 'necessary', $row['category'] );
 		$this->assertSame( 'declared', $row['status'] );
@@ -564,12 +564,12 @@ class TestScanProcessor extends WP_UnitTestCase {
 	/**
 	 * The plugin's own cookie stays plugin-owned when a page reports it.
 	 */
-	public function test_ccc_consent_forced_when_reported_by_pages() {
+	public function test_crumbguard_consent_forced_when_reported_by_pages() {
 		$existing = array(
 			self::existing(
 				array(
 					'id'               => 9,
-					'name'             => 'ccc_consent',
+					'name'             => 'crumbguard_consent',
 					'category'         => 'marketing',
 					'status'           => 'declared',
 					'source'           => 'manual',
@@ -585,19 +585,19 @@ class TestScanProcessor extends WP_UnitTestCase {
 			'pages' => array(
 				self::page(
 					array(
-						'cookies_none'     => array( 'ccc_consent' ),
-						'cookies_accepted' => array( 'ccc_consent' ),
+						'cookies_none'     => array( 'crumbguard_consent' ),
+						'cookies_accepted' => array( 'crumbguard_consent' ),
 					),
 					'https://example.com/p'
 				),
 			),
 		);
 		$result   = $this->processor()->process( $raw, $existing );
-		$row      = self::upsert( $result, 'cookie', 'ccc_consent' );
+		$row      = self::upsert( $result, 'cookie', 'crumbguard_consent' );
 		$this->assertSame( 'plugin', $row['source'] );
 		$this->assertSame( 'necessary', $row['category'] );
 		$this->assertSame( 'declared', $row['status'] );
-		$this->assertSame( 'correct-cookie-consent', $row['service_id'] );
+		$this->assertSame( 'crumbguard', $row['service_id'] );
 		$this->assertNull( $row['purpose_override'] );
 		$this->assertSame( 0, $row['missed_scans'] );
 		$this->assertSame( array( 'https://example.com/p' ), $row['pages'] );
@@ -739,10 +739,10 @@ class TestScanProcessor extends WP_UnitTestCase {
 	 */
 	public function test_own_cookie_provider_is_the_site() {
 		$result = $this->processor()->process( array( 'pages' => array( self::page() ) ), array() );
-		$this->assertSame( 'Example AB', self::upsert( $result, 'cookie', 'ccc_consent' )['provider'] );
+		$this->assertSame( 'Example AB', self::upsert( $result, 'cookie', 'crumbguard_consent' )['provider'] );
 
 		$nameless = new Scan_Processor( $this->library(), 'example.com', '', self::NOW );
 		$result   = $nameless->process( array( 'pages' => array( self::page() ) ), array() );
-		$this->assertSame( 'example.com', self::upsert( $result, 'cookie', 'ccc_consent' )['provider'] );
+		$this->assertSame( 'example.com', self::upsert( $result, 'cookie', 'crumbguard_consent' )['provider'] );
 	}
 }

@@ -2,10 +2,10 @@
 /**
  * Persists scan results.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,7 +79,7 @@ class Scan_Service {
 		// changes purge through Cache_Purge::settings_updated().
 		if ( $this->repository->visible_fingerprint() !== $before ) {
 			/** This action is documented in includes/admin/class-overview-page.php */
-			do_action( 'correct_cookie_consent_rules_changed' );
+			do_action( 'crumbguard_rules_changed' );
 		}
 	}
 }

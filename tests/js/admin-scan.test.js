@@ -10,7 +10,7 @@ const ADMIN_SCAN = fs.readFileSync(path.join(JS, 'admin-scan.js'), 'utf8');
 const AGENT = fs.readFileSync(path.join(JS, 'scan-agent.js'), 'utf8');
 
 const ORIGIN = 'https://www.example.test';
-const REST = ORIGIN + '/wp-json/correct-cookie-consent/v1/';
+const REST = ORIGIN + '/wp-json/crumbguard/v1/';
 const URLS = [ORIGIN + '/', ORIGIN + '/about/'];
 const CONSENT_RAW = encodeURIComponent(JSON.stringify({ id: '123e4567-e89b-42d3-a456-426614174000', v: 1, t: 1700000000, c: ['necessary', 'statistics'] }));
 
@@ -50,7 +50,7 @@ function admin(opts) {
 		errors.push(e);
 	});
 	const dom = new JSDOM('<!doctype html><html><body><div id="c"></div></body></html>', {
-		url: (opts.origin || ORIGIN) + '/wp-admin/admin.php?page=correct-cookie-consent',
+		url: (opts.origin || ORIGIN) + '/wp-admin/admin.php?page=crumbguard',
 		runScripts: 'dangerously',
 		pretendToBeVisual: true,
 		virtualConsole: vc
@@ -105,7 +105,7 @@ function admin(opts) {
 	w.eval(ADMIN_SCAN);
 	ctx.run = function (extra) {
 		return new Promise(function (resolve) {
-			w.CorrectCookieConsentScan.run(Object.assign({
+			w.CrumbguardScan.run(Object.assign({
 				rest: REST,
 				nonce: 'n0nce',
 				l10n: L10N,
@@ -126,13 +126,13 @@ function plain(value) {
 }
 
 function modeOf(frame) {
-	return new URL(frame.getAttribute('src')).searchParams.get('ccc_scan_mode');
+	return new URL(frame.getAttribute('src')).searchParams.get('crumbguard_scan_mode');
 }
 
 function listedOf(frame) {
 	const u = new URL(frame.getAttribute('src'));
-	u.searchParams.delete('ccc_scan');
-	u.searchParams.delete('ccc_scan_mode');
+	u.searchParams.delete('crumbguard_scan');
+	u.searchParams.delete('crumbguard_scan_mode');
 	return u.href;
 }
 
@@ -142,7 +142,7 @@ function reply(w, frame, data, extra) {
 			return;
 		}
 		const ev = new w.MessageEvent('message', Object.assign({
-			data: Object.assign({ type: 'ccc-scan-result', url: 'https://ignored.test/', mode: modeOf(frame), cookies: [], storage: [], resources: [] }, data || {}),
+			data: Object.assign({ type: 'crumbguard-scan-result', url: 'https://ignored.test/', mode: modeOf(frame), cookies: [], storage: [], resources: [] }, data || {}),
 			origin: w.location.origin,
 			source: frame.contentWindow
 		}, extra || {}));
@@ -169,14 +169,14 @@ function text(ctx) {
 }
 
 test('withScanParams appends token and mode', function () {
-	const S = admin().w.CorrectCookieConsentScan;
-	assert.equal(S.withScanParams('https://a.test/', 't0k', 'none'), 'https://a.test/?ccc_scan=t0k&ccc_scan_mode=none');
-	assert.equal(S.withScanParams('https://a.test/p/?x=1#top', 't0k', 'accepted'), 'https://a.test/p/?x=1&ccc_scan=t0k&ccc_scan_mode=accepted#top');
-	assert.equal(S.withScanParams('https://a.test/?', 'a b', 'none'), 'https://a.test/?ccc_scan=a%20b&ccc_scan_mode=none');
+	const S = admin().w.CrumbguardScan;
+	assert.equal(S.withScanParams('https://a.test/', 't0k', 'none'), 'https://a.test/?crumbguard_scan=t0k&crumbguard_scan_mode=none');
+	assert.equal(S.withScanParams('https://a.test/p/?x=1#top', 't0k', 'accepted'), 'https://a.test/p/?x=1&crumbguard_scan=t0k&crumbguard_scan_mode=accepted#top');
+	assert.equal(S.withScanParams('https://a.test/?', 'a b', 'none'), 'https://a.test/?crumbguard_scan=a%20b&crumbguard_scan_mode=none');
 });
 
 test('thirdPartyHosts excludes site host and www twin', function () {
-	const S = admin().w.CorrectCookieConsentScan;
+	const S = admin().w.CrumbguardScan;
 	const hosts = plain(S.thirdPartyHosts([
 		'https://www.example.test/wp-content/a.js',
 		'https://example.test/b.js',
@@ -222,7 +222,7 @@ test('run completes two passes and finish', async function () {
 	assert.equal(ctx.frames.length, 4);
 	assert.equal(ctx.maxFrames, 1, 'one page at a time');
 	assert.equal(listedOf(ctx.frames[0]), URLS[0]);
-	assert.equal(ctx.frames[0].getAttribute('src'), URLS[0] + '?ccc_scan=tok123&ccc_scan_mode=none');
+	assert.equal(ctx.frames[0].getAttribute('src'), URLS[0] + '?crumbguard_scan=tok123&crumbguard_scan_mode=none');
 	ctx.frames.forEach(function (f) {
 		assert.equal(f.getAttribute('referrerpolicy'), 'no-referrer');
 		assert.equal(f.hasAttribute('sandbox'), false);
@@ -339,7 +339,7 @@ test('REST error for one page is logged and the run continues', async function (
 
 test('start failure stops with a visible error', async function () {
 	const ctx = admin({
-		cookies: ['ccc_consent=' + CONSENT_RAW + '; path=/', '_ga=GA1; path=/'],
+		cookies: ['crumbguard_consent=' + CONSENT_RAW + '; path=/', '_ga=GA1; path=/'],
 		routes: {
 			start: function () {
 				return { status: 403, data: { message: 'Sorry, you are not allowed to do that.' } };
@@ -354,19 +354,19 @@ test('start failure stops with a visible error', async function () {
 	}), ['start']);
 	assert.match(text(ctx), /The scan could not be started\. Sorry, you are not allowed to do that\./);
 	assert.ok(names(ctx.w).indexOf('_ga') !== -1, 'nothing touched before start succeeded');
-	assert.match(ctx.w.document.cookie, new RegExp('ccc_consent=' + CONSENT_RAW.replace(/[%.]/g, '\\$&')));
+	assert.match(ctx.w.document.cookie, new RegExp('crumbguard_consent=' + CONSENT_RAW.replace(/[%.]/g, '\\$&')));
 });
 
-test('finish failure stops with a visible error and still restores ccc_consent', async function () {
+test('finish failure stops with a visible error and still restores crumbguard_consent', async function () {
 	const ctx = admin({
-		cookies: ['ccc_consent=' + CONSENT_RAW + '; path=/'],
+		cookies: ['crumbguard_consent=' + CONSENT_RAW + '; path=/'],
 		routes: {
 			finish: function () {
 				return { status: 409, data: { message: 'No scan in progress.' } };
 			}
 		},
 		onFrame: function (frame, c) {
-			c.w.document.cookie = 'ccc_consent=tampered; path=/';
+			c.w.document.cookie = 'crumbguard_consent=tampered; path=/';
 			reply(c.w, frame, {});
 		}
 	});
@@ -374,13 +374,13 @@ test('finish failure stops with a visible error and still restores ccc_consent',
 	assert.equal(summary, null);
 	assert.match(text(ctx), /The scan could not be finished\. No scan in progress\./);
 	assert.doesNotMatch(text(ctx), /Scan complete/);
-	assert.ok(ctx.w.document.cookie.indexOf('ccc_consent=' + CONSENT_RAW) !== -1);
+	assert.ok(ctx.w.document.cookie.indexOf('crumbguard_consent=' + CONSENT_RAW) !== -1);
 });
 
-test('restores ccc_consent after run', async function () {
+test('restores crumbguard_consent after run', async function () {
 	const seen = {};
 	const ctx = admin({
-		cookies: ['ccc_consent=' + CONSENT_RAW + '; path=/', '_ga=GA1; path=/', 'wp-settings-1=x; path=/', 'wordpress_test_cookie=WP; path=/'],
+		cookies: ['crumbguard_consent=' + CONSENT_RAW + '; path=/', '_ga=GA1; path=/', 'wp-settings-1=x; path=/', 'wordpress_test_cookie=WP; path=/'],
 		onFrame: function (frame, c) {
 			const mode = modeOf(frame);
 			seen[mode + ':' + listedOf(frame)] = names(c.w);
@@ -388,7 +388,7 @@ test('restores ccc_consent after run', async function () {
 				c.w.document.cookie = 'set_in_none=1; path=/';
 			} else {
 				c.w.document.cookie = 'set_in_accepted=1; path=/';
-				c.w.document.cookie = 'ccc_consent=changed; path=/';
+				c.w.document.cookie = 'crumbguard_consent=changed; path=/';
 			}
 			reply(c.w, frame, {});
 		}
@@ -398,24 +398,24 @@ test('restores ccc_consent after run', async function () {
 	assert.equal(before.indexOf('_ga'), -1, 'site cookies cleared before the run');
 	assert.ok(before.indexOf('wp-settings-1') !== -1);
 	assert.ok(before.indexOf('wordpress_test_cookie') !== -1);
-	assert.ok(before.indexOf('ccc_consent') !== -1);
+	assert.ok(before.indexOf('crumbguard_consent') !== -1);
 	assert.equal(seen['accepted:' + URLS[0]].indexOf('set_in_none'), -1, 'none-pass cookies cleared between passes');
 	const after = names(ctx.w);
-	assert.ok(ctx.w.document.cookie.indexOf('ccc_consent=' + CONSENT_RAW) !== -1, 'restored exactly');
+	assert.ok(ctx.w.document.cookie.indexOf('crumbguard_consent=' + CONSENT_RAW) !== -1, 'restored exactly');
 	assert.equal(after.indexOf('set_in_none'), -1);
 	assert.equal(after.indexOf('set_in_accepted'), -1);
 	assert.ok(after.indexOf('wp-settings-1') !== -1);
 });
 
-test('ccc_consent set during the run is removed when there was none before', async function () {
+test('crumbguard_consent set during the run is removed when there was none before', async function () {
 	const ctx = admin({
 		onFrame: function (frame, c) {
-			c.w.document.cookie = 'ccc_consent=sneaky; path=/';
+			c.w.document.cookie = 'crumbguard_consent=sneaky; path=/';
 			reply(c.w, frame, {});
 		}
 	});
 	await ctx.run();
-	assert.equal(names(ctx.w).indexOf('ccc_consent'), -1);
+	assert.equal(names(ctx.w).indexOf('crumbguard_consent'), -1);
 });
 
 test('resume skips completed urls', async function () {
@@ -526,7 +526,7 @@ test('all_failed shows the failure message instead of a summary', async function
 test('without onDone the page reloads after the delay, but not after a total failure', async function () {
 	const ok = admin();
 	let reloads = 0;
-	ok.w.CorrectCookieConsentScan.run({
+	ok.w.CrumbguardScan.run({
 		rest: REST, nonce: 'n', l10n: L10N, container: ok.w.document.getElementById('c'), timeout: 80, reloadDelay: 20,
 		reload: function () {
 			reloads++;
@@ -543,7 +543,7 @@ test('without onDone the page reloads after the delay, but not after a total fai
 		}
 	});
 	let badReloads = 0;
-	bad.w.CorrectCookieConsentScan.run({
+	bad.w.CrumbguardScan.run({
 		rest: REST, nonce: 'n', l10n: L10N, container: bad.w.document.getElementById('c'), timeout: 80, reloadDelay: 20,
 		reload: function () {
 			badReloads++;
@@ -556,7 +556,7 @@ test('without onDone the page reloads after the delay, but not after a total fai
 test('a second run call while running is ignored', async function () {
 	const ctx = admin();
 	const first = ctx.run();
-	const second = ctx.w.CorrectCookieConsentScan.run({ rest: REST, nonce: 'n', l10n: L10N, container: ctx.w.document.getElementById('c') });
+	const second = ctx.w.CrumbguardScan.run({ rest: REST, nonce: 'n', l10n: L10N, container: ctx.w.document.getElementById('c') });
 	assert.ok(second && typeof second.then === 'function', 'always returns a promise');
 	assert.equal(await second, null);
 	await first;
@@ -567,9 +567,9 @@ test('a second run call while running is ignored', async function () {
 
 test('run falls back to the localized object', async function () {
 	const ctx = admin();
-	ctx.w.CorrectCookieConsentScanL10n = { rest: REST, nonce: 'loc', strings: L10N };
+	ctx.w.CrumbguardScanL10n = { rest: REST, nonce: 'loc', strings: L10N };
 	await new Promise(function (resolve) {
-		ctx.w.CorrectCookieConsentScan.run({ container: ctx.w.document.getElementById('c'), timeout: 80, onDone: resolve });
+		ctx.w.CrumbguardScan.run({ container: ctx.w.document.getElementById('c'), timeout: 80, onDone: resolve });
 	});
 	assert.equal(ctx.calls[0].init.headers['X-WP-Nonce'], 'loc');
 	assert.match(text(ctx), /Scan complete/);
@@ -586,10 +586,10 @@ function agentPage(opts) {
 	});
 	const dom = new JSDOM('<!doctype html><html><head><script src="https://www.googletagmanager.com/gtag/js?id=G-1"></script></head><body>' +
 		'<iframe src="https://www.youtube.com/embed/x"></iframe>' +
-		'<script type="text/plain" data-ccc-src="https://connect.facebook.net/en_US/fbevents.js" data-ccc-category="marketing"></script>' +
-		'<iframe data-ccc-src="/local/embed" data-ccc-category="marketing"></iframe>' +
+		'<script type="text/plain" data-crumbguard-src="https://connect.facebook.net/en_US/fbevents.js" data-crumbguard-category="marketing"></script>' +
+		'<iframe data-crumbguard-src="/local/embed" data-crumbguard-category="marketing"></iframe>' +
 		'</body></html>', {
-		url: opts.url || ORIGIN + '/about/?x=1&ccc_scan=tok123&ccc_scan_mode=none#frag',
+		url: opts.url || ORIGIN + '/about/?x=1&crumbguard_scan=tok123&crumbguard_scan_mode=none#frag',
 		runScripts: 'dangerously',
 		pretendToBeVisual: true,
 		virtualConsole: vc
@@ -611,10 +611,10 @@ function agentPage(opts) {
 	w.localStorage.setItem('ls1', 'x');
 	w.sessionStorage.setItem('ss1', 'y');
 	if (opts.mode !== undefined) {
-		w.eval('window.CorrectCookieConsentScanMode = ' + JSON.stringify(opts.mode) + ';');
+		w.eval('window.CrumbguardScanMode = ' + JSON.stringify(opts.mode) + ';');
 	}
 	if (opts.config) {
-		w.eval('window.CorrectCookieConsentConfig = ' + JSON.stringify(opts.config) + ';');
+		w.eval('window.CrumbguardConfig = ' + JSON.stringify(opts.config) + ';');
 	}
 	if (opts.perf) {
 		w.performance.getEntriesByType = function (type) {
@@ -627,7 +627,7 @@ function agentPage(opts) {
 			] : [];
 		};
 	}
-	w.eval('window.CorrectCookieConsentScanAgentDelay = 20;');
+	w.eval('window.CrumbguardScanAgentDelay = 20;');
 	w.eval(AGENT);
 	return { w: w, posted: posted, errors: errors };
 }
@@ -641,7 +641,7 @@ test('scan agent strips scan params at once and posts a report after load and th
 	assert.equal(a.posted.length, 1);
 	const m = plain(a.posted[0]);
 	assert.equal(m.origin, ORIGIN);
-	assert.equal(m.data.type, 'ccc-scan-result');
+	assert.equal(m.data.type, 'crumbguard-scan-result');
 	assert.equal(m.data.mode, 'none');
 	assert.equal(m.data.url, ORIGIN + '/about/?x=1#frag');
 	assert.deepEqual(m.data.cookies, ['a', 'b']);

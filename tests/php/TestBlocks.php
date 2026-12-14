@@ -2,10 +2,10 @@
 /**
  * Gutenberg block tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Settings;
+use Crumbguard\Settings;
 
 /**
  * Verifies block registration and server-side rendering.
@@ -26,11 +26,11 @@ class TestBlocks extends WP_UnitTestCase {
 	 */
 	public function test_blocks_registered() {
 		$registry = WP_Block_Type_Registry::get_instance();
-		$this->assertTrue( $registry->is_registered( 'correct-cookie-consent/full-page' ) );
-		$this->assertTrue( $registry->is_registered( 'correct-cookie-consent/cookies-table' ) );
-		$this->assertTrue( wp_script_is( 'correct-cookie-consent-blocks', 'registered' ) );
-		$block = $registry->get_registered( 'correct-cookie-consent/full-page' );
-		$this->assertSame( array( 'correct-cookie-consent-blocks' ), $block->editor_script_handles );
+		$this->assertTrue( $registry->is_registered( 'crumbguard/full-page' ) );
+		$this->assertTrue( $registry->is_registered( 'crumbguard/cookies-table' ) );
+		$this->assertTrue( wp_script_is( 'crumbguard-blocks', 'registered' ) );
+		$block = $registry->get_registered( 'crumbguard/full-page' );
+		$this->assertSame( array( 'crumbguard-blocks' ), $block->editor_script_handles );
 	}
 
 	/**
@@ -39,26 +39,26 @@ class TestBlocks extends WP_UnitTestCase {
 	public function test_full_page_block_render_respects_toggles() {
 		$all = render_block(
 			array(
-				'blockName'    => 'correct-cookie-consent/full-page',
+				'blockName'    => 'crumbguard/full-page',
 				'attrs'        => array(),
 				'innerHTML'    => '',
 				'innerContent' => array(),
 			)
 		);
-		$this->assertStringContainsString( 'ccc-section-legal', $all );
-		$this->assertStringContainsString( 'ccc-section-what', $all );
+		$this->assertStringContainsString( 'crumbguard-section-legal', $all );
+		$this->assertStringContainsString( 'crumbguard-section-what', $all );
 
 		$some = render_block(
 			array(
-				'blockName'    => 'correct-cookie-consent/full-page',
+				'blockName'    => 'crumbguard/full-page',
 				'attrs'        => array( 'showLegal' => false ),
 				'innerHTML'    => '',
 				'innerContent' => array(),
 			)
 		);
-		$this->assertStringNotContainsString( 'ccc-section-legal', $some );
-		$this->assertStringContainsString( 'ccc-section-what', $some );
-		$this->assertStringContainsString( 'wp-block-correct-cookie-consent-full-page', $some );
+		$this->assertStringNotContainsString( 'crumbguard-section-legal', $some );
+		$this->assertStringContainsString( 'crumbguard-section-what', $some );
+		$this->assertStringContainsString( 'wp-block-crumbguard-full-page', $some );
 	}
 
 	/**
@@ -67,13 +67,13 @@ class TestBlocks extends WP_UnitTestCase {
 	public function test_string_false_attribute_hides_section() {
 		$html = render_block(
 			array(
-				'blockName'    => 'correct-cookie-consent/full-page',
+				'blockName'    => 'crumbguard/full-page',
 				'attrs'        => array( 'showLegal' => 'false' ),
 				'innerHTML'    => '',
 				'innerContent' => array(),
 			)
 		);
-		$this->assertStringNotContainsString( 'ccc-section-legal', $html );
+		$this->assertStringNotContainsString( 'crumbguard-section-legal', $html );
 	}
 
 	/**
@@ -81,17 +81,17 @@ class TestBlocks extends WP_UnitTestCase {
 	 */
 	public function test_table_block_render() {
 		$block = array(
-			'blockName'    => 'correct-cookie-consent/cookies-table',
+			'blockName'    => 'crumbguard/cookies-table',
 			'attrs'        => array(),
 			'innerHTML'    => '',
 			'innerContent' => array(),
 		);
 		$html  = render_block( $block );
-		$this->assertStringContainsString( 'wp-block-correct-cookie-consent-cookies-table', $html );
-		$this->assertStringContainsString( 'ccc-decl', $html );
-		$this->assertStringNotContainsString( 'ccc-open-settings', $html );
+		$this->assertStringContainsString( 'wp-block-crumbguard-cookies-table', $html );
+		$this->assertStringContainsString( 'crumbguard-decl', $html );
+		$this->assertStringNotContainsString( 'crumbguard-open-settings', $html );
 
 		$block['attrs'] = array( 'showSettingsLink' => true );
-		$this->assertStringContainsString( 'ccc-open-settings', render_block( $block ) );
+		$this->assertStringContainsString( 'crumbguard-open-settings', render_block( $block ) );
 	}
 }

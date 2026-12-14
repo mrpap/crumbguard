@@ -2,19 +2,19 @@
 /**
  * Class autoloader.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Maps CorrectCookieConsent\Foo_Bar to includes/class-foo-bar.php.
+ * Maps Crumbguard\Foo_Bar to includes/class-foo-bar.php.
  */
 class Autoloader {
 
-	const PREFIX = 'CorrectCookieConsent\\';
+	const PREFIX = 'Crumbguard\\';
 
 	/**
 	 * Register the autoloader.
@@ -42,7 +42,7 @@ class Autoloader {
 			$subdir .= strtolower( $part ) . '/';
 		}
 
-		$file = CORRECT_COOKIE_CONSENT_PATH . 'includes/' . $subdir . 'class-' . strtolower( str_replace( '_', '-', $class ) ) . '.php';
+		$file = CRUMBGUARD_PATH . 'includes/' . $subdir . 'class-' . strtolower( str_replace( '_', '-', $class ) ) . '.php';
 
 		if ( is_readable( $file ) ) {
 			require_once $file;

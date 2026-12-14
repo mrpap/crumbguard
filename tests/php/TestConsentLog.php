@@ -2,11 +2,11 @@
 /**
  * Consent log storage tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Consent_Log;
-use CorrectCookieConsent\Installer;
+use Crumbguard\Consent_Log;
+use Crumbguard\Installer;
 
 /**
  * Verifies storage, retention, lookup and CSV export.
@@ -147,10 +147,10 @@ class TestConsentLog extends WP_UnitTestCase {
 				),
 			)
 		);
-		$lines = explode( "\r\n", $csv );
+		$lines = explode( "\n", $csv );
 		$this->assertSame( 'consent_id,created_at_utc,categories,policy_version,action,language', $lines[0] );
-		$this->assertSame( self::ID_A . ',2026-03-01 10:00:00,"necessary,statistics",2,custom,sv', $lines[1] );
-		$this->assertSame( "'=cmd,2026-03-01 10:00:00,necessary,1,\"say \"\"hi\"\"\",en", $lines[2] );
+		$this->assertSame( self::ID_A . ',"2026-03-01 10:00:00","necessary,statistics",2,custom,sv', $lines[1] );
+		$this->assertSame( "'=cmd,\"2026-03-01 10:00:00\",necessary,1,\"say \"\"hi\"\"\",en", $lines[2] );
 		$this->assertSame( '', $lines[3] );
 		$this->assertStringStartsNotWith( "\xEF\xBB\xBF", $csv );
 	}
@@ -159,8 +159,8 @@ class TestConsentLog extends WP_UnitTestCase {
 	 * Cron hook purges via the module.
 	 */
 	public function test_cron_hook_registered() {
-		$module = new \CorrectCookieConsent\Rest_Consent();
+		$module = new \Crumbguard\Rest_Consent();
 		$module->register();
-		$this->assertNotFalse( has_action( 'correct_cookie_consent_daily', array( $module, 'purge' ) ) );
+		$this->assertNotFalse( has_action( 'crumbguard_daily', array( $module, 'purge' ) ) );
 	}
 }

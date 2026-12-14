@@ -2,13 +2,13 @@
 /**
  * Declaration renderer tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Declaration;
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Item_Repository;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Declaration;
+use Crumbguard\Installer;
+use Crumbguard\Item_Repository;
+use Crumbguard\Settings;
 
 /**
  * Verifies the declaration groups and markup.
@@ -35,8 +35,8 @@ class TestDeclaration extends WP_UnitTestCase {
 		update_option( Settings::OPTION, array() );
 		Settings::set( 'company_name', 'Acme AB' );
 		Settings::set( 'contact_email', 'privacy@example.com' );
-		wp_dequeue_style( 'ccc-declaration' );
-		wp_deregister_style( 'ccc-declaration' );
+		wp_dequeue_style( 'crumbguard-declaration' );
+		wp_deregister_style( 'crumbguard-declaration' );
 	}
 
 	/**
@@ -141,12 +141,12 @@ class TestDeclaration extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Your rights', $html );
 		$this->assertStringContainsString( '<a href="mailto:privacy@example.com">privacy@example.com</a>', $html );
 		$this->assertStringContainsString( 'contact Acme AB at', $html );
-		$this->assertStringContainsString( 'class="ccc-decl ccc-decl-full" data-no-translation', $html );
-		$this->assertStringContainsString( '<div class="ccc-consent-box" data-ccc-consent-status>', $html );
-		$this->assertStringContainsString( '<p class="ccc-consent-text" data-ccc-consent-text></p>', $html );
-		$this->assertStringContainsString( 'data-ccc-action="withdraw"', $html );
-		$this->assertStringContainsString( 'data-ccc-action="change"', $html );
-		$this->assertTrue( wp_style_is( 'ccc-declaration', 'enqueued' ) );
+		$this->assertStringContainsString( 'class="crumbguard-decl crumbguard-decl-full" data-no-translation', $html );
+		$this->assertStringContainsString( '<div class="crumbguard-consent-box" data-crumbguard-consent-status>', $html );
+		$this->assertStringContainsString( '<p class="crumbguard-consent-text" data-crumbguard-consent-text></p>', $html );
+		$this->assertStringContainsString( 'data-crumbguard-action="withdraw"', $html );
+		$this->assertStringContainsString( 'data-crumbguard-action="change"', $html );
+		$this->assertTrue( wp_style_is( 'crumbguard-declaration', 'enqueued' ) );
 
 		Settings::set( 'org_number', '556000-0000' );
 		$this->assertStringContainsString( 'contact Acme AB (org. no. 556000-0000) at', Declaration::render_full_page() );
@@ -158,7 +158,7 @@ class TestDeclaration extends WP_UnitTestCase {
 	public function test_full_page_order() {
 		$html  = Declaration::render_full_page();
 		$last  = -1;
-		$marks = array( 'What are cookies?', 'How Acme AB', 'Cookie declaration', 'How to manage', 'Legal basis', 'Your rights', 'ccc-consent-box' );
+		$marks = array( 'What are cookies?', 'How Acme AB', 'Cookie declaration', 'How to manage', 'Legal basis', 'Your rights', 'crumbguard-consent-box' );
 		foreach ( $marks as $mark ) {
 			$pos = strpos( $html, $mark );
 			$this->assertNotFalse( $pos, $mark );
@@ -171,10 +171,10 @@ class TestDeclaration extends WP_UnitTestCase {
 	 * Hidden sections disappear; the table stays.
 	 */
 	public function test_hide_attribute_removes_section() {
-		$html = do_shortcode( '[correct_cookie_consent_full_page hide="what, manage,consent,bogus"]' );
+		$html = do_shortcode( '[crumbguard_full_page hide="what, manage,consent,bogus"]' );
 		$this->assertStringNotContainsString( 'What are cookies?', $html );
 		$this->assertStringNotContainsString( 'How to manage cookies', $html );
-		$this->assertStringNotContainsString( 'ccc-consent-box', $html );
+		$this->assertStringNotContainsString( 'crumbguard-consent-box', $html );
 		$this->assertStringContainsString( 'Legal basis', $html );
 		$this->assertStringContainsString( 'Cookie declaration', $html );
 	}
@@ -185,13 +185,13 @@ class TestDeclaration extends WP_UnitTestCase {
 	public function test_table_has_no_sections() {
 		$this->add( 'n1', 'necessary' );
 		$html = Declaration::render_table();
-		$this->assertStringContainsString( '<table class="ccc-table">', $html );
+		$this->assertStringContainsString( '<table class="crumbguard-table">', $html );
 		$this->assertStringContainsString( '<th scope="col">Name</th>', $html );
 		$this->assertStringContainsString( 'data-label="Purpose"', $html );
 		$this->assertStringContainsString( '<code>n1</code>', $html );
-		$this->assertStringContainsString( 'class="ccc-group-title"', $html );
+		$this->assertStringContainsString( 'class="crumbguard-group-title"', $html );
 		$this->assertStringNotContainsString( 'What are cookies?', $html );
-		$this->assertStringNotContainsString( 'ccc-consent-box', $html );
+		$this->assertStringNotContainsString( 'crumbguard-consent-box', $html );
 		$this->assertStringNotContainsString( 'Your rights', $html );
 	}
 
@@ -209,18 +209,18 @@ class TestDeclaration extends WP_UnitTestCase {
 	 * The settings link is opt-in.
 	 */
 	public function test_table_settings_link_optional() {
-		$this->assertStringNotContainsString( 'ccc-open-settings', Declaration::render_table() );
+		$this->assertStringNotContainsString( 'crumbguard-open-settings', Declaration::render_table() );
 		$html = Declaration::render_table( array( 'settings_link' => true ) );
-		$this->assertStringContainsString( '<a href="#cookie-settings" class="ccc-open-settings">Change cookie settings</a>', $html );
-		$this->assertStringContainsString( 'ccc-open-settings', do_shortcode( '[correct_cookie_consent_table settings_link="yes"]' ) );
-		$this->assertStringNotContainsString( 'ccc-open-settings', do_shortcode( '[correct_cookie_consent_table]' ) );
+		$this->assertStringContainsString( '<a href="#cookie-settings" class="crumbguard-open-settings">Change cookie settings</a>', $html );
+		$this->assertStringContainsString( 'crumbguard-open-settings', do_shortcode( '[crumbguard_table settings_link="yes"]' ) );
+		$this->assertStringNotContainsString( 'crumbguard-open-settings', do_shortcode( '[crumbguard_table]' ) );
 	}
 
 	/**
 	 * Swedish rendering uses the library's Swedish purposes.
 	 */
 	public function test_swedish_rendering_uses_sv_purposes() {
-		$this->add( 'ccc_consent', 'necessary' );
+		$this->add( 'crumbguard_consent', 'necessary' );
 		add_filter(
 			'locale',
 			static function () {
@@ -250,12 +250,12 @@ class TestDeclaration extends WP_UnitTestCase {
 	 */
 	public function test_full_page_identical_with_and_without_consent_cookie() {
 		$this->add( 'n1', 'necessary' );
-		unset( $_COOKIE['ccc_consent'] );
+		unset( $_COOKIE['crumbguard_consent'] );
 		$without = Declaration::render_full_page() . Declaration::render_table();
 		// phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___COOKIE -- Test input.
-		$_COOKIE['ccc_consent'] = rawurlencode( '{"v":1,"c":["necessary","statistics"],"t":1760000000,"id":"abcdef123456"}' );
-		$with                   = Declaration::render_full_page() . Declaration::render_table();
-		unset( $_COOKIE['ccc_consent'] );
+		$_COOKIE['crumbguard_consent'] = rawurlencode( '{"v":1,"c":["necessary","statistics"],"t":1760000000,"id":"abcdef123456"}' );
+		$with                          = Declaration::render_full_page() . Declaration::render_table();
+		unset( $_COOKIE['crumbguard_consent'] );
 		$this->assertSame( $without, $with );
 	}
 
@@ -303,11 +303,11 @@ class TestDeclaration extends WP_UnitTestCase {
 	 * Before the first scan consent.js is not loaded, so the consent controls are left out.
 	 */
 	public function test_consent_controls_only_when_live() {
-		$this->assertStringContainsString( 'data-ccc-consent-status', Declaration::render_full_page() );
-		$this->assertStringContainsString( 'ccc-open-settings', Declaration::render_table( array( 'settings_link' => true ) ) );
+		$this->assertStringContainsString( 'data-crumbguard-consent-status', Declaration::render_full_page() );
+		$this->assertStringContainsString( 'crumbguard-open-settings', Declaration::render_table( array( 'settings_link' => true ) ) );
 
 		Settings::set( 'last_scan', array() );
-		$this->assertStringNotContainsString( 'data-ccc-consent-status', Declaration::render_full_page() );
-		$this->assertStringNotContainsString( 'ccc-open-settings', Declaration::render_table( array( 'settings_link' => true ) ) );
+		$this->assertStringNotContainsString( 'data-crumbguard-consent-status', Declaration::render_full_page() );
+		$this->assertStringNotContainsString( 'crumbguard-open-settings', Declaration::render_table( array( 'settings_link' => true ) ) );
 	}
 }

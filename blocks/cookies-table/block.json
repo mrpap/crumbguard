@@ -1,12 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "correct-cookie-consent/cookies-table",
+	"name": "crumbguard/cookies-table",
 	"title": "Cookie table",
 	"category": "widgets",
 	"icon": "shield",
 	"description": "The live cookie declaration table.",
-	"textdomain": "correct-cookie-consent",
+	"textdomain": "crumbguard",
 	"attributes": {
 		"showSettingsLink": { "type": "boolean", "default": false }
 	},
@@ -14,5 +14,5 @@
 		"spacing": { "margin": true, "padding": true },
 		"typography": { "fontSize": true }
 	},
-	"editorScript": "correct-cookie-consent-blocks"
+	"editorScript": "crumbguard-blocks"
 }

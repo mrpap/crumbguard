@@ -2,11 +2,11 @@
 /**
  * Library tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Duration;
-use CorrectCookieConsent\Library;
+use Crumbguard\Duration;
+use Crumbguard\Library;
 
 /**
  * Verifies cookie, script, iframe and host matching.
@@ -211,7 +211,7 @@ class TestLibrary extends WP_UnitTestCase {
 		$this->assertSame( 'necessary', $lib->service( 'google-fonts' )['category'] );
 		$this->assertSame( 'statistics', $lib->service( 'google-tag-manager' )['category'] );
 		$this->assertSame( 'marketing', $lib->service( 'google-maps' )['category'] );
-		$this->assertSame( self::d( 1, 'year' ), $lib->match_cookie( 'ccc_consent' )['cookie']['duration'] );
+		$this->assertSame( self::d( 1, 'year' ), $lib->match_cookie( 'crumbguard_consent' )['cookie']['duration'] );
 		$this->assertSame( Library::from_file(), Library::from_file() );
 	}
 
@@ -221,7 +221,7 @@ class TestLibrary extends WP_UnitTestCase {
 	public function test_shipped_library_is_valid() {
 		$categories = array( 'necessary', 'preferences', 'statistics', 'marketing', 'unclassified' );
 		$required   = array(
-			'correct-cookie-consent',
+			'crumbguard',
 			'wordpress',
 			'woocommerce',
 			'wpml',
@@ -276,7 +276,7 @@ class TestLibrary extends WP_UnitTestCase {
 	 * A missing or invalid file is not memoised, so a later request retries, and the overview says so inline.
 	 */
 	public function test_load_failure_retries_and_shows_inline_error() {
-		$path = get_temp_dir() . 'ccc-library-' . wp_generate_password( 8, false ) . '.json';
+		$path = get_temp_dir() . 'crumbguard-library-' . wp_generate_password( 8, false ) . '.json';
 		$this->assertFalse( Library::is_available( $path ) );
 		$this->assertSame( array(), Library::from_file( $path )->services() );
 
@@ -307,10 +307,10 @@ class TestLibrary extends WP_UnitTestCase {
 			'updated'      => false,
 		);
 		ob_start();
-		include CORRECT_COOKIE_CONSENT_PATH . 'templates/admin/overview.php';
+		include CRUMBGUARD_PATH . 'templates/admin/overview.php';
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'Cookie library could not be loaded; blocking of known services is disabled.', $html );
-		$this->assertStringContainsString( 'ccc-inline-error', $html );
+		$this->assertStringContainsString( 'crumbguard-inline-error', $html );
 	}
 
 	/**

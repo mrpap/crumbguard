@@ -5,10 +5,10 @@
  * The update check is the only outbound request this plugin makes. It does
  * nothing until a real repository URL is configured and it never shows notices.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,7 +33,7 @@ class Updater {
 	 * Build the update checker when a real repository is set.
 	 */
 	public function register(): void {
-		$repo = (string) apply_filters( 'correct_cookie_consent_update_repo', CORRECT_COOKIE_CONSENT_UPDATE_REPO );
+		$repo = (string) apply_filters( 'crumbguard_update_repo', CRUMBGUARD_UPDATE_REPO );
 		if ( '' === $repo || false !== strpos( $repo, 'REPLACE_ME' ) ) {
 			return;
 		}
@@ -44,11 +44,11 @@ class Updater {
 		}
 
 		try {
-			$this->checker = $factory::buildUpdateChecker( $repo, CORRECT_COOKIE_CONSENT_FILE, 'correct-cookie-consent' );
+			$this->checker = $factory::buildUpdateChecker( $repo, CRUMBGUARD_FILE, 'crumbguard' );
 			$api           = $this->checker->getVcsApi();
 			if ( $api && method_exists( $api, 'enableReleaseAssets' ) ) {
 				// Only the built zip: GitHub's source archive has no vendor/ and would break the plugin.
-				$api->enableReleaseAssets( '/correct-cookie-consent\.zip$/', self::REQUIRE_RELEASE_ASSETS );
+				$api->enableReleaseAssets( '/crumbguard\.zip$/', self::REQUIRE_RELEASE_ASSETS );
 			}
 			// Updates come from published releases only, never from a bare tag or a branch.
 			$this->checker->addFilter( 'vcs_update_detection_strategies', array( __CLASS__, 'releases_only' ) );

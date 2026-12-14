@@ -2,11 +2,11 @@
 /**
  * Installer tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Item_Repository;
+use Crumbguard\Installer;
+use Crumbguard\Item_Repository;
 
 /**
  * Verifies activation, schema and upgrade routine.
@@ -29,19 +29,19 @@ class TestInstaller extends WP_UnitTestCase {
 	 * Activation schedules the daily cron.
 	 */
 	public function test_activate_schedules_daily_cron() {
-		wp_clear_scheduled_hook( 'correct_cookie_consent_daily' );
+		wp_clear_scheduled_hook( 'crumbguard_daily' );
 		Installer::activate();
-		$this->assertNotFalse( wp_next_scheduled( 'correct_cookie_consent_daily' ) );
+		$this->assertNotFalse( wp_next_scheduled( 'crumbguard_daily' ) );
 	}
 
 	/**
 	 * Upgrade can run repeatedly.
 	 */
 	public function test_maybe_upgrade_is_idempotent() {
-		delete_option( 'correct_cookie_consent_db_version' );
+		delete_option( 'crumbguard_db_version' );
 		Installer::maybe_upgrade();
 		Installer::maybe_upgrade();
-		$this->assertSame( Installer::DB_VERSION, (int) get_option( 'correct_cookie_consent_db_version' ) );
+		$this->assertSame( Installer::DB_VERSION, (int) get_option( 'crumbguard_db_version' ) );
 	}
 
 	/**
@@ -49,14 +49,14 @@ class TestInstaller extends WP_UnitTestCase {
 	 */
 	public function test_deactivate_unschedules_cron_and_clears_sessions() {
 		Installer::activate();
-		set_transient( 'correct_cookie_consent_scan_1', array( 'urls' => array() ), 600 );
-		set_transient( 'correct_cookie_consent_scan_22', array( 'urls' => array() ), 600 );
-		set_transient( 'correct_cookie_consent_policy_page', 5 );
+		set_transient( 'crumbguard_scan_1', array( 'urls' => array() ), 600 );
+		set_transient( 'crumbguard_scan_22', array( 'urls' => array() ), 600 );
+		set_transient( 'crumbguard_policy_page', 5 );
 		Installer::deactivate();
 		$this->assertFalse( wp_next_scheduled( Installer::CRON_HOOK ) );
-		$this->assertFalse( get_transient( 'correct_cookie_consent_scan_1' ) );
-		$this->assertFalse( get_transient( 'correct_cookie_consent_scan_22' ) );
-		$this->assertSame( 5, get_transient( 'correct_cookie_consent_policy_page' ) );
+		$this->assertFalse( get_transient( 'crumbguard_scan_1' ) );
+		$this->assertFalse( get_transient( 'crumbguard_scan_22' ) );
+		$this->assertSame( 5, get_transient( 'crumbguard_policy_page' ) );
 		Installer::activate();
 		$this->assertNotFalse( wp_next_scheduled( Installer::CRON_HOOK ) );
 	}
@@ -65,16 +65,16 @@ class TestInstaller extends WP_UnitTestCase {
 	 * Uninstall removes the update checker's state and cron too.
 	 */
 	public function test_uninstall_removes_update_checker_state() {
-		update_site_option( 'external_updates-correct-cookie-consent', array( 'x' => 1 ) );
+		update_site_option( 'external_updates-crumbguard', array( 'x' => 1 ) );
 		update_option( Item_Repository::FRONTEND_CACHE, array( 'x' => 1 ), false );
-		wp_schedule_event( time() + 60, 'daily', 'puc_cron_check_updates-correct-cookie-consent' );
+		wp_schedule_event( time() + 60, 'daily', 'puc_cron_check_updates-crumbguard' );
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'correct-cookie-consent/correct-cookie-consent.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'crumbguard/crumbguard.php' );
 		}
-		include CORRECT_COOKIE_CONSENT_PATH . 'uninstall.php';
-		$this->assertFalse( get_site_option( 'external_updates-correct-cookie-consent' ) );
+		include CRUMBGUARD_PATH . 'uninstall.php';
+		$this->assertFalse( get_site_option( 'external_updates-crumbguard' ) );
 		$this->assertFalse( get_option( Item_Repository::FRONTEND_CACHE ) );
-		$this->assertFalse( wp_next_scheduled( 'puc_cron_check_updates-correct-cookie-consent' ) );
+		$this->assertFalse( wp_next_scheduled( 'puc_cron_check_updates-crumbguard' ) );
 		Installer::activate();
 	}
 }

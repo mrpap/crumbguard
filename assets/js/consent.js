@@ -1,19 +1,19 @@
 /**
- * Correct Cookie Consent: banner, preferences, activation of blocked content and the public API.
+ * Crumbguard: banner, preferences, activation of blocked content and the public API.
  *
  * ES5 only: this runs on every visitor's page.
  */
 (function (w, d) {
 	'use strict';
 
-	var Core = w.CorrectCookieConsentCore;
-	var cfg = w.CorrectCookieConsentConfig && typeof w.CorrectCookieConsentConfig === 'object' ? w.CorrectCookieConsentConfig : {};
+	var Core = w.CrumbguardCore;
+	var cfg = w.CrumbguardConfig && typeof w.CrumbguardConfig === 'object' ? w.CrumbguardConfig : {};
 	var strings = cfg.strings && typeof cfg.strings === 'object' ? cfg.strings : {};
 	var CATS = Core && Core.CATEGORIES ? Core.CATEGORIES : ['necessary', 'preferences', 'statistics', 'marketing'];
-	var WIDGET_SELECTOR = '.ccc-blocked-widget[data-ccc-category]:not(.ccc-placeholder)';
+	var WIDGET_SELECTOR = '.crumbguard-blocked-widget[data-crumbguard-category]:not(.crumbguard-placeholder)';
 	var SCRIPT_WAIT_MS = 10000;
 	var WIDGET_WAIT_MS = 2000;
-	var RELOAD_FLAG = 'ccc_reloaded';
+	var RELOAD_FLAG = 'crumbguard_reloaded';
 	var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 	var listeners = [];
@@ -34,7 +34,7 @@
 
 	/* 'none' or 'accepted' on scanner requests (config, or the head global), '' otherwise. */
 	function scanMode() {
-		var m = cfg.scanMode || w.CorrectCookieConsentScanMode;
+		var m = cfg.scanMode || w.CrumbguardScanMode;
 		return m === 'none' || m === 'accepted' ? m : '';
 	}
 
@@ -123,8 +123,8 @@
 	/* Categories of content blocked on this page, such as a video box for a category the scan did not see. */
 	function pageCats() {
 		var out = [];
-		each(toArray(d.querySelectorAll('script[data-ccc-category], iframe[data-ccc-category], .ccc-blocked-widget[data-ccc-category]')), function (el) {
-			var cat = el.getAttribute('data-ccc-category');
+		each(toArray(d.querySelectorAll('script[data-crumbguard-category], iframe[data-crumbguard-category], .crumbguard-blocked-widget[data-crumbguard-category]')), function (el) {
+			var cat = el.getAttribute('data-crumbguard-category');
 			if (cat !== 'necessary' && contains(CATS, cat) && !contains(out, cat)) {
 				out.push(cat);
 			}
@@ -178,9 +178,9 @@
 	   near the bottom (such as a video's "Accept and show" button) can be scrolled clear of it. */
 	function bannerRoom() {
 		try {
-			var bn = byId('ccc-banner');
-			var space = byId('ccc-banner-space');
-			var card = bn && !bn.hidden ? bn.querySelector('.ccc-card') || bn : null;
+			var bn = byId('crumbguard-banner');
+			var space = byId('crumbguard-banner-space');
+			var card = bn && !bn.hidden ? bn.querySelector('.crumbguard-card') || bn : null;
 			var vh = w.innerHeight || 0;
 			var rect = card ? card.getBoundingClientRect() : null;
 			// Attached to the bottom edge (within its margin), however tall: card-bottom, bar-bottom and every phone layout but the top ones.
@@ -193,7 +193,7 @@
 			}
 			if (!space) {
 				space = d.createElement('div');
-				space.id = 'ccc-banner-space';
+				space.id = 'crumbguard-banner-space';
 				space.setAttribute('aria-hidden', 'true');
 				d.body.appendChild(space);
 			}
@@ -209,12 +209,12 @@
 		var s = d.createElement('script');
 		each(toArray(old.attributes), function (attr) {
 			var name = attr.name.toLowerCase();
-			if (name === 'type' || name === 'src' || name.indexOf('data-ccc-') === 0) {
+			if (name === 'type' || name === 'src' || name.indexOf('data-crumbguard-') === 0) {
 				return;
 			}
 			s.setAttribute(attr.name, attr.value);
 		});
-		var type = old.getAttribute('data-ccc-type');
+		var type = old.getAttribute('data-crumbguard-type');
 		var own = old.getAttribute('type');
 		if (!type && own && own.toLowerCase() !== 'text/plain') {
 			// The page set a type after the guard neutered the src (e.g. src first, then type = 'module').
@@ -223,7 +223,7 @@
 		if (type) {
 			s.setAttribute('type', type);
 		}
-		var src = old.getAttribute('data-ccc-src');
+		var src = old.getAttribute('data-crumbguard-src');
 		if (src) {
 			s.src = src;
 		} else {
@@ -250,8 +250,8 @@
 			runNext();
 		};
 		try {
-			var cat = old.getAttribute('data-ccc-category');
-			var inert = old.getAttribute('type') === 'text/plain' || (old.hasAttribute('data-ccc-src') && !old.hasAttribute('src'));
+			var cat = old.getAttribute('data-crumbguard-category');
+			var inert = old.getAttribute('type') === 'text/plain' || (old.hasAttribute('data-crumbguard-src') && !old.hasAttribute('src'));
 			if (!inert || !cat || cat === 'necessary' || !isAllowed(cat)) {
 				runNext();
 				return;
@@ -280,18 +280,18 @@
 	}
 
 	function activateScripts(cats) {
-		var found = toArray(d.querySelectorAll('script[type="text/plain"][data-ccc-category]'));
-		var extra = w.CorrectCookieConsentQueue && w.CorrectCookieConsentQueue.length ? toArray(w.CorrectCookieConsentQueue) : [];
+		var found = toArray(d.querySelectorAll('script[type="text/plain"][data-crumbguard-category]'));
+		var extra = w.CrumbguardQueue && w.CrumbguardQueue.length ? toArray(w.CrumbguardQueue) : [];
 		each(extra, function (s) {
 			if (!contains(found, s)) {
 				found.push(s);
 			}
 		});
 		each(found, function (s) {
-			if (s.__cccQueued || !contains(cats, s.getAttribute('data-ccc-category'))) {
+			if (s.__crumbguardQueued || !contains(cats, s.getAttribute('data-crumbguard-category'))) {
 				return;
 			}
-			s.__cccQueued = true;
+			s.__crumbguardQueued = true;
 			queue.push(s);
 		});
 		if (!running) {
@@ -300,25 +300,25 @@
 	}
 
 	function unhide(el) {
-		if (el.__cccPlaceholder && el.__cccPlaceholder.parentNode) {
-			el.__cccPlaceholder.parentNode.removeChild(el.__cccPlaceholder);
+		if (el.__crumbguardPlaceholder && el.__crumbguardPlaceholder.parentNode) {
+			el.__crumbguardPlaceholder.parentNode.removeChild(el.__crumbguardPlaceholder);
 		}
-		el.__cccPlaceholder = null;
-		if (el.__cccHidden) {
-			el.style.display = el.__cccDisplay || '';
-			el.__cccHidden = false;
+		el.__crumbguardPlaceholder = null;
+		if (el.__crumbguardHidden) {
+			el.style.display = el.__crumbguardDisplay || '';
+			el.__crumbguardHidden = false;
 		}
 	}
 
 	function activateIframes(cats) {
-		each(toArray(d.querySelectorAll('iframe[data-ccc-src][data-ccc-category]')), function (el) {
-			if (!contains(cats, el.getAttribute('data-ccc-category'))) {
+		each(toArray(d.querySelectorAll('iframe[data-crumbguard-src][data-crumbguard-category]')), function (el) {
+			if (!contains(cats, el.getAttribute('data-crumbguard-category'))) {
 				return;
 			}
-			var src = el.getAttribute('data-ccc-src');
-			el.removeAttribute('data-ccc-src');
+			var src = el.getAttribute('data-crumbguard-src');
+			el.removeAttribute('data-crumbguard-src');
 			if (el.classList) {
-				el.classList.remove('ccc-blocked-embed');
+				el.classList.remove('crumbguard-blocked-embed');
 			}
 			unhide(el);
 			el.src = src;
@@ -328,12 +328,12 @@
 	/* Elementor's own init runs on page load; only a choice made in this page view needs the handler and the fallback. */
 	function activateWidgets(cats, byVisitor) {
 		each(toArray(d.querySelectorAll(WIDGET_SELECTOR)), function (el) {
-			if (!contains(cats, el.getAttribute('data-ccc-category'))) {
+			if (!contains(cats, el.getAttribute('data-crumbguard-category'))) {
 				return;
 			}
 			unhide(el);
 			if (el.classList) {
-				el.classList.remove('ccc-blocked-widget');
+				el.classList.remove('crumbguard-blocked-widget');
 			}
 			if (!byVisitor) {
 				return;
@@ -405,7 +405,7 @@
 	function icon() {
 		var ns = 'http://www.w3.org/2000/svg';
 		var svg = d.createElementNS(ns, 'svg');
-		svg.setAttribute('class', 'ccc-ph-icon');
+		svg.setAttribute('class', 'crumbguard-ph-icon');
 		svg.setAttribute('viewBox', '0 0 24 24');
 		svg.setAttribute('fill', 'none');
 		svg.setAttribute('stroke', 'currentColor');
@@ -428,10 +428,10 @@
 	}
 
 	function placeholderFor(el, isWidget) {
-		if (el.__cccPlaceholder || !el.parentNode) {
+		if (el.__crumbguardPlaceholder || !el.parentNode) {
 			return;
 		}
-		var cat = el.getAttribute('data-ccc-category');
+		var cat = el.getAttribute('data-crumbguard-category');
 		if (!cat || cat === 'necessary' || isAllowed(cat)) {
 			return;
 		}
@@ -439,12 +439,12 @@
 		if (!texts) {
 			return;
 		}
-		var url = isWidget ? widgetUrl(el) : safeUrl(el.getAttribute('data-ccc-src') || '');
-		var label = el.getAttribute('data-ccc-label') || hostLabel(url);
+		var url = isWidget ? widgetUrl(el) : safeUrl(el.getAttribute('data-crumbguard-src') || '');
+		var label = el.getAttribute('data-crumbguard-label') || hostLabel(url);
 
 		var ph = d.createElement('div');
-		ph.className = 'ccc-placeholder ' + (isWidget ? 'ccc-blocked-widget' : 'ccc-blocked-embed');
-		ph.setAttribute('data-ccc-placeholder', cat);
+		ph.className = 'crumbguard-placeholder ' + (isWidget ? 'crumbguard-blocked-widget' : 'crumbguard-blocked-embed');
+		ph.setAttribute('data-crumbguard-placeholder', cat);
 		if (!isWidget) {
 			var wd = parseInt(el.getAttribute('width'), 10);
 			var ht = parseInt(el.getAttribute('height'), 10);
@@ -458,15 +458,15 @@
 		ph.appendChild(icon());
 
 		var p = d.createElement('p');
-		p.className = 'ccc-ph-text';
+		p.className = 'crumbguard-ph-text';
 		p.textContent = fill(texts.text, label);
 		ph.appendChild(p);
 
 		var actions = d.createElement('div');
-		actions.className = 'ccc-ph-actions';
+		actions.className = 'crumbguard-ph-actions';
 		var btn = d.createElement('button');
 		btn.type = 'button';
-		btn.className = 'ccc-ph-accept';
+		btn.className = 'crumbguard-ph-accept';
 		btn.textContent = fill(texts.accept, label);
 		btn.addEventListener('click', function (e) {
 			e.preventDefault();
@@ -479,7 +479,7 @@
 		actions.appendChild(btn);
 		if (url) {
 			var a = d.createElement('a');
-			a.className = 'ccc-ph-open';
+			a.className = 'crumbguard-ph-open';
 			a.href = url;
 			a.target = '_blank';
 			a.rel = 'noopener noreferrer';
@@ -489,14 +489,14 @@
 		ph.appendChild(actions);
 
 		el.parentNode.insertBefore(ph, el.nextSibling);
-		el.__cccPlaceholder = ph;
-		el.__cccDisplay = el.style.display;
-		el.__cccHidden = true;
+		el.__crumbguardPlaceholder = ph;
+		el.__crumbguardDisplay = el.style.display;
+		el.__crumbguardHidden = true;
 		el.style.display = 'none';
 	}
 
 	function renderPlaceholders() {
-		each(toArray(d.querySelectorAll('iframe[data-ccc-src][data-ccc-category]')), function (el) {
+		each(toArray(d.querySelectorAll('iframe[data-crumbguard-src][data-crumbguard-category]')), function (el) {
 			placeholderFor(el, false);
 		});
 		each(toArray(d.querySelectorAll(WIDGET_SELECTOR)), function (el) {
@@ -552,12 +552,12 @@
 	function renderStatus() {
 		var c = current();
 		var text = statusText(c);
-		each(toArray(d.querySelectorAll('[data-ccc-consent-status]')), function (box) {
-			var target = box.querySelector('[data-ccc-consent-text]');
+		each(toArray(d.querySelectorAll('[data-crumbguard-consent-status]')), function (box) {
+			var target = box.querySelector('[data-crumbguard-consent-text]');
 			if (!target) {
 				target = d.createElement('p');
-				target.className = 'ccc-consent-text';
-				target.setAttribute('data-ccc-consent-text', '');
+				target.className = 'crumbguard-consent-text';
+				target.setAttribute('data-crumbguard-consent-text', '');
 				var heading = box.querySelector('h1, h2, h3, h4, h5, h6');
 				if (heading && heading.parentNode === box) {
 					box.insertBefore(target, heading.nextSibling);
@@ -567,18 +567,18 @@
 			}
 			target.textContent = text;
 			var declinedText = declinedLine(c);
-			var declined = box.querySelector('[data-ccc-consent-declined]');
+			var declined = box.querySelector('[data-crumbguard-consent-declined]');
 			if (!declined && declinedText) {
 				declined = d.createElement('p');
-				declined.className = 'ccc-consent-declined';
-				declined.setAttribute('data-ccc-consent-declined', '');
+				declined.className = 'crumbguard-consent-declined';
+				declined.setAttribute('data-crumbguard-consent-declined', '');
 				target.parentNode.insertBefore(declined, target.nextSibling);
 			}
 			if (declined) {
 				declined.textContent = declinedText;
 				declined.hidden = !declinedText;
 			}
-			box.setAttribute('data-ccc-state', c ? 'given' : 'none');
+			box.setAttribute('data-crumbguard-state', c ? 'given' : 'none');
 		});
 	}
 
@@ -595,22 +595,22 @@
 	}
 
 	function syncCheckboxes() {
-		var modal = byId('ccc-modal');
+		var modal = byId('crumbguard-modal');
 		if (!modal) {
 			return;
 		}
 		var cats = allowedCats(current());
 		var used = choosableCats();
 		var site = usedCats();
-		each(toArray(modal.querySelectorAll('input[type="checkbox"][data-ccc-category]')), function (box) {
-			var cat = box.getAttribute('data-ccc-category');
+		each(toArray(modal.querySelectorAll('input[type="checkbox"][data-crumbguard-category]')), function (box) {
+			var cat = box.getAttribute('data-crumbguard-category');
 			if (cat !== 'necessary' && contains(used, cat) && !contains(site, cat) && box.disabled) {
 				// Not in use site-wide, but this page has content for it (or the visitor granted it): make it choosable.
 				box.disabled = false;
-				var row = closest(box, '.ccc-cat');
+				var row = closest(box, '.crumbguard-cat');
 				if (row) {
-					row.classList.remove('ccc-cat-unused');
-					each(toArray(row.querySelectorAll('.ccc-cat-note, .ccc-cat-pill-unused')), hide);
+					row.classList.remove('crumbguard-cat-unused');
+					each(toArray(row.querySelectorAll('.crumbguard-cat-note, .crumbguard-cat-pill-unused')), hide);
 				}
 			}
 			box.checked = cat === 'necessary' || (contains(used, cat) && contains(cats, cat));
@@ -619,7 +619,7 @@
 
 	function open() {
 		try {
-			var modal = byId('ccc-modal');
+			var modal = byId('crumbguard-modal');
 			if (!modal) {
 				return;
 			}
@@ -627,7 +627,7 @@
 				opener = d.activeElement && d.activeElement !== d.body ? d.activeElement : null;
 			}
 			syncCheckboxes();
-			hide(byId('ccc-banner'));
+			hide(byId('crumbguard-banner'));
 			show(modal);
 			var list = focusables(modal);
 			if (list.length) {
@@ -645,32 +645,32 @@
 			target.focus();
 			return;
 		}
-		var btn = byId('ccc-settings-button');
+		var btn = byId('crumbguard-settings-button');
 		if (btn && !btn.hidden) {
 			btn.focus();
 		}
 	}
 
 	function closeModal() {
-		var modal = byId('ccc-modal');
+		var modal = byId('crumbguard-modal');
 		if (!modal || modal.hidden) {
 			return;
 		}
 		hide(modal);
 		if (!current()) {
-			show(byId('ccc-banner'));
+			show(byId('crumbguard-banner'));
 			bannerRoom();
 		}
 		restoreFocus();
 	}
 
 	function chosenUi() {
-		hide(byId('ccc-banner'));
+		hide(byId('crumbguard-banner'));
 		bannerRoom();
-		var modal = byId('ccc-modal');
+		var modal = byId('crumbguard-modal');
 		var wasOpen = modal && !modal.hidden;
 		hide(modal);
-		show(byId('ccc-settings-button'));
+		show(byId('crumbguard-settings-button'));
 		renderStatus();
 		if (wasOpen) {
 			restoreFocus();
@@ -697,7 +697,7 @@
 
 	function onKeydown(e) {
 		try {
-			var modal = byId('ccc-modal');
+			var modal = byId('crumbguard-modal');
 			if (!modal || modal.hidden) {
 				return;
 			}
@@ -716,10 +716,10 @@
 	function checkedCategories() {
 		var out = ['necessary'];
 		var used = choosableCats();
-		var modal = byId('ccc-modal');
+		var modal = byId('crumbguard-modal');
 		if (modal) {
-			each(toArray(modal.querySelectorAll('input[type="checkbox"][data-ccc-category]')), function (box) {
-				var cat = box.getAttribute('data-ccc-category');
+			each(toArray(modal.querySelectorAll('input[type="checkbox"][data-crumbguard-category]')), function (box) {
+				var cat = box.getAttribute('data-crumbguard-category');
 				if (box.checked && !box.disabled && contains(used, cat) && !contains(out, cat)) {
 					out.push(cat);
 				}
@@ -731,9 +731,9 @@
 	function onClick(e) {
 		try {
 			var target = e.target;
-			var el = closest(target, '[data-ccc-action]');
+			var el = closest(target, '[data-crumbguard-action]');
 			if (el) {
-				var action = el.getAttribute('data-ccc-action');
+				var action = el.getAttribute('data-crumbguard-action');
 				if (action === 'accept-all') {
 					e.preventDefault();
 					// The categories the site uses, plus any the visitor already granted (for example on a video box).
@@ -756,7 +756,7 @@
 				}
 				return;
 			}
-			if (closest(target, '#ccc-settings-button, .ccc-open-settings, a[href="#cookie-settings"]')) {
+			if (closest(target, '#crumbguard-settings-button, .crumbguard-open-settings, a[href="#cookie-settings"]')) {
 				e.preventDefault();
 				open();
 			}
@@ -894,10 +894,10 @@
 		var detail = { consent: c, categories: c.c.slice(0), action: action, previous: previous };
 		var ev;
 		try {
-			ev = new w.CustomEvent('ccc:consent-changed', { detail: detail });
+			ev = new w.CustomEvent('crumbguard:consent-changed', { detail: detail });
 		} catch (e) {
 			ev = d.createEvent('CustomEvent');
-			ev.initCustomEvent('ccc:consent-changed', false, false, detail);
+			ev.initCustomEvent('crumbguard:consent-changed', false, false, detail);
 		}
 		d.dispatchEvent(ev);
 		each(listeners.slice(0), function (cb) {
@@ -1042,9 +1042,9 @@
 			var c = current();
 			if (c) {
 				activate(c.c, false);
-				show(byId('ccc-settings-button'));
+				show(byId('crumbguard-settings-button'));
 			} else {
-				show(byId('ccc-banner'));
+				show(byId('crumbguard-banner'));
 				bannerRoom();
 				// Again once the entrance animation has settled, and whenever the window changes size.
 				w.setTimeout(bannerRoom, 700);
@@ -1060,7 +1060,7 @@
 		}
 	}
 
-	w.CorrectCookieConsent = {
+	w.Crumbguard = {
 		open: open,
 		getConsent: getConsent,
 		setConsent: setConsent,
@@ -1073,7 +1073,7 @@
 	try {
 		d.addEventListener('click', onClick);
 		d.addEventListener('keydown', onKeydown);
-		d.addEventListener('ccc:blocked', function (e) {
+		d.addEventListener('crumbguard:blocked', function (e) {
 			try {
 				var el = e.detail && e.detail.element;
 				if (ready && !scanMode() && el && el.tagName === 'IFRAME') {

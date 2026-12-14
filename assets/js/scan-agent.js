@@ -1,5 +1,5 @@
 /**
- * Correct Cookie Consent scan agent: runs only in scan mode, inside the admin's hidden scan iframe.
+ * Crumbguard scan agent: runs only in scan mode, inside the admin's hidden scan iframe.
  *
  * Reports cookie names, storage keys and resources ({url, type}) to the parent admin page. ES5 only.
  */
@@ -8,16 +8,16 @@
 
 	var DELAY_MS = 4000;
 	var MAX_ITEMS = 500;
-	var SCAN_PARAMS = ['ccc_scan', 'ccc_scan_mode'];
+	var SCAN_PARAMS = ['crumbguard_scan', 'crumbguard_scan_mode'];
 
 	function mode() {
-		var cfg = w.CorrectCookieConsentConfig && typeof w.CorrectCookieConsentConfig === 'object' ? w.CorrectCookieConsentConfig : {};
-		var m = w.CorrectCookieConsentScanMode || cfg.scanMode;
+		var cfg = w.CrumbguardConfig && typeof w.CrumbguardConfig === 'object' ? w.CrumbguardConfig : {};
+		var m = w.CrumbguardScanMode || cfg.scanMode;
 		return m === 'none' || m === 'accepted' ? m : '';
 	}
 
 	function delay() {
-		var ms = w.CorrectCookieConsentScanAgentDelay;
+		var ms = w.CrumbguardScanAgentDelay;
 		return typeof ms === 'number' && ms >= 0 && ms < DELAY_MS ? ms : DELAY_MS;
 	}
 
@@ -133,11 +133,11 @@
 		var out = [];
 		var i;
 		try {
-			var els = d.querySelectorAll('script[src], iframe[src], [data-ccc-src]');
+			var els = d.querySelectorAll('script[src], iframe[src], [data-crumbguard-src]');
 			for (i = 0; i < els.length; i++) {
 				var type = String(els[i].tagName).toLowerCase() === 'iframe' ? 'iframe' : 'script';
 				pushResource(out, absolute(els[i].getAttribute('src')), type);
-				pushResource(out, absolute(els[i].getAttribute('data-ccc-src')), type);
+				pushResource(out, absolute(els[i].getAttribute('data-crumbguard-src')), type);
 			}
 		} catch (e) {
 			// keep going with what Resource Timing tells us
@@ -164,7 +164,7 @@
 			storageKeys(storage, 'localStorage');
 			storageKeys(storage, 'sessionStorage');
 			w.parent.postMessage({
-				type: 'ccc-scan-result',
+				type: 'crumbguard-scan-result',
 				url: w.location.href,
 				mode: m,
 				cookies: cookies(),

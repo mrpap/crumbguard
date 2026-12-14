@@ -2,12 +2,12 @@
 /**
  * Scan REST tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Installer;
-use CorrectCookieConsent\Rest_Scan;
-use CorrectCookieConsent\Scanner;
+use Crumbguard\Installer;
+use Crumbguard\Rest_Scan;
+use Crumbguard\Scanner;
 
 /**
  * Verifies the admin-only scan endpoints.
@@ -51,7 +51,7 @@ class TestRestScan extends WP_UnitTestCase {
 	 * @return WP_REST_Response
 	 */
 	private function post( string $route, array $params = array() ) {
-		$request = new WP_REST_Request( 'POST', '/correct-cookie-consent/v1/' . $route );
+		$request = new WP_REST_Request( 'POST', '/crumbguard/v1/' . $route );
 		$request->set_header( 'Content-Type', 'application/json' );
 		$request->set_body( wp_json_encode( $params ) );
 		return rest_get_server()->dispatch( $request );

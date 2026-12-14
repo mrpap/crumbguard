@@ -2,17 +2,17 @@
 /**
  * Blocker and context tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
 // phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript -- HTML fixtures, not enqueued assets.
 
-use CorrectCookieConsent\Blocker;
-use CorrectCookieConsent\Blocking_Rules;
-use CorrectCookieConsent\Context;
-use CorrectCookieConsent\Html_Rewriter;
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Blocker;
+use Crumbguard\Blocking_Rules;
+use Crumbguard\Context;
+use Crumbguard\Html_Rewriter;
+use Crumbguard\Library;
+use Crumbguard\Settings;
 
 /**
  * Verifies output buffering and front-end detection.
@@ -60,10 +60,10 @@ class TestBlocker extends WP_UnitTestCase {
 		$out    .= $blocker->filter_output( '</head><body><script src="https://www.googletagmanager.com/gtag/js?id=G-1"></script><scr', PHP_OUTPUT_HANDLER_FLUSH );
 		$out    .= $blocker->filter_output( 'ipt src="https://static.hotjar.com/c/hotjar.js"></script><script>gtag(\'config\',', PHP_OUTPUT_HANDLER_FLUSH );
 		$out    .= $blocker->filter_output( '\'G-1\');</script><iframe src="https://www.youtube.com/embed/x"></iframe></body></html>', PHP_OUTPUT_HANDLER_FINAL );
-		$this->assertSame( 4, substr_count( $out, 'data-ccc-category=' ), $out );
+		$this->assertSame( 4, substr_count( $out, 'data-crumbguard-category=' ), $out );
 		$this->assertSame( 3, substr_count( $out, 'type="text/plain"' ) );
-		$this->assertStringContainsString( 'data-ccc-src="https://static.hotjar.com/c/hotjar.js"', $out );
-		$this->assertStringContainsString( 'data-ccc-src="https://www.youtube.com/embed/x"', $out );
+		$this->assertStringContainsString( 'data-crumbguard-src="https://static.hotjar.com/c/hotjar.js"', $out );
+		$this->assertStringContainsString( 'data-crumbguard-src="https://www.youtube.com/embed/x"', $out );
 		$this->assertStringEndsWith( '</body></html>', $out );
 
 		$next = $blocker->filter_output( '<script src="https://www.googletagmanager.com/gtag/js?id=G-1"></script>', PHP_OUTPUT_HANDLER_FINAL );
@@ -203,18 +203,48 @@ class TestBlocker extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The buffer starts only on front-end pages.
+	 * Only front-end pages hook into the template output buffer; the plugin never opens a buffer itself.
 	 */
-	public function test_start_buffers_only_frontend() {
-		$this->go_to( get_feed_link() );
+	public function test_start_hooks_template_buffer_only_frontend() {
 		$level = ob_get_level();
-		$this->blocker()->start();
-		$this->assertSame( $level, ob_get_level() );
+
+		$this->go_to( get_feed_link() );
+		$blocker = $this->blocker();
+		$blocker->start();
+		$this->assertFalse( has_filter( 'wp_template_enhancement_output_buffer', array( $blocker, 'filter_page' ) ) );
 
 		$this->go_to( home_url( '/' ) );
+		$blocker->start();
+		$this->assertSame( 10, has_filter( 'wp_template_enhancement_output_buffer', array( $blocker, 'filter_page' ) ) );
+		$this->assertTrue( wp_should_output_buffer_template_for_enhancement() );
+		$this->assertSame( $level, ob_get_level() );
+
+		remove_filter( 'wp_template_enhancement_output_buffer', array( $blocker, 'filter_page' ) );
+		remove_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_true', PHP_INT_MAX );
+	}
+
+	/**
+	 * The buffer is forced on even when a site turns it off.
+	 */
+	public function test_start_overrides_buffer_opt_out() {
+		add_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_false' );
+		$this->go_to( home_url( '/' ) );
 		$this->blocker()->start();
-		$this->assertSame( $level + 1, ob_get_level() );
-		ob_end_clean();
+		$this->assertTrue( wp_should_output_buffer_template_for_enhancement() );
+		remove_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_false' );
+		remove_filter( 'wp_should_output_buffer_template_for_enhancement', '__return_true', PHP_INT_MAX );
+	}
+
+	/**
+	 * The page filter rewrites a whole page, even after an earlier page left state behind.
+	 */
+	public function test_filter_page_rewrites_whole_page() {
+		$blocker = $this->blocker();
+		$page    = '<!DOCTYPE html><html><head></head><body><iframe src="https://www.youtube.com/embed/x"></iframe></body></html>';
+		$blocker->filter_output( '<html><body><scr', PHP_OUTPUT_HANDLER_START );
+		$out = $blocker->filter_page( $page );
+		$this->assertStringNotContainsString( '<scr<!DOCTYPE', $out );
+		$this->assertStringContainsString( 'data-crumbguard-src="https://www.youtube.com/embed/x"', $out );
 	}
 
 	/**

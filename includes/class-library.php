@@ -2,10 +2,10 @@
 /**
  * Known services and cookies.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-namespace CorrectCookieConsent;
+namespace Crumbguard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -95,7 +95,7 @@ class Library {
 	 */
 	public static function from_file( ?string $path = null ): Library {
 		if ( null === $path ) {
-			$path = CORRECT_COOKIE_CONSENT_PATH . 'data/library.json';
+			$path = CRUMBGUARD_PATH . 'data/library.json';
 		}
 		if ( isset( self::$loaded[ $path ] ) ) {
 			return self::$loaded[ $path ];

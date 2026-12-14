@@ -2,11 +2,11 @@
 /**
  * Swedish translation tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
-use CorrectCookieConsent\Duration;
-use CorrectCookieConsent\Texts;
+use Crumbguard\Duration;
+use Crumbguard\Texts;
 
 /**
  * Verifies that the bundled sv_SE translation loads and matches the approved copy.
@@ -44,8 +44,8 @@ class TestTranslations extends WP_UnitTestCase {
 		$this->assertTrue( switch_to_locale( 'sv_SE' ) );
 		// The test copy of the plugin is not under WP_PLUGIN_DIR, so load_plugin_textdomain()'s
 		// relative path cannot resolve here; load the bundled file directly instead.
-		unload_textdomain( 'correct-cookie-consent' );
-		$this->assertTrue( load_textdomain( 'correct-cookie-consent', CORRECT_COOKIE_CONSENT_PATH . 'languages/correct-cookie-consent-sv_SE.mo', 'sv_SE' ) );
+		unload_textdomain( 'crumbguard' );
+		$this->assertTrue( load_textdomain( 'crumbguard', CRUMBGUARD_PATH . 'languages/crumbguard-sv_SE.mo', 'sv_SE' ) );
 	}
 
 	/**
@@ -55,7 +55,7 @@ class TestTranslations extends WP_UnitTestCase {
 		restore_previous_locale();
 		$GLOBALS['wp_locale_switcher'] = $this->original_switcher;
 		remove_filter( 'get_available_languages', array( $this, 'add_swedish' ) );
-		unload_textdomain( 'correct-cookie-consent' );
+		unload_textdomain( 'crumbguard' );
 		parent::tear_down();
 	}
 
@@ -122,6 +122,6 @@ class TestTranslations extends WP_UnitTestCase {
 	 */
 	public function test_admin_string_swedish() {
 		// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment -- plain string.
-		$this->assertSame( 'Skanna webbplatsen igen', __( 'Rescan website', 'correct-cookie-consent' ) );
+		$this->assertSame( 'Skanna webbplatsen igen', __( 'Rescan website', 'crumbguard' ) );
 	}
 }

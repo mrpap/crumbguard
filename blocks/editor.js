@@ -23,7 +23,7 @@
 			var blockProps = wp.blockEditor.useBlockProps();
 			var preview = ServerSideRender ?
 				el( ServerSideRender, { block: name, attributes: props.attributes } ) :
-				el( 'p', {}, __( 'Preview unavailable in this editor.', 'correct-cookie-consent' ) );
+				el( 'p', {}, __( 'Preview unavailable in this editor.', 'crumbguard' ) );
 			return el(
 				'div',
 				blockProps,
@@ -33,23 +33,23 @@
 		};
 	}
 
-	wp.blocks.registerBlockType( 'correct-cookie-consent/full-page', {
-		edit: makeEdit( 'correct-cookie-consent/full-page', __( 'Sections', 'correct-cookie-consent' ), [
-			{ attr: 'showWhat', label: __( 'What are cookies', 'correct-cookie-consent' ) },
-			{ attr: 'showHow', label: __( 'How we use cookies', 'correct-cookie-consent' ) },
-			{ attr: 'showManage', label: __( 'Managing cookies', 'correct-cookie-consent' ) },
-			{ attr: 'showLegal', label: __( 'Legal basis', 'correct-cookie-consent' ) },
-			{ attr: 'showRights', label: __( 'Your rights', 'correct-cookie-consent' ) },
-			{ attr: 'showConsent', label: __( 'Your consent', 'correct-cookie-consent' ) }
+	wp.blocks.registerBlockType( 'crumbguard/full-page', {
+		edit: makeEdit( 'crumbguard/full-page', __( 'Sections', 'crumbguard' ), [
+			{ attr: 'showWhat', label: __( 'What are cookies', 'crumbguard' ) },
+			{ attr: 'showHow', label: __( 'How we use cookies', 'crumbguard' ) },
+			{ attr: 'showManage', label: __( 'Managing cookies', 'crumbguard' ) },
+			{ attr: 'showLegal', label: __( 'Legal basis', 'crumbguard' ) },
+			{ attr: 'showRights', label: __( 'Your rights', 'crumbguard' ) },
+			{ attr: 'showConsent', label: __( 'Your consent', 'crumbguard' ) }
 		] ),
 		save: function () {
 			return null;
 		}
 	} );
 
-	wp.blocks.registerBlockType( 'correct-cookie-consent/cookies-table', {
-		edit: makeEdit( 'correct-cookie-consent/cookies-table', __( 'Settings', 'correct-cookie-consent' ), [
-			{ attr: 'showSettingsLink', label: __( 'Show link to change settings', 'correct-cookie-consent' ) }
+	wp.blocks.registerBlockType( 'crumbguard/cookies-table', {
+		edit: makeEdit( 'crumbguard/cookies-table', __( 'Settings', 'crumbguard' ), [
+			{ attr: 'showSettingsLink', label: __( 'Show link to change settings', 'crumbguard' ) }
 		] ),
 		save: function () {
 			return null;

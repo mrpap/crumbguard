@@ -2,16 +2,16 @@
 /**
  * Head script tests.
  *
- * @package CorrectCookieConsent
+ * @package Crumbguard
  */
 
 // phpcs:disable WordPress.WP.EnqueuedResources.NonEnqueuedScript -- HTML fixtures, not enqueued assets.
 
-use CorrectCookieConsent\Blocking_Rules;
-use CorrectCookieConsent\Context;
-use CorrectCookieConsent\Head_Script;
-use CorrectCookieConsent\Library;
-use CorrectCookieConsent\Settings;
+use Crumbguard\Blocking_Rules;
+use Crumbguard\Context;
+use Crumbguard\Head_Script;
+use Crumbguard\Library;
+use Crumbguard\Settings;
 
 /**
  * Verifies the inline head script.
@@ -22,7 +22,7 @@ class TestHeadScript extends WP_UnitTestCase {
 	 * Clean up.
 	 */
 	public function tear_down() {
-		unset( $_COOKIE['ccc_consent'] );
+		unset( $_COOKIE['crumbguard_consent'] );
 		Context::set_scan_mode_override( null );
 		parent::tear_down();
 	}
@@ -49,19 +49,28 @@ class TestHeadScript extends WP_UnitTestCase {
 	 */
 	public function test_head_script_contains_consent_default_and_ignore_attr() {
 		$out = $this->head()->render();
-		$this->assertStringStartsWith( '<script data-ccc-ignore data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1" nowprocket>', $out );
+		$this->assertStringStartsWith( '<script', $out );
+		$p = new \WP_HTML_Tag_Processor( $out );
+		$this->assertTrue( $p->next_tag( 'script' ) );
+		$this->assertSame( 'crumbguard-head-js', $p->get_attribute( 'id' ) );
+		$this->assertNotNull( $p->get_attribute( 'data-crumbguard-ignore' ) );
+		$this->assertSame( 'false', $p->get_attribute( 'data-cfasync' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-optimize' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-defer' ) );
+		$this->assertSame( '1', $p->get_attribute( 'data-no-minify' ) );
+		$this->assertNotNull( $p->get_attribute( 'nowprocket' ) );
 		$this->assertStringEndsWith( "</script>\n", $out );
 		$this->assertSame( 1, substr_count( $out, '<script' ) );
 		$default = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
 			. "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});\n"
 			. "gtag('set','ads_data_redaction',true);";
 		$this->assertStringContainsString( $default, $out );
-		$this->assertStringContainsString( 'window.CorrectCookieConsentRules = [', $out );
-		$this->assertStringContainsString( '"p":"googletagmanager.com/gtag/js"', $out );
+		$this->assertStringContainsString( 'window.CrumbguardRules = [', $out );
+		$this->assertStringContainsString( '"p":"googletagmanager.com\\/gtag\\/js"', $out );
 
-		$rules_pos   = strpos( $out, 'window.CorrectCookieConsentRules' );
+		$rules_pos   = strpos( $out, 'window.CrumbguardRules' );
 		$default_pos = strpos( $out, "gtag('consent','default'" );
-		$guard_pos   = strpos( $out, 'Correct Cookie Consent guard' );
+		$guard_pos   = strpos( $out, 'Crumbguard guard' );
 		$this->assertNotFalse( $guard_pos );
 		$this->assertLessThan( $default_pos, $rules_pos );
 		$this->assertLessThan( $guard_pos, $default_pos );
@@ -73,9 +82,9 @@ class TestHeadScript extends WP_UnitTestCase {
 	public function test_head_script_prints_consent_version_before_guard() {
 		Settings::set( 'consent_version', 7 );
 		$out         = $this->head()->render();
-		$version_pos = strpos( $out, 'window.CorrectCookieConsentVersion = 7;' );
+		$version_pos = strpos( $out, 'window.CrumbguardVersion = 7;' );
 		$this->assertNotFalse( $version_pos );
-		$this->assertLessThan( strpos( $out, 'Correct Cookie Consent guard' ), $version_pos );
+		$this->assertLessThan( strpos( $out, 'Crumbguard guard' ), $version_pos );
 		delete_option( Settings::OPTION );
 	}
 
@@ -102,8 +111,8 @@ class TestHeadScript extends WP_UnitTestCase {
 	 * Identical with and without a consent cookie.
 	 */
 	public function test_head_script_identical_with_and_without_consent_cookie() {
-		$without                = $this->head()->render();
-		$_COOKIE['ccc_consent'] = rawurlencode( wp_json_encode( array( 'categories' => array( 'necessary', 'statistics', 'marketing' ) ) ) );
+		$without                       = $this->head()->render();
+		$_COOKIE['crumbguard_consent'] = rawurlencode( wp_json_encode( array( 'categories' => array( 'necessary', 'statistics', 'marketing' ) ) ) );
 		$this->assertSame( $without, $this->head()->render() );
 	}
 
@@ -132,14 +141,14 @@ class TestHeadScript extends WP_UnitTestCase {
 	 */
 	public function test_scan_mode_line_only_in_scan_mode() {
 		$normal = $this->head()->render();
-		$this->assertStringNotContainsString( "window.CorrectCookieConsentScanMode='", $normal );
+		$this->assertStringNotContainsString( "window.CrumbguardScanMode='", $normal );
 
 		foreach ( array( 'none', 'accepted' ) as $mode ) {
 			Context::set_scan_mode_override( $mode );
 			$out  = $this->head()->render();
-			$line = "window.CorrectCookieConsentScanMode='" . $mode . "';";
+			$line = "window.CrumbguardScanMode='" . $mode . "';";
 			$this->assertSame( 1, substr_count( $out, $line ) );
-			$this->assertLessThan( strpos( $out, 'Correct Cookie Consent guard' ), strpos( $out, $line ) );
+			$this->assertLessThan( strpos( $out, 'Crumbguard guard' ), strpos( $out, $line ) );
 			$this->assertSame( 1, substr_count( $out, '<script' ) );
 			$this->assertSame( 1, substr_count( strtolower( $out ), '</script' ) );
 		}

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Correct Cookie Consent">
-	<description>Coding standards for Correct Cookie Consent.</description>
+<ruleset name="Crumbguard">
+	<description>Coding standards for Crumbguard.</description>
 	<file>.</file>
 	<exclude-pattern>vendor/*</exclude-pattern>
 	<exclude-pattern>node_modules/*</exclude-pattern>
@@ -18,7 +18,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="correct-cookie-consent"/>
+				<element value="crumbguard"/>
 			</property>
 		</properties>
 	</rule>
@@ -26,10 +26,10 @@
 		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"/>
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="CorrectCookieConsent"/>
-				<element value="correct_cookie_consent"/>
-				<element value="CORRECT_COOKIE_CONSENT"/>
-				<element value="ccc_"/>
+				<element value="Crumbguard"/>
+				<element value="crumbguard"/>
+				<element value="CRUMBGUARD"/>
+				<element value="crumbguard_"/>
 			</property>
 		</properties>
 	</rule>
